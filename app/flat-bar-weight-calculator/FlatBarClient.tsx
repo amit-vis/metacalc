@@ -1,0 +1,49 @@
+"use client";
+import React, { useState, useMemo } from "react";
+import { MATERIALS, RouteData } from "@/lib/data";
+import { Breadcrumb, Select, Input, Result, Formula, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+
+export default function FlatBarClient({ route }: { route: RouteData }) {
+  const [w, setW] = useState("50"); const [t, setT] = useState("6"); const [len, setLen] = useState("6000");
+  const [mat, setMat] = useState("Mild Steel (IS 2062)"); const [pcs, setPcs] = useState("1");
+  
+  const weight = useMemo(() => { 
+    const d=MATERIALS[mat]?.density||7850; 
+    return (parseFloat(w)/1000)*(parseFloat(t)/1000)*(parseFloat(len)/1000)*d||0; 
+  }, [w,t,len,mat]);
+
+  return (
+    <div>
+      <Breadcrumb page={route} />
+      <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
+      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      
+      <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
+        <Select label="Material" value={mat} onChange={setMat} options={Object.keys(MATERIALS)} />
+        <div className="grid grid-cols-2 gap-3 mt-3">
+          <Input label="Width" unit="mm" value={w} onChange={setW} />
+          <Input label="Thickness" unit="mm" value={t} onChange={setT} />
+          <Input label="Length" unit="mm" value={len} onChange={setLen} />
+          <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
+        </div>
+        <Result weight={weight} pieces={parseInt(pcs)||1} material={mat} />
+        <Formula title="Flat Bar Formula" formula="W = Width × Thickness × Length × ρ" vars={[{s:"W",d:"Width"},{s:"T",d:"Thickness"},{s:"L",d:"Length"},{s:"ρ",d:"Density"}]} />
+      </div>
+      <AD position="Below FlatBar Calculator" size="incontent" />
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Flat Bar Weight Calculation Formula</h2>
+        <p>A flat bar (often called MS Patti in India) is calculated using the exact same logic as a metal plate. The formula is: <span className="text-sky-400 font-mono">Weight = Width × Thickness × Length × Density</span>.</p>
+        <p className="mt-3">For example, if you have a 50mm wide and 6mm thick Mild Steel flat bar that is 6 meters long: <br/>
+        Volume = 0.05m × 0.006m × 6m = 0.0018 m³.<br/>
+        Weight = 0.0018 × 7850 kg/m³ = <strong className="text-orange-500">14.13 kg</strong>.</p>
+        <p className="mt-3">This calculator automatically converts all your millimeter inputs into standard SI units to provide 100% accurate theoretical weight for fabrication estimates.</p>
+      </SEOBlock>
+      <FAQ
+      items={[{ q: "What is the difference between a flat bar and a plate?", a: "The mathematical formula is exactly the same! However, 'flat bars' (MS Patti) are typically narrow (e.g., 20mm to 150mm wide) and long, whereas plates are manufactured as large wide sheets." },
+{ q: "How to calculate the weight of a 50x6 MS flat bar?", a: "Enter Width as 50mm and Thickness as 6mm. For a standard 1-meter length in Mild Steel, it will weigh exactly 2.355 kg." },
+{ q: "Is there any standard rolling tolerance for MS flats?", a: "Yes, commercial MS flat bars can have a rolling margin (tolerance) of ±3% to 5%. This calculator provides the exact theoretical weight without taking rolling margin into account." }]}
+      />
+      <RelatedCalcs currentId="flatbar" />
+    </div>
+  );
+}
