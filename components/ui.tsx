@@ -7,15 +7,16 @@ import { MATERIALS, ROUTES, RouteData } from "../lib/data";
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
   const h = { banner: 90, sidebar: 250, leaderboard: 90, incontent: 100 };
   const lbl = { banner: "728×90", sidebar: "300×250", leaderboard: "970×90", incontent: "In-Content" };
-  return (
-    <div className="w-full rounded-lg flex items-center justify-center my-4"
-      style={{ height: h[size], border: "2px dashed rgba(249,115,22,0.3)", background: "repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(249,115,22,0.025) 10px,rgba(249,115,22,0.025) 20px)" }}>
-      <div className="text-center">
-        <p style={{ color: "#f97316", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em" }}>{lbl[size]} AD SPACE</p>
-        <p style={{ color: "#475569", fontSize: 9, marginTop: 2 }}>{position}</p>
-      </div>
-    </div>
-  );
+  // return (
+  //   <div className="w-full rounded-lg flex items-center justify-center my-4"
+  //     style={{ height: h[size], border: "2px dashed rgba(249,115,22,0.3)", background: "repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(249,115,22,0.025) 10px,rgba(249,115,22,0.025) 20px)" }}>
+  //     <div className="text-center">
+  //       <p style={{ color: "#f97316", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em" }}>{lbl[size]} AD SPACE</p>
+  //       <p style={{ color: "#475569", fontSize: 9, marginTop: 2 }}>{position}</p>
+  //     </div>
+  //   </div>
+  // );
+  return null
 };
 
 export const Input = ({ label, unit, value, onChange, info }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string }) => (
