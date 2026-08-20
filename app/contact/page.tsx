@@ -27,8 +27,8 @@ export default function Contact() {
           <span className="text-3xl block mb-2">✉️</span>
           <h2 className="text-lg font-bold text-slate-100 mb-1">Email Us</h2>
           <p className="text-slate-400 mb-4">We usually respond within 24-48 hours.</p>
-          <a href="mailto:support@metalcalc.in" className="text-orange-500 font-mono font-bold hover:underline text-lg">
-            support@metalcalc.in
+          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline text-lg">
+            supportmetacalc@gmail.com
           </a>
         </div>
         
