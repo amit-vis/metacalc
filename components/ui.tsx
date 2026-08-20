@@ -5,7 +5,6 @@ import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
 import metalRates from "../lib/metalRates.json";
 
-console.log("here is the metal reates", metalRates)
 
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
   const adRef = useRef<HTMLDivElement>(null);
