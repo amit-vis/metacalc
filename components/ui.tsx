@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
+import metalRates from "../lib/metalRates";
+
+console.log("here is the metal reates", metalRates)
 
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
   const h = { banner: 90, sidebar: 250, leaderboard: 90, incontent: 100 };
@@ -19,7 +22,7 @@ export const AD = ({ position, size = "banner" }: { position: string; size?: "ba
   return null
 };
 
-export const Input = ({ label, unit, value, onChange, info }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string }) => (
+export const Input = ({ label, unit, value, onChange, info,error, errorMessage }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string; error?: boolean; errorMessage?: string }) => (
   <div className="flex flex-col gap-1">
     <label style={{ fontSize: 11, color: "#94a3b8", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>
       {label}{info && <span style={{ color: "#64748b", fontWeight: 400, textTransform: "none", marginLeft: 5, fontSize: 10 }}>({info})</span>}
@@ -29,6 +32,9 @@ export const Input = ({ label, unit, value, onChange, info }: { label: string; u
         className="flex-1 px-3 py-2.5 outline-none" style={{ background: "transparent", color: "#f1f5f9", fontSize: 16, fontFamily: "'JetBrains Mono',monospace", border: "none", width: "100%" }} />
       {unit && <span className="px-3 py-2.5 flex-shrink-0" style={{ background: "#1e293b", color: "#f97316", fontSize: 12, fontWeight: 700, fontFamily: "monospace", borderLeft: "1.5px solid #334155" }}>{unit}</span>}
     </div>
+    {error && errorMessage && (
+      <p style={{ color: "#ef4444", fontSize: 11, marginTop: 2, fontWeight: 500 }}>{errorMessage}</p>
+    )}
   </div>
 );
 
@@ -43,9 +49,31 @@ export const Select = ({ label, value, onChange, options }: { label: string; val
 );
 
 export const Result = ({ weight, pieces, material }: { weight: number; pieces: number; material: string }) => {
-  if (!weight || weight <= 0 || isNaN(weight)) return null;
+  if (!weight || weight <= 0 || isNaN(weight)){
+     return null};
   const total = weight * (pieces || 1);
-  const ppkg = material.includes("Aluminium") ? 220 : material.includes("Stainless") ? 180 : material === "Copper" ? 750 : 65;
+  const ratesObj = metalRates.rates as { [key: string]: number };
+  let rateKey = "ms_plate"; // डिफ़ॉल्ट की
+  
+  const matLower = material.toLowerCase();
+  if (matLower.includes("gi pipe")) {
+    rateKey = "gi_pipe";
+  } else if (matLower.includes("pipe") || matLower.includes("tube")) {
+    rateKey = "ms_pipe";
+  } else if (matLower.includes("plate") || matLower.includes("sheet")) {
+    rateKey = "ms_plate";
+  } else if (matLower.includes("round")) {
+    rateKey = "ms_round_bar";
+  } else if (matLower.includes("flat")) {
+    rateKey = "ms_flat_bar";
+  } else if (matLower.includes("angle")) {
+    rateKey = "ms_angle";
+  } else if (matLower.includes("channel")) {
+    rateKey = "channel";
+  } else if (matLower.includes("beam")) {
+    rateKey = "i_beam";
+  }
+const ppkg = ratesObj[rateKey] || 65;
   const fmt = (w: number) => w < 0.01 ? `${(w * 1000).toFixed(2)} gm` : w < 1 ? `${(w * 1000).toFixed(1)} gm` : `${w.toFixed(3)} kg`;
   return (
     <div className="mt-5 rounded-xl overflow-hidden" style={{ border: "1.5px solid #f97316", background: "linear-gradient(135deg,#1a0f00 0%,#0f172a 50%)" }}>
@@ -65,8 +93,13 @@ export const Result = ({ weight, pieces, material }: { weight: number; pieces: n
           </div>}
         </div>
         <div className="mt-4 pt-4 grid grid-cols-3 gap-3" style={{ borderTop: "1px solid #1e293b" }}>
-          <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p><p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>{material.split(" (")[0]}</p></div>
-          <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p><p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 600 }}>₹{Math.round(total * ppkg).toLocaleString("en-IN")}</p></div>
+          <div>
+            <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p>
+          <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>{material.split(" (")[0]}</p>
+          </div>
+          <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
+          <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 600 }}>₹{(total * ppkg).toFixed(2)}</p>
+          </div>
           <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Density</p><p style={{ color: "#94a3b8", fontSize: 12, fontFamily: "monospace", fontWeight: 600 }}>{MATERIALS[material]?.density || "—"}</p></div>
         </div>
       </div>

@@ -5,22 +5,42 @@ import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 
 export default function PipeClient({ route }: { route: RouteData }) {
-  const [od, setOd] = useState("60.3"); const [wt, setWt] = useState("3.91"); const [len, setLen] = useState("6000");
-  const [mat, setMat] = useState("Mild Steel (IS 2062)"); const [pcs, setPcs] = useState("1");
+  const [od, setOd] = useState("60.3"); 
+  const [wt, setWt] = useState("3.91"); 
+  const [len, setLen] = useState("6000");
+  const [mat, setMat] = useState("Mild Steel (IS 2062)"); 
+  const [pcs, setPcs] = useState("1");
   const [shape, setShape] = useState("round");
-  const [sqW, setSqW] = useState("50"); const [sqH, setSqH] = useState("50"); const [sqT, setSqT] = useState("3"); const [sqL, setSqL] = useState("6000");
+  const [sqW, setSqW] = useState("50"); 
+  const [sqH, setSqH] = useState("50"); 
+  const [sqT, setSqT] = useState("3"); 
+  const [sqL, setSqL] = useState("6000");
+
+  // 1. एरर चेकिंग लॉजिक
+  const odNum = parseFloat(od), wtNum = parseFloat(wt), lenNum = parseFloat(len), pcsNum = parseInt(pcs) || 1;
+  const isOdError = od !== "" && (isNaN(odNum) || odNum <= 0);
+  const isWtError = wt !== "" && (isNaN(wtNum) || wtNum <= 0 || (shape === "round" && wtNum * 2 >= odNum));
+  const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
+
+  const sqWNum = parseFloat(sqW), sqHNum = parseFloat(sqH), sqTNum = parseFloat(sqT), sqLNum = parseFloat(sqL);
+  const isSqWError = sqW !== "" && (isNaN(sqWNum) || sqWNum <= 0);
+  const isSqHError = sqH !== "" && (isNaN(sqHNum) || sqHNum <= 0);
+  const isSqTError = sqT !== "" && (isNaN(sqTNum) || sqTNum <= 0 || sqTNum * 2 >= Math.min(sqWNum, sqHNum));
+  const isSqLError = sqL !== "" && (isNaN(sqLNum) || sqLNum <= 0);
 
   const weight = useMemo(() => {
     const d = MATERIALS[mat]?.density || 7850;
     if (shape === "round") {
-      const O = parseFloat(od)/1000, W = parseFloat(wt)/1000, L = parseFloat(len)/1000;
-      if (!O||!W||!L||O<=0) return 0; const I = O-2*W; if (I<0) return 0;
-      return (Math.PI/4)*(O*O-I*I)*L*d;
+      if (isOdError || isWtError || isLenError) return 0;
+      const O = odNum / 1000, W = wtNum / 1000, L = lenNum / 1000;
+      const I = O - 2 * W; 
+      if (I < 0) return 0;
+      return (Math.PI / 4) * (O * O - I * I) * L * d;
     }
-    const W=parseFloat(sqW)/1000,H=parseFloat(sqH)/1000,T=parseFloat(sqT)/1000,L=parseFloat(sqL)/1000;
-    if(!W||!H||!T||!L) return 0;
-    return (W*H-(W-2*T)*(H-2*T))*L*d;
-  }, [od,wt,len,mat,shape,sqW,sqH,sqT,sqL]);
+    if (isSqWError || isSqHError || isSqTError || isSqLError) return 0;
+    const W = sqWNum / 1000, H = sqHNum / 1000, T = sqTNum / 1000, L = sqLNum / 1000;
+    return (W * H - (W - 2 * T) * (H - 2 * T)) * L * d;
+  }, [odNum, wtNum, lenNum, mat, shape, sqWNum, sqHNum, sqTNum, sqLNum, isOdError, isWtError, isLenError, isSqWError, isSqHError, isSqTError, isSqLError]);
 
   return (
     <div>
@@ -43,30 +63,35 @@ export default function PipeClient({ route }: { route: RouteData }) {
               style={{ background: shape===s.k?"#f97316":"#1e293b", color: shape===s.k?"#000":"#94a3b8", border:`1.5px solid ${shape===s.k?"#f97316":"#334155"}` }}>{s.l}</button>
           ))}
         </div>
+        
         <Select label="Material" value={mat} onChange={setMat} options={Object.keys(MATERIALS)} />
+        
         {shape==="round" ? (
           <div className="grid grid-cols-2 gap-3 mt-3">
-            <Input label="Outer Diameter" unit="mm" value={od} onChange={setOd} info="OD" />
-            <Input label="Wall Thickness" unit="mm" value={wt} onChange={setWt} info="WT" />
-            <Input label="Length" unit="mm" value={len} onChange={setLen} />
+            <Input label="Outer Diameter" unit="mm" value={od} onChange={setOd} info="OD" error={isOdError} errorMessage="Must be > 0" />
+            <Input label="Wall Thickness" unit="mm" value={wt} onChange={setWt} info="WT" error={isWtError} errorMessage="Invalid thickness" />
+            <Input label="Length" unit="mm" value={len} onChange={setLen} error={isLenError} errorMessage="Must be > 0" />
             <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 mt-3">
-            <Input label="Width" unit="mm" value={sqW} onChange={setSqW} />
-            <Input label="Height" unit="mm" value={sqH} onChange={setSqH} />
-            <Input label="Wall Thickness" unit="mm" value={sqT} onChange={setSqT} />
-            <Input label="Length" unit="mm" value={sqL} onChange={setSqL} />
+            <Input label="Width" unit="mm" value={sqW} onChange={setSqW} error={isSqWError} errorMessage="Must be > 0" />
+            <Input label="Height" unit="mm" value={sqH} onChange={setSqH} error={isSqHError} errorMessage="Must be > 0" />
+            <Input label="Wall Thickness" unit="mm" value={sqT} onChange={setSqT} error={isSqTError} errorMessage="Invalid thickness" />
+            <Input label="Length" unit="mm" value={sqL} onChange={setSqL} error={isSqLError} errorMessage="Must be > 0" />
             <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
           </div>
         )}
-        <Result weight={weight} pieces={parseInt(pcs)||1} material={mat} />
+        
+        <Result weight={weight} pieces={pcsNum} material={mat} />
+        
         <Formula title="Pipe Weight Formula" formula={shape==="round"?"W = π/4 × (OD² − ID²) × L × ρ":"W = [W×H − (W−2t)(H−2t)] × L × ρ"}
           vars={[{s:"OD",d:"Outer Diameter"},{s:"ID",d:"Inner Diameter"},{s:"L",d:"Length in meters"},{s:"ρ",d:"Material Density in kg/m³"}]} />
       </div>
 
       <AD position="Below Pipe Calculator" size="incontent" />
-<SEOBlock>
+
+      <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">How to Calculate Pipe Weight?</h2>
         <p>Pipe weight calculation uses the mathematical volume of a hollow cylinder: <span className="text-sky-400 font-mono">Weight = π/4 × (OD² − ID²) × Length × Density</span>. Here, OD is the Outer Diameter and ID is the Inner Diameter (which equals OD minus twice the wall thickness).</p>
         <p className="mt-3">For example, a 2-inch (60.3mm OD) Schedule 40 pipe in Mild Steel with a 3.91mm wall thickness weighs approximately <strong className="text-orange-500">5.44 kg per meter</strong>. For a standard 6-meter commercial length, the total weight is about 32.64 kg.</p>
@@ -103,13 +128,14 @@ export default function PipeClient({ route }: { route: RouteData }) {
           </table>
         </div>
       </SEOBlock>
-      {/* SEO & FAQ Block */}
-      <FAQ items={[{ q: "What is the weight of 2 inch MS pipe per meter?", a: "A 2-inch (60.3mm OD) Mild Steel pipe..." },
 
-{ q: "Does this calculator work for both seamless and welded pipes?", a: "Yes, the weight calculation formula applies to both seamless and ERW (welded) pipes. However, welded pipes might have a microscopically higher weight due to the weld seam, but for estimation purposes, this tool is highly accurate." },
-{ q: "Why do I need to enter Outer Diameter (OD) instead of Nominal Bore (NB)?", a: "NB (Nominal Bore) is a standard pipe designation, not the exact physical measurement. To calculate the precise volume and weight, the exact physical Outer Diameter (OD) in mm is required." },
-{ q: "How accurate is the rectangular tube weight calculation?", a: "The rectangular and square hollow section (RHS/SHS) calculation is highly accurate as it subtracts the inner hollow volume from the total outer volume. Just ensure you enter the exact wall thickness." }
+      <FAQ items={[
+        { q: "What is the weight of 2 inch MS pipe per meter?", a: "A 2-inch (60.3mm OD) Mild Steel pipe weighs approximately 5.44 kg per meter." },
+        { q: "Does this calculator work for both seamless and welded pipes?", a: "Yes, the weight calculation formula applies to both seamless and ERW (welded) pipes. However, welded pipes might have a microscopically higher weight due to the weld seam, but for estimation purposes, this tool is highly accurate." },
+        { q: "Why do I need to enter Outer Diameter (OD) instead of Nominal Bore (NB)?", a: "NB (Nominal Bore) is a standard pipe designation, not the exact physical measurement. To calculate the precise volume and weight, the exact physical Outer Diameter (OD) in mm is required." },
+        { q: "How accurate is the rectangular tube weight calculation?", a: "The rectangular and square hollow section (RHS/SHS) calculation is highly accurate as it subtracts the inner hollow volume from the total outer volume. Just ensure you enter the exact wall thickness." }
       ]} />
+      
       <RelatedCalcs currentId="pipe" />
     </div>
   );

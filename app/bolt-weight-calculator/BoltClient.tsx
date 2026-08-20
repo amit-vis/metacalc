@@ -4,14 +4,25 @@ import { BOLT_DATA, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
 
 export default function BoltClient({ route }: { route: RouteData }) {
-  const [size, setSize] = useState("M16"); const [len, setLen] = useState("50"); const [pcs, setPcs] = useState("10");
-  const [incNut, setIncNut] = useState(true); const [incWasher, setIncWasher] = useState(true);
+  const [size, setSize] = useState("M16"); 
+  const [len, setLen] = useState("50"); 
+  const [pcs, setPcs] = useState("10");
+  const [incNut, setIncNut] = useState(true); 
+  const [incWasher, setIncWasher] = useState(true);
+
+  // 1. लंबाई और क्वांटिटी का एरर चेक करें
+  const lenNum = parseFloat(len);
+  const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
+
+  const pcsNum = parseInt(pcs);
+  const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
 
   const weight = useMemo(() => {
-    const data = BOLT_DATA[size]; if (!data) return 0;
-    const L = parseFloat(len)||50, n = parseInt(size.replace("M",""));
-    return data.weight*(L/50) + (incNut?data.nut:0) + (incWasher?n*n*0.00004:0);
-  }, [size,len,incNut,incWasher]);
+    const data = BOLT_DATA[size]; 
+    if (!data || isLenError || isPcsError) return 0;
+    const L = lenNum, n = parseInt(size.replace("M",""));
+    return data.weight * (L / 50) + (incNut ? data.nut : 0) + (incWasher ? n * n * 0.00004 : 0);
+  }, [size, lenNum, isLenError, isPcsError, incNut, incWasher]);
 
   return (
     <div>
@@ -22,9 +33,27 @@ export default function BoltClient({ route }: { route: RouteData }) {
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <div className="grid grid-cols-2 gap-3">
           <Select label="Bolt Size" value={size} onChange={setSize} options={Object.keys(BOLT_DATA)} />
-          <Input label="Bolt Length" unit="mm" value={len} onChange={setLen} info="under head" />
+          <Input 
+            label="Bolt Length" 
+            unit="mm" 
+            value={len} 
+            onChange={setLen} 
+            info="under head"
+            error={isLenError}
+            errorMessage="Length must be > 0"
+          />
         </div>
-        <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
+        
+        <div className="mt-3">
+          <Input 
+            label="Quantity" 
+            unit="pcs" 
+            value={pcs} 
+            onChange={setPcs}
+            error={isPcsError}
+            errorMessage="Qty must be > 0"
+          />
+        </div>
         
         <div className="flex gap-5 mt-3">
           {[{l:"Include Nut",v:incNut,s:setIncNut},{l:"Include Washer",v:incWasher,s:setIncWasher}].map(c => (
@@ -36,9 +65,12 @@ export default function BoltClient({ route }: { route: RouteData }) {
             </label>
           ))}
         </div>
-        <Result weight={weight} pieces={parseInt(pcs)||1} material="Carbon Steel" />
+        
+        <Result weight={weight} pieces={pcsNum || 1} material="Carbon Steel" />
       </div>
+
       <AD position="Below Bolt Calculator" size="incontent" />
+      
       <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">Metric Bolt & Nut Weight Chart (M6 to M36)</h2>
         <p className="mb-3">Fastener weights cannot be calculated accurately using standard volume formulas due to thread pitching and head dimensions. We use standard ISO metric fastener weight tables for accurate BOM calculation.</p>
@@ -60,11 +92,15 @@ export default function BoltClient({ route }: { route: RouteData }) {
           </tbody>
         </table>
       </SEOBlock>
+
       <FAQ
-      items={[{ q: "Does the bolt length include the head?", a: "For standard hex head bolts, the length is measured from *under the head* to the tip of the threads. Do not include the head height in your length input." },
-{ q: "Are washer weights included automatically?", a: "You have a toggle option to include or exclude the washer and nut. If selected, the tool adds standard metric nut and washer weights to the final calculation." },
-{ q: "What material density is used for fasteners?", a: "Standard metric bolts (like Grade 8.8 or 10.9) are made of high-tensile carbon steel, which has a density very close to standard mild steel (approximately 7840 to 7850 kg/m³)." }]}
+        items={[
+          { q: "Does the bolt length include the head?", a: "For standard hex head bolts, the length is measured from *under the head* to the tip of the threads. Do not include the head height in your length input." },
+          { q: "Are washer weights included automatically?", a: "You have a toggle option to include or exclude the washer and nut. If selected, the tool adds standard metric nut and washer weights to the final calculation." },
+          { q: "What material density is used for fasteners?", a: "Standard metric bolts (like Grade 8.8 or 10.9) are made of high-tensile carbon steel, which has a density very close to standard mild steel (approximately 7840 to 7850 kg/m³)." }
+        ]}
       />
+      
       <RelatedCalcs currentId="bolt" />
     </div>
   );

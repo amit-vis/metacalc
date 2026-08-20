@@ -122,7 +122,9 @@ export function Footer() {
               <p key={l} className="text-slate-500 text-[11px] mb-1.5 cursor-pointer hover:text-slate-300">{l}</p>
             ))}
           </div> */}
+
         </div>
+     
         <div className="border-t border-slate-800 pt-4 text-center">
           <p className="text-slate-500 text-[11px]">© 2026 MetalCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
           <p className="text-slate-700 text-[10px] mt-1">For estimation purposes only. Always verify critical calculations independently.</p>

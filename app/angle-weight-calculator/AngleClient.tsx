@@ -4,7 +4,12 @@ import { ANGLE_SIZES, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
 
 export default function AngleClient({ route }: { route: RouteData }) {
-  const [size, setSize] = useState("50x50x5"); const [len, setLen] = useState("6000"); const [pcs, setPcs] = useState("1");
+  const [size, setSize] = useState("50x50x5"); 
+  const [len, setLen] = useState("6000"); 
+  const [pcs, setPcs] = useState("1");
+
+  const lenNum = parseFloat(len);
+  const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
   
   const weight = useMemo(() => { 
     const wt = ANGLE_SIZES[size]; return wt ? wt*(parseFloat(len)/1000||0) : 0; 
@@ -19,7 +24,10 @@ export default function AngleClient({ route }: { route: RouteData }) {
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select label="Standard Size" value={size} onChange={setSize} options={Object.keys(ANGLE_SIZES).map(k => ({value:k, label:`${k} mm — ${ANGLE_SIZES[k]} kg/m`}))} />
         <div className="grid grid-cols-2 gap-3 mt-3">
-          <Input label="Length" unit="mm" value={len} onChange={setLen} />
+          <Input label="Length" unit="mm" value={len} onChange={setLen} 
+          error={isLenError}
+          errorMessage="Length must be greater than 0"
+          />
           <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
         </div>
         <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)" />

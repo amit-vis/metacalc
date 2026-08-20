@@ -1,0 +1,15 @@
+{
+  "lastUpdated": "2026-08-20",
+  "currency": "INR",
+  "unit": "per_kg",
+  "rates": {
+    "ms_pipe": 68.5,
+    "ms_plate": 65.0,
+    "ms_round_bar": 64.0,
+    "ms_flat_bar": 63.5,
+    "ms_angle": 66.0,
+    "gi_pipe": 78.0,
+    "channel": 67.0,
+    "i_beam": 67.5
+  }
+}

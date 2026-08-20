@@ -4,8 +4,18 @@ import { BEAM_SIZES, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
 
 export default function BeamClient({ route }: { route: RouteData }) {
-  const [size, setSize] = useState("ISMB 200"); const [len, setLen] = useState("6000"); const [pcs, setPcs] = useState("1");
-  const weight = useMemo(() => { const wt = BEAM_SIZES[size]; return wt ? wt*(parseFloat(len)/1000||0) : 0; }, [size,len]);
+  const [size, setSize] = useState("ISMB 200"); 
+  const [len, setLen] = useState("6000"); 
+  const [pcs, setPcs] = useState("1");
+  
+  // 1. लंबाई का एरर चेक करें (0, माइनस या खाली होने पर)
+  const lenNum = parseFloat(len);
+  const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
+
+  const weight = useMemo(() => { 
+    const wt = BEAM_SIZES[size]; 
+    return wt && !isLenError ? wt * (lenNum / 1000) : 0; 
+  }, [size, lenNum, isLenError]);
 
   return (
     <div>
@@ -14,10 +24,20 @@ export default function BeamClient({ route }: { route: RouteData }) {
       <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select label="ISMB Size" value={size} onChange={setSize} options={Object.keys(BEAM_SIZES).map(k => ({value:k, label:`${k} — ${BEAM_SIZES[k]} kg/m`}))} />
+        
         <div className="grid grid-cols-2 gap-3 mt-3">
-          <Input label="Length" unit="mm" value={len} onChange={setLen} />
+          {/* 2. यहाँ error और errorMessage पास कर दिया */}
+          <Input 
+            label="Length" 
+            unit="mm" 
+            value={len} 
+            onChange={setLen} 
+            error={isLenError}
+            errorMessage="Length must be greater than 0"
+          />
           <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
         </div>
+
         <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)" />
       </div>
       <AD position="Below Beam" size="incontent" />
