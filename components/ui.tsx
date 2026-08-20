@@ -12,8 +12,6 @@ export const AD = ({ position, size = "banner" }: { position: string; size?: "ba
 
   // 1. तय करें कि होरिजेंटल है या स्क्वायर
   const isHorizontal = size === "banner" || size === "leaderboard";
-
-  console.log("here is the env", process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID, process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID)
   
   // 2. उसी हिसाब से Adsterra की सही Placement ID और डाइमेंशन सेट करें
   const placementId = isHorizontal ? process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID
