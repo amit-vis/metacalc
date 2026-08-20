@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <!-- Orange Rounded Background -->
-  <rect width="24" height="24" rx="6" fill="#f97316" stroke="none" />
+  <rect width="100" height="100" rx="25" fill="#f97316" />
   
-  <!-- Black Gear Icon -->
-  <path d="M12 9a3 3 0 0 0 0 6 3 3 0 0 0 0-6z" fill="#0f172a" />
-  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="#0f172a" />
+  <!-- Gear Teeth -->
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" />
+  <rect x="28" y="46" width="44" height="8" fill="#0f172a" />
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" transform="rotate(45 50 50)" />
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" transform="rotate(-45 50 50)" />
+  
+  <!-- Gear Main Body -->
+  <circle cx="50" cy="50" r="14" fill="#0f172a" />
+  
+  <!-- Inner Hole (Matches Orange Background) -->
+  <circle cx="50" cy="50" r="5" fill="#f97316" />
 </svg>
