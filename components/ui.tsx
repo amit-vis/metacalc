@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
-import metalRates from "../lib/metalRates";
+import metalRates from "../lib/metalRates.json";
 
 console.log("here is the metal reates", metalRates)
 
