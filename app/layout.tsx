@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Header, Sidebar, Footer } from '@/components/Navigation';
 import { AD } from '@/components/ui';
 import './globals.css'; // Ensure you have tailwind configured here
+import Script from 'next/script'
 
 export const metadata: Metadata = {
   title: 'Metal Weight Calculator Online — Free Tool for Pipes, Plates, Bars | MetalCalc.in',
