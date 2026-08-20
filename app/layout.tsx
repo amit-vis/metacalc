@@ -13,7 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <meta name="google-site-verification" content="google8b3c5febef7c46c7.html" />
+        <meta name="google-site-verification" content="2Sy_7C9wVM3EXKw1qZg-NaCILet-BTKu_CDzHbAiLxs" />
         <Script
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=G-H6RB62S5CT`}
