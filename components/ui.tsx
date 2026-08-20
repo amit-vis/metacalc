@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
 import metalRates from "../lib/metalRates.json";
@@ -8,18 +8,51 @@ import metalRates from "../lib/metalRates.json";
 console.log("here is the metal reates", metalRates)
 
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
-  const h = { banner: 90, sidebar: 250, leaderboard: 90, incontent: 100 };
-  const lbl = { banner: "728×90", sidebar: "300×250", leaderboard: "970×90", incontent: "In-Content" };
-  // return (
-  //   <div className="w-full rounded-lg flex items-center justify-center my-4"
-  //     style={{ height: h[size], border: "2px dashed rgba(249,115,22,0.3)", background: "repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(249,115,22,0.025) 10px,rgba(249,115,22,0.025) 20px)" }}>
-  //     <div className="text-center">
-  //       <p style={{ color: "#f97316", fontSize: 10, fontWeight: 700, letterSpacing: "0.12em" }}>{lbl[size]} AD SPACE</p>
-  //       <p style={{ color: "#475569", fontSize: 9, marginTop: 2 }}>{position}</p>
-  //     </div>
-  //   </div>
-  // );
-  return null
+  const adRef = useRef<HTMLDivElement>(null);
+
+  // 1. तय करें कि होरिजेंटल है या स्क्वायर
+  const isHorizontal = size === "banner" || size === "leaderboard";
+
+  console.log("here is the env", process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID, process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID)
+  
+  // 2. उसी हिसाब से Adsterra की सही Placement ID और डाइमेंशन सेट करें
+  const placementId = isHorizontal ? process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID
+   : process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID;
+  const width = isHorizontal ? 728 : 300;
+  const height = isHorizontal ? 90 : 250;
+
+  useEffect(() => {
+    if (adRef.current && !adRef.current.firstChild) {
+      const confScript = document.createElement('script');
+      confScript.type = 'text/javascript';
+      confScript.innerHTML = `
+        atOptions = {
+          'key' : '${placementId}',
+          'format' : 'iframe',
+          'height' : ${height},
+          'width' : ${width},
+          'params' : {}
+        };
+      `;
+
+      const invokeScript = document.createElement('script');
+      invokeScript.type = 'text/javascript';
+      invokeScript.async = true;
+      invokeScript.src = `//www.highperformanceformat.com/${placementId}/invoke.js`;
+
+      adRef.current.appendChild(confScript);
+      adRef.current.appendChild(invokeScript);
+    }
+  }, [placementId, width, height]);
+
+  return (
+    <div 
+      className="w-full rounded-lg flex items-center justify-center my-4 overflow-hidden"
+      style={{ minHeight: height }}
+    >
+      <div ref={adRef} className="flex items-center justify-center w-full" />
+    </div>
+  );
 };
 
 export const Input = ({ label, unit, value, onChange, info,error, errorMessage }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string; error?: boolean; errorMessage?: string }) => (
