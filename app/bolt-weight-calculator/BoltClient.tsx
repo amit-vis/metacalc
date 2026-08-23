@@ -66,7 +66,11 @@ export default function BoltClient({ route }: { route: RouteData }) {
           ))}
         </div>
         
-        <Result weight={weight} pieces={pcsNum || 1} material="Carbon Steel" />
+        <Result weight={weight} pieces={pcsNum || 1} material="Carbon Steel"
+          calcType="Bolt & Nut"
+          category="Fastener"
+          inputs={[{ label: "Bolt Size", value: size, unit: "" }, { label: "Bolt Length", value: len, unit: "mm" }, { label: "Nut", value: incNut ? "Yes" : "No", unit: "" }, { label: "Washer", value: incWasher ? "Yes" : "No", unit: "" }]}
+        />
       </div>
 
       <AD position="Below Bolt Calculator" size="incontent" />

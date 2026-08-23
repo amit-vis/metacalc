@@ -38,7 +38,11 @@ export default function BeamClient({ route }: { route: RouteData }) {
           <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
         </div>
 
-        <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)" />
+        <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)"
+          calcType="ISMB Beam"
+          category="Structural"
+          inputs={[{ label: "Size", value: size, unit: "" }, { label: "Length", value: len, unit: "mm" }]}
+        />
       </div>
       <AD position="Below Beam" size="incontent" />
       <SEOBlock>

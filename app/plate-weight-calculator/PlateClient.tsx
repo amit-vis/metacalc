@@ -73,7 +73,11 @@ export default function PlateClient({ route }: { route: RouteData }) {
           />
         </div>
 
-        <Result weight={weight} pieces={pcsNum || 1} material={mat} />
+        <Result weight={weight} pieces={pcsNum || 1} material={mat}
+          calcType="Plate / Sheet"
+          category="Flat Products"
+          inputs={[{ label: "Length", value: l, unit: "mm" }, { label: "Width", value: w, unit: "mm" }, { label: "Thickness", value: t, unit: "mm" }]}
+        />
         <Formula title="Plate Weight Formula" formula="W = L × W × T × ρ"
           vars={[{s:"L",d:"Length"},{s:"W",d:"Width"},{s:"T",d:"Thickness"},{s:"ρ",d:"Density"}]} />
       </div>

@@ -15,6 +15,19 @@ export default function AngleClient({ route }: { route: RouteData }) {
     const wt = ANGLE_SIZES[size]; return wt ? wt*(parseFloat(len)/1000||0) : 0; 
   }, [size,len]);
 
+  // const shareData: ShareData = {
+  //   material:    size,
+  //   inputs: [
+  //     { label: "Length", value: len, unit: "mm" }
+  //   ],
+  //   unitWeight:  weight,
+  //   pieces:      pcs,
+  //   totalWeight: total,
+  //   density:     density,
+  //   costPerKg:   ppkg,
+  //   totalCost:   total * ppkg,
+  // };
+
   return (
     <div>
       <Breadcrumb page={route} />
@@ -30,7 +43,12 @@ export default function AngleClient({ route }: { route: RouteData }) {
           />
           <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
         </div>
-        <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)" />
+        <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)"
+          calcType="MS Angle"
+          category="Structural"
+          inputs={[{ label: "Size", value: size, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
+        />
+        {/* <ShareActions /> */}
         <Formula title="Angle Weight" formula="W = Unit Weight (kg/m) × Length (m)" vars={[{s:"Ref",d:"IS 808 Standard"}]} />
       </div>
       <AD position="Below Angle Calculator" size="incontent" />

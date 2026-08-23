@@ -4,8 +4,17 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
 import metalRates from "../lib/metalRates.json";
+import ShareActions,{ShareData, CalcInput} from "./sahresbuttons";
 
-
+interface ResultProps {
+  weight: number;
+  pieces: number;
+  material: string;
+  // ↓↓↓ NAYE optional props — share ke liye ↓↓↓
+  calcType?: string;       // "Round Pipe" | "MS Angle" | "Flat Bar" etc.
+  category?: string;       // "Pipe / Tube" | "Angle" etc.
+  inputs?: CalcInput[];    // dynamic inputs array
+}
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
   const adRef = useRef<HTMLDivElement>(null);
 
@@ -78,13 +87,16 @@ export const Select = ({ label, value, onChange, options }: { label: string; val
   </div>
 );
 
-export const Result = ({ weight, pieces, material }: { weight: number; pieces: number; material: string }) => {
-  if (!weight || weight <= 0 || isNaN(weight)){
-     return null};
+
+export const Result = ({ weight, pieces, material, calcType, category, inputs }: ResultProps) => {
+  if (!weight || weight <= 0 || isNaN(weight)) {
+    return null;
+  }
+ 
   const total = weight * (pieces || 1);
   const ratesObj = metalRates.rates as { [key: string]: number };
-  let rateKey = "ms_plate"; // डिफ़ॉल्ट की
-  
+  let rateKey = "ms_plate";
+ 
   const matLower = material.toLowerCase();
   if (matLower.includes("gi pipe")) {
     rateKey = "gi_pipe";
@@ -103,39 +115,112 @@ export const Result = ({ weight, pieces, material }: { weight: number; pieces: n
   } else if (matLower.includes("beam")) {
     rateKey = "i_beam";
   }
-const ppkg = ratesObj[rateKey] || 65;
-  const fmt = (w: number) => w < 0.01 ? `${(w * 1000).toFixed(2)} gm` : w < 1 ? `${(w * 1000).toFixed(1)} gm` : `${w.toFixed(3)} kg`;
+ 
+  const ppkg = ratesObj[rateKey] || 65;
+  const density = MATERIALS[material]?.density || 7850;
+  const totalCost = total * ppkg;
+ 
+  const fmt = (w: number) =>
+    w < 0.01
+      ? `${(w * 1000).toFixed(2)} gm`
+      : w < 1
+      ? `${(w * 1000).toFixed(1)} gm`
+      : `${w.toFixed(3)} kg`;
+ 
+  // ── ShareData ──
+  const shareData: ShareData = {
+    calcType:   calcType   || "Weight Calculator",
+    category:   category   || "General",
+    material,
+    inputs:     inputs     || [],
+    unitWeight: weight,
+    pieces:     pieces || 1,
+    totalWeight: total,
+    density,
+    costPerKg:  ppkg,
+    totalCost,
+  };
+ 
   return (
-    <div className="mt-5 rounded-xl overflow-hidden" style={{ border: "1.5px solid #f97316", background: "linear-gradient(135deg,#1a0f00 0%,#0f172a 50%)" }}>
-      <div className="px-5 py-2.5 flex items-center gap-2" style={{ background: "rgba(249,115,22,0.1)", borderBottom: "1px solid rgba(249,115,22,0.2)" }}>
-        <span>⚖️</span>
-        <span style={{ color: "#f97316", fontWeight: 700, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase" }}>Calculation Result</span>
-      </div>
-      <div className="p-5">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <p style={{ color: "#64748b", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Unit Weight</p>
-            <p style={{ color: "#f1f5f9", fontSize: 26, fontWeight: 800, fontFamily: "monospace", lineHeight: 1 }}>{fmt(weight)}</p>
-          </div>
-          {pieces > 1 && <div>
-            <p style={{ color: "#64748b", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Total ({pieces} pcs)</p>
-            <p style={{ color: "#f97316", fontSize: 26, fontWeight: 800, fontFamily: "monospace", lineHeight: 1 }}>{fmt(total)}</p>
-          </div>}
+    <>
+      {/* ── Existing Result Card ── */}
+      <div
+        className="mt-5 rounded-xl overflow-hidden"
+        style={{
+          border: "1.5px solid #f97316",
+          background: "linear-gradient(135deg,#1a0f00 0%,#0f172a 50%)",
+        }}
+      >
+        <div
+          className="px-5 py-2.5 flex items-center gap-2"
+          style={{
+            background: "rgba(249,115,22,0.1)",
+            borderBottom: "1px solid rgba(249,115,22,0.2)",
+          }}
+        >
+          <span>⚖️</span>
+          <span
+            style={{
+              color: "#f97316",
+              fontWeight: 700,
+              fontSize: 13,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+            }}
+          >
+            Calculation Result
+          </span>
         </div>
-        <div className="mt-4 pt-4 grid grid-cols-3 gap-3" style={{ borderTop: "1px solid #1e293b" }}>
-          <div>
-            <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p>
-          <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>{material.split(" (")[0]}</p>
+        <div className="p-5">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <p style={{ color: "#64748b", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>
+                Unit Weight
+              </p>
+              <p style={{ color: "#f1f5f9", fontSize: 26, fontWeight: 800, fontFamily: "monospace", lineHeight: 1 }}>
+                {fmt(weight)}
+              </p>
+            </div>
+            {pieces > 1 && (
+              <div>
+                <p style={{ color: "#64748b", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>
+                  Total ({pieces} pcs)
+                </p>
+                <p style={{ color: "#f97316", fontSize: 26, fontWeight: 800, fontFamily: "monospace", lineHeight: 1 }}>
+                  {fmt(total)}
+                </p>
+              </div>
+            )}
           </div>
-          <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
-          <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 600 }}>₹{(total * ppkg).toFixed(2)}</p>
+          <div className="mt-4 pt-4 grid grid-cols-3 gap-3" style={{ borderTop: "1px solid #1e293b" }}>
+            <div>
+              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p>
+              <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>
+                {material.split(" (")[0]}
+              </p>
+            </div>
+            <div>
+              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
+              <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 600 }}>
+                ₹{totalCost.toFixed(2)}
+              </p>
+            </div>
+            <div>
+              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Density</p>
+              <p style={{ color: "#94a3b8", fontSize: 12, fontFamily: "monospace", fontWeight: 600 }}>
+                {density || "—"}
+              </p>
+            </div>
           </div>
-          <div><p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Density</p><p style={{ color: "#94a3b8", fontSize: 12, fontFamily: "monospace", fontWeight: 600 }}>{MATERIALS[material]?.density || "—"}</p></div>
         </div>
       </div>
-    </div>
+ 
+      {/* ── Share Buttons — Result ke seedhe neeche ── */}
+      {shareData && <ShareActions data={shareData} />}
+    </>
   );
 };
+ 
 
 export const Formula = ({ title, formula, vars }: { title: string; formula: string; vars?: { s: string; d: string }[] }) => (
   <div className="mt-4 rounded-lg p-4" style={{ background: "#0c1222", border: "1px solid #1e293b" }}>

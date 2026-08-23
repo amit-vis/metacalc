@@ -73,7 +73,11 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           />
         </div>
 
-        <Result weight={weight} pieces={pcsNum || 1} material={mat} />
+        <Result weight={weight} pieces={pcsNum || 1} material={mat}
+          calcType="Flat Bar"
+          category="Flat Products"
+          inputs={[{ label: "Width", value: w, unit: "mm" }, { label: "Thickness", value: t, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
+        />
         <Formula title="Flat Bar Formula" formula="W = Width × Thickness × Length × ρ" vars={[{s:"W",d:"Width"},{s:"T",d:"Thickness"},{s:"L",d:"Length"},{s:"ρ",d:"Density"}]} />
       </div>
 

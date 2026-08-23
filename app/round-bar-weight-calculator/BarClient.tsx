@@ -63,7 +63,11 @@ export default function BarClient({ route }: { route: RouteData }) {
           />
         </div>
 
-        <Result weight={weight} pieces={pcsNum || 1} material={mat} />
+        <Result weight={weight} pieces={pcsNum || 1} material={mat}
+          calcType="Round Bar"
+          category="Bar / Rod"
+          inputs={[{ label: "Diameter", value: dia, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
+        />
         <Formula title="Round Bar Formula" formula="W = π/4 × D² × L × ρ" vars={[{s:"D",d:"Diameter"},{s:"L",d:"Length"},{s:"ρ",d:"Density"}]} />
       </div>
 

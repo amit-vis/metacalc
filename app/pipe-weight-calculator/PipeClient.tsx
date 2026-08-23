@@ -83,7 +83,14 @@ export default function PipeClient({ route }: { route: RouteData }) {
           </div>
         )}
         
-        <Result weight={weight} pieces={pcsNum} material={mat} />
+        <Result weight={weight} pieces={pcsNum} material={mat}
+          calcType={shape === "round" ? "Round Pipe" : "Rectangular Tube"}
+          category="Pipe / Tube"
+          inputs={shape === "round"
+            ? [{ label: "Outer Diameter", value: od, unit: "mm" }, { label: "Wall Thickness", value: wt, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]
+            : [{ label: "Width", value: sqW, unit: "mm" }, { label: "Height", value: sqH, unit: "mm" }, { label: "Wall Thickness", value: sqT, unit: "mm" }, { label: "Length", value: sqL, unit: "mm" }]
+          }
+        />
         
         <Formula title="Pipe Weight Formula" formula={shape==="round"?"W = π/4 × (OD² − ID²) × L × ρ":"W = [W×H − (W−2t)(H−2t)] × L × ρ"}
           vars={[{s:"OD",d:"Outer Diameter"},{s:"ID",d:"Inner Diameter"},{s:"L",d:"Length in meters"},{s:"ρ",d:"Material Density in kg/m³"}]} />
