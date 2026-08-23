@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 100 100">
+  <!-- Orange Rounded Background -->
+  <rect width="100" height="100" rx="25" fill="#f97316" />
+  
+  <!-- Gear Teeth -->
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" />
+  <rect x="28" y="46" width="44" height="8" fill="#0f172a" />
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" transform="rotate(45 50 50)" />
+  <rect x="46" y="28" width="8" height="44" fill="#0f172a" transform="rotate(-45 50 50)" />
+  
+  <!-- Gear Main Body -->
+  <circle cx="50" cy="50" r="14" fill="#0f172a" />
+  
+  <!-- Inner Hole (Matches Orange Background) -->
+  <circle cx="50" cy="50" r="5" fill="#f97316" />
+</svg>
