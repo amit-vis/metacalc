@@ -52,7 +52,7 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link className="px-2 py-2 rounded-lg text-xs border border-slate-800" href="/saved" >📌 Saved</Link>
+            <Link onClick={() => setMobileNav(false)} className="px-2 py-2 rounded-lg text-xs border border-slate-800" href="/saved" >📌 Saved</Link>
           </div>
         )}
       </div>
