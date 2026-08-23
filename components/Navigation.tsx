@@ -33,6 +33,7 @@ export function Header() {
                 </Link>
               );
             })}
+            <Link href="/saved">📌 Saved</Link>
           </nav>
 
           <button onClick={() => setMobileNav(!mobileNav)} className="lg:hidden px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400">
@@ -51,6 +52,7 @@ export function Header() {
                 </Link>
               );
             })}
+            <Link className="px-2 py-2 rounded-lg text-xs border border-slate-800" href="/saved" >📌 Saved</Link>
           </div>
         )}
       </div>

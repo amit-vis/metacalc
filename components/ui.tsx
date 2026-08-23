@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MATERIALS, ROUTES, RouteData } from "../lib/data";
 import metalRates from "../lib/metalRates.json";
 import ShareActions,{ShareData, CalcInput} from "./sahresbuttons";
+import SaveButton from "./SaveButton";
 
 interface ResultProps {
   weight: number;
@@ -217,6 +218,20 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
  
       {/* ── Share Buttons — Result ke seedhe neeche ── */}
       {shareData && <ShareActions data={shareData} />}
+
+      {/* ── Save Button ── */}
+      <SaveButton
+        calcType={shareData.calcType || "Weight Calculator"}
+        category={shareData.category || "General"}
+        material={material}
+        inputs={shareData.inputs || []}
+        unitWeight={weight}
+        pieces={pieces || 1}
+        totalWeight={total}
+        density={density}
+        costPerKg={ppkg}
+        totalCost={totalCost}
+      />
     </>
   );
 };
