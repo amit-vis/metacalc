@@ -15,7 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/channel-weight-calculator',
     '/beam-weight-calculator',
     '/density-chart',
-    '/is-808-steel-table'
+    '/is-808-steel-table',
+    "/square-bar-weight-calculator",
+    "/tmt-bar-weight-calculator",
+    "/ms-pipe-weight-chart"
   ];
 
   return routes.map((route) => ({

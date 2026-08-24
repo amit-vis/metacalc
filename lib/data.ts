@@ -16,6 +16,21 @@ export const MATERIALS: Record<string, MaterialData> = {
   "Nickel 200": { density: 8900, color: "#78716c" },
 };
 
+// ── TMT Bar Data (IS 1786) ──
+export const TMT_SIZES: Record<string, { kgPerM: number; grade: string }> = {
+  "6":  { kgPerM: 0.222, grade: "Fe 500D" },
+  "8":  { kgPerM: 0.395, grade: "Fe 500D" },
+  "10": { kgPerM: 0.617, grade: "Fe 500D" },
+  "12": { kgPerM: 0.889, grade: "Fe 500D" },
+  "16": { kgPerM: 1.580, grade: "Fe 500D" },
+  "20": { kgPerM: 2.466, grade: "Fe 500D" },
+  "25": { kgPerM: 3.853, grade: "Fe 500D" },
+  "28": { kgPerM: 4.834, grade: "Fe 500D" },
+  "32": { kgPerM: 6.313, grade: "Fe 500D" },
+  "36": { kgPerM: 7.990, grade: "Fe 500D" },
+  "40": { kgPerM: 9.865, grade: "Fe 500D" },
+};
+
 export const BOLT_DATA: Record<string, { weight: number; nut: number }> = {
   M6: { weight: 0.0087, nut: 0.0032 }, M8: { weight: 0.0163, nut: 0.0074 },
   M10: { weight: 0.0319, nut: 0.0125 }, M12: { weight: 0.0527, nut: 0.0195 },
@@ -116,5 +131,27 @@ export const ROUTES: RouteData[] = [
     metaDesc: "Searchable IS 808 steel table with 100+ sections — ISMB, ISLB, ISWB, ISHB beams, ISMC, ISLC channels & ISA angles. Weight per metre, Ixx, Zxx, dimensions. Free lookup.",
     h1: "IS 808 Steel Section Table — Searchable",
     subtitle: "Search 100+ structural steel sections — ISMB, ISMC, ISA, ISLB, ISWB, ISHB — with full dimensions & properties",
+  },
+  // ── NEW PAGES ──
+  {
+    id: "tmt", path: "tmt-bar-weight-calculator", label: "TMT Bar", icon: "⦿",
+    metaTitle: "TMT Bar Weight Calculator — 8mm to 40mm Rebar Weight per Meter & per Piece",
+    metaDesc: "Calculate TMT bar weight per meter and per 12m piece. Standard sizes 8mm to 40mm with D²/162 formula. Find how many TMT bars in 1 ton. IS 1786 weight chart included.",
+    h1: "TMT Bar Weight Calculator (IS 1786)",
+    subtitle: "Calculate TMT rebar weight per meter — standard sizes 8mm to 40mm with D²/162 formula",
+  },
+  {
+    id: "squarebar", path: "square-bar-weight-calculator", label: "Square Bar", icon: "◼",
+    metaTitle: "Square Bar Weight Calculator — MS Square Bar Weight per Meter in Kg",
+    metaDesc: "Calculate MS square bar weight per meter by entering side dimension & length in mm. Supports 12 materials. Side² × 0.00785 shortcut formula. Weight chart for 8mm to 50mm.",
+    h1: "Square Bar Weight Calculator",
+    subtitle: "Calculate weight of solid square bars — Side² × Length × Density formula with 12 material options",
+  },
+  {
+    id: "pipechart", path: "ms-pipe-weight-chart", label: "Pipe Chart", icon: "📏",
+    metaTitle: "MS Pipe Weight Chart — ½″ to 12″ Pipe Weight per Meter SCH 40/80/160",
+    metaDesc: "Complete MS pipe weight chart from ½ inch to 12 inch in SCH 10, SCH 40, SCH 80 & SCH 160. Weight per meter and per 6m/12m length. Free reference table for engineers.",
+    h1: "MS Pipe Weight Chart — All Schedules",
+    subtitle: "Complete pipe weight reference from ½″ to 12″ — SCH 10, SCH 40, SCH 80 & SCH 160 with NB, OD & wall thickness",
   },
 ];
