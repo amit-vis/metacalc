@@ -9,7 +9,7 @@ const route = ROUTES.find(r => r.id === "is808") || {
   icon: "📋",
   h1: "IS 808 Steel Section Table — Searchable",
   subtitle: "Search 100+ standard structural steel sections — ISMB beams, ISMC channels, ISA angles, ISLB, ISWB, ISHB — with full dimensions and section properties from IS 808.",
-  metaTitle: "IS 808 Steel Table — ISMB, ISMC, ISA Weight & Properties | MetalCalc",
+  metaTitle: "IS 808 Steel Table — ISMB, ISMC, ISA Weight & Properties | MetaCalc",
   metaDesc: "Searchable IS 808 steel section table with weight per metre, dimensions, moment of inertia (Ixx), section modulus (Zxx) for all ISMB, ISLB, ISWB, ISHB, ISMC, ISLC, and ISA sections. Free engineering reference.",
   faq: [],
 };

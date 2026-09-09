@@ -14,6 +14,9 @@ export const MATERIALS: Record<string, MaterialData> = {
   "Zinc": { density: 7130, color: "#9ca3af" },
   "Lead": { density: 11340, color: "#52525b" },
   "Nickel 200": { density: 8900, color: "#78716c" },
+  // ── NEW: GI pipe is the most searched pipe type in India ──
+  "GI (Galvanized Iron)": { density: 7850, color: "#71717a" },
+  "EN8 Carbon Steel": { density: 7850, color: "#57534e" },
 };
 
 // ── TMT Bar Data (IS 1786) ──
@@ -64,29 +67,29 @@ export const ROUTES: RouteData[] = [
   },
   {
     id: "pipe", path: "pipe-weight-calculator", label: "Pipe / Tube", icon: "⊘",
-    metaTitle: "Pipe Weight Calculator — MS, GI, SS Pipe Weight per Meter in Kg",
-    metaDesc: "Calculate pipe weight per meter for round MS, GI & SS pipes and square/rectangular tubes. Enter OD, wall thickness & length — get instant weight in kg. Free online tool.",
+    metaTitle: "Pipe Weight Calculator — MS, GI, SS Round & Box Pipe Weight per Meter/Foot in Kg",
+    metaDesc: "Calculate pipe weight per meter and per foot for round MS, GI & SS pipes, box pipe, square & rectangular hollow tubes. Enter OD, wall thickness & length — get instant weight in kg. Free online tool.",
     h1: "Pipe & Tube Weight Calculator",
-    subtitle: "Calculate weight of round pipes, square tubes, and rectangular hollow sections in MS, SS & GI",
+    subtitle: "Calculate weight of round pipes, square tubes, box pipes and rectangular hollow sections in MS, SS & GI",
   },
   {
     id: "plate", path: "plate-weight-calculator", label: "Plate / Sheet", icon: "▭",
-    metaTitle: "MS Plate Weight Calculator — Steel Sheet Weight per Sq Meter in Kg",
-    metaDesc: "Calculate MS plate & steel sheet weight by entering length, width & thickness in mm. Supports SS 304, SS 316, aluminium, copper. Weight per sq meter chart included.",
+    metaTitle: "MS Plate Weight Calculator — Steel Sheet & Circle Plate Weight in Kg",
+    metaDesc: "Calculate MS plate, steel sheet & circle plate weight by entering dimensions & thickness in mm. Supports SS 304, SS 316, aluminium, copper. Rectangular & circular plate calculator included.",
     h1: "Metal Plate & Sheet Weight Calculator",
-    subtitle: "Calculate weight of MS, SS & aluminium plates, sheets and shims — any size, any material",
+    subtitle: "Calculate weight of rectangular & circular plates, MS sheets and shims — any size, any material",
   },
   {
     id: "bar", path: "round-bar-weight-calculator", label: "Round Bar", icon: "●",
-    metaTitle: "Round Bar Weight Calculator — MS Rod & TMT Bar Weight per Meter in Kg",
-    metaDesc: "Calculate round bar weight in kg using diameter & length. Uses D²/162 formula for MS bars. Supports TMT rebar, SS rod, copper & brass. Weight per meter chart included.",
-    h1: "Round Bar Weight Calculator",
-    subtitle: "Calculate weight of solid round bars, TMT rebars & rods — D²/162 formula built in",
+    metaTitle: "Round Bar Weight Calculator — MS Rod, Shaft & TMT Bar Weight per Meter in Kg",
+    metaDesc: "Calculate round bar & shaft weight in kg using diameter & length. Uses D²/162 formula for MS bars. Supports TMT rebar, SS rod, copper & brass. Weight per meter chart included.",
+    h1: "Round Bar & Shaft Weight Calculator",
+    subtitle: "Calculate weight of solid round bars, shafts, TMT rebars & rods — D²/162 formula built in",
   },
   {
     id: "flatbar", path: "flat-bar-weight-calculator", label: "Flat Bar", icon: "▬",
     metaTitle: "Flat Bar Weight Calculator — MS Patti Weight per Meter in Kg",
-    metaDesc: "Calculate MS flat bar (patti) weight per meter by entering width, thickness & length in mm. Supports 12 materials including SS 304, aluminium & brass. Free tool.",
+    metaDesc: "Calculate MS flat bar (patti) weight per meter by entering width, thickness & length in mm. Supports 12+ materials including SS 304, aluminium, GI & brass. Free tool.",
     h1: "Flat Bar Weight Calculator",
     subtitle: "Calculate weight of MS patti & rectangular flat bars — width × thickness × length × density",
   },
@@ -99,8 +102,8 @@ export const ROUTES: RouteData[] = [
   },
   {
     id: "bolt", path: "bolt-weight-calculator", label: "Bolt & Nut", icon: "🔩",
-    metaTitle: "Bolt Weight Calculator — M6 to M36 Bolt & Nut Weight in Kg Chart",
-    metaDesc: "Calculate weight of metric bolts M6 to M36 with nut & washer. Enter bolt size, length & quantity — get total weight in kg. ISO standard fastener weight chart included.",
+    metaTitle: "Bolt Weight Calculator — M6 to M36 Bolt, Nut & U Bolt Weight in Kg Chart",
+    metaDesc: "Calculate weight of metric bolts M6 to M36 with nut, washer & U bolt. Enter bolt size, length & quantity — get total weight in kg. ISO standard fastener weight chart included.",
     h1: "Bolt & Nut Weight Calculator",
     subtitle: "Metric bolt weight from M6 to M36 with optional nut & washer — ISO standard weights",
   },
@@ -120,10 +123,10 @@ export const ROUTES: RouteData[] = [
   },
   {
     id: "density", path: "metal-density-chart", label: "Density Chart", icon: "📊",
-    metaTitle: "Metal Density Chart — Steel, SS, Aluminium, Copper Density in kg/m³",
-    metaDesc: "Density of 12 metals in kg/m³ & g/cm³ — MS (7850), SS 304 (7930), aluminium (2710), copper (8940), brass, titanium & more. Free reference table for weight calculations.",
+    metaTitle: "Metal Density Chart — Steel, SS, Aluminium, Copper, GI Density in kg/m³",
+    metaDesc: "Density of 14 metals in kg/m³ & g/cm³ — MS (7850), SS 304 (7930), aluminium (2710), copper (8940), GI, brass, titanium & more. Free reference table for weight calculations.",
     h1: "Metal Density Chart & Reference Table",
-    subtitle: "Density of 12 engineering metals in kg/m³ and g/cm³ — with relative comparison to MS",
+    subtitle: "Density of 14 engineering metals in kg/m³ and g/cm³ — with relative comparison to MS",
   },
   {
     id: "is808", path: "is-808-steel-table", label: "IS 808 Table", icon: "📋",
@@ -132,7 +135,6 @@ export const ROUTES: RouteData[] = [
     h1: "IS 808 Steel Section Table — Searchable",
     subtitle: "Search 100+ structural steel sections — ISMB, ISMC, ISA, ISLB, ISWB, ISHB — with full dimensions & properties",
   },
-  // ── NEW PAGES ──
   {
     id: "tmt", path: "tmt-bar-weight-calculator", label: "TMT Bar", icon: "⦿",
     metaTitle: "TMT Bar Weight Calculator — 8mm to 40mm Rebar Weight per Meter & per Piece",
@@ -149,9 +151,24 @@ export const ROUTES: RouteData[] = [
   },
   {
     id: "pipechart", path: "ms-pipe-weight-chart", label: "Pipe Chart", icon: "📏",
-    metaTitle: "MS Pipe Weight Chart — ½″ to 12″ Pipe Weight per Meter SCH 40/80/160",
-    metaDesc: "Complete MS pipe weight chart from ½ inch to 12 inch in SCH 10, SCH 40, SCH 80 & SCH 160. Weight per meter and per 6m/12m length. Free reference table for engineers.",
+    metaTitle: "MS Pipe Weight Chart — ½″ to 12″ Pipe Weight per Meter & per Foot SCH 40/80/160",
+    metaDesc: "Complete MS pipe weight chart from ½ inch to 12 inch in SCH 10, SCH 40, SCH 80 & SCH 160. Weight per meter, per foot and per 6m/12m length. Free reference table for engineers.",
     h1: "MS Pipe Weight Chart — All Schedules",
     subtitle: "Complete pipe weight reference from ½″ to 12″ — SCH 10, SCH 40, SCH 80 & SCH 160 with NB, OD & wall thickness",
+  },
+  // ── NEW PAGES — based on search query demand ──
+  {
+    id: "circleplate", path: "circle-plate-weight-calculator", label: "Circle Plate", icon: "⬤",
+    metaTitle: "Circle Plate Weight Calculator — Round Plate & Disc Weight in Kg Online",
+    metaDesc: "Calculate circular plate weight by entering diameter & thickness in mm. Supports MS, SS 304, aluminium, copper, GI. Uses π/4 × D² × T × density formula. Free online tool.",
+    h1: "Circle Plate Weight Calculator",
+    subtitle: "Calculate weight of circular plates, round discs & flanges — π/4 × D² × Thickness × Density",
+  },
+  {
+    id: "hollowsection", path: "hollow-section-weight-calculator", label: "Hollow Section", icon: "□",
+    metaTitle: "Hollow Section Weight Calculator — RHS, SHS, CHS Weight per Meter in Kg",
+    metaDesc: "Calculate weight of rectangular (RHS), square (SHS) & circular (CHS) hollow sections per meter. Enter dimensions & wall thickness. MS, SS & GI hollow section weight chart included.",
+    h1: "Hollow Section Weight Calculator (RHS / SHS / CHS)",
+    subtitle: "Calculate weight per meter for rectangular, square & circular hollow sections — with IS 4923 reference",
   },
 ];

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import SavedClient from "./SavedClient";
 
 export const metadata: Metadata = {
-  title: "Saved Calculations — MetalCalc.in",
+  title: "Saved Calculations — MetaCalc.in",
   description: "View, compare and manage your saved metal weight calculations. All data stored offline on your device using IndexedDB.",
   robots: "noindex",  // don't index personal data page
 };

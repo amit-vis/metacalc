@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About Us | MetalCalc.in',
-  description: 'Learn more about MetalCalc.in, the free metal weight calculator for engineers and fabricators.',
+  title: 'About Us | MetaCalc.in',
+  description: 'Learn more about MetaCalc.in, the free metal weight calculator for engineers and fabricators.',
 };
 
 export default function AboutUs() {
@@ -15,7 +15,7 @@ export default function AboutUs() {
         <span className="text-slate-400">About Us</span>
       </div>
       
-      <h1 className="text-3xl font-extrabold text-slate-100 mb-6">About MetalCalc.in</h1>
+      <h1 className="text-3xl font-extrabold text-slate-100 mb-6">About MetaCalc.in</h1>
       
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4 text-slate-300 leading-relaxed text-sm">
         <p>

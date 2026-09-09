@@ -37,7 +37,7 @@ function buildWhatsAppText(d: ShareData): string {
     ?.map((i) => `• ${i.label}: ${i.value} ${i.unit}`)
     .join("\n");
 
-  let text = `📐 *MetalCalc.in — ${d.calcType} Weight*\n`;
+  let text = `📐 *MetaCalc.in — ${d.calcType} Weight*\n`;
   text += `━━━━━━━━━━━━━━━━━━\n`;
   text += `🏗️ *Material:* ${d.material}\n\n`;
   text += `📏 *Dimensions:*\n${inputLines}\n\n`;

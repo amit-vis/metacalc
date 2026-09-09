@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | MetalCalc.in',
-  description: 'Get in touch with the MetalCalc.in team for feedback, suggestions, or advertising inquiries.',
+  title: 'Contact Us | MetaCalc.in',
+  description: 'Get in touch with the MetaCalc.in team for feedback, suggestions, or advertising inquiries.',
 };
 
 export default function Contact() {

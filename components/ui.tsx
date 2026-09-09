@@ -11,24 +11,21 @@ interface ResultProps {
   weight: number;
   pieces: number;
   material: string;
-  // ↓↓↓ NAYE optional props — share ke liye ↓↓↓
-  calcType?: string;       // "Round Pipe" | "MS Angle" | "Flat Bar" etc.
-  category?: string;       // "Pipe / Tube" | "Angle" etc.
-  inputs?: CalcInput[];    // dynamic inputs array
+  calcType?: string;
+  category?: string;
+  inputs?: CalcInput[];
 }
 export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
   const adRef = useRef<HTMLDivElement>(null);
-
-  // 1. तय करें कि होरिजेंटल है या स्क्वायर
   const isHorizontal = size === "banner" || size === "leaderboard";
-  
-  // 2. उसी हिसाब से Adsterra की सही Placement ID और डाइमेंशन सेट करें
   const placementId = isHorizontal ? process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID
    : process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID;
   const width = isHorizontal ? 728 : 300;
   const height = isHorizontal ? 90 : 250;
 
   useEffect(() => {
+    // ── FIX: Guard against undefined placementId ──
+    if (!placementId) return;
     if (adRef.current && !adRef.current.firstChild) {
       const confScript = document.createElement('script');
       confScript.type = 'text/javascript';
@@ -62,12 +59,12 @@ export const AD = ({ position, size = "banner" }: { position: string; size?: "ba
   );
 };
 
-export const Input = ({ label, unit, value, onChange, info,error, errorMessage }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string; error?: boolean; errorMessage?: string }) => (
+export const Input = ({ label, unit, value, onChange, info, error, errorMessage }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string; error?: boolean; errorMessage?: string }) => (
   <div className="flex flex-col gap-1">
     <label style={{ fontSize: 11, color: "#94a3b8", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>
       {label}{info && <span style={{ color: "#64748b", fontWeight: 400, textTransform: "none", marginLeft: 5, fontSize: 10 }}>({info})</span>}
     </label>
-    <div className="flex items-center rounded-lg overflow-hidden" style={{ border: "1.5px solid #334155", background: "#0f172a" }}>
+    <div className="flex items-center rounded-lg overflow-hidden" style={{ border: `1.5px solid ${error ? "#ef4444" : "#334155"}`, background: "#0f172a" }}>
       <input type="number" value={value} onChange={e => onChange(e.target.value)} min={0} step="any"
         className="flex-1 px-3 py-2.5 outline-none" style={{ background: "transparent", color: "#f1f5f9", fontSize: 16, fontFamily: "'JetBrains Mono',monospace", border: "none", width: "100%" }} />
       {unit && <span className="px-3 py-2.5 flex-shrink-0" style={{ background: "#1e293b", color: "#f97316", fontSize: 12, fontWeight: 700, fontFamily: "monospace", borderLeft: "1.5px solid #334155" }}>{unit}</span>}
@@ -89,6 +86,9 @@ export const Select = ({ label, value, onChange, options }: { label: string; val
 );
 
 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  RESULT — FIXED: Cost rate now matches on calcType, not material
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 export const Result = ({ weight, pieces, material, calcType, category, inputs }: ResultProps) => {
   if (!weight || weight <= 0 || isNaN(weight)) {
     return null;
@@ -96,27 +96,35 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
  
   const total = weight * (pieces || 1);
   const ratesObj = metalRates.rates as { [key: string]: number };
-  let rateKey = "ms_plate";
- 
+
+  // ── FIX: Match rate using calcType (not material name) ──
+  let rateKey = "ms_plate"; // default fallback
+  const typeLower = (calcType || "").toLowerCase();
   const matLower = material.toLowerCase();
-  if (matLower.includes("gi pipe")) {
+
+  // Check if GI material is selected — GI has its own rate
+  if (matLower.includes("gi") || matLower.includes("galvanized")) {
     rateKey = "gi_pipe";
-  } else if (matLower.includes("pipe") || matLower.includes("tube")) {
+  } else if (typeLower.includes("pipe") || typeLower.includes("tube") || typeLower.includes("hollow")) {
     rateKey = "ms_pipe";
-  } else if (matLower.includes("plate") || matLower.includes("sheet")) {
+  } else if (typeLower.includes("plate") || typeLower.includes("sheet") || typeLower.includes("circle")) {
     rateKey = "ms_plate";
-  } else if (matLower.includes("round")) {
+  } else if (typeLower.includes("round") || typeLower.includes("tmt") || typeLower.includes("shaft")) {
     rateKey = "ms_round_bar";
-  } else if (matLower.includes("flat")) {
+  } else if (typeLower.includes("flat") || typeLower.includes("patti")) {
     rateKey = "ms_flat_bar";
-  } else if (matLower.includes("angle")) {
+  } else if (typeLower.includes("angle") || typeLower.includes("isa")) {
     rateKey = "ms_angle";
-  } else if (matLower.includes("channel")) {
+  } else if (typeLower.includes("channel") || typeLower.includes("ismc")) {
     rateKey = "channel";
-  } else if (matLower.includes("beam")) {
+  } else if (typeLower.includes("beam") || typeLower.includes("ismb")) {
     rateKey = "i_beam";
+  } else if (typeLower.includes("bolt") || typeLower.includes("nut") || typeLower.includes("fastener")) {
+    rateKey = "ms_round_bar";
+  } else if (typeLower.includes("square")) {
+    rateKey = "ms_round_bar";
   }
- 
+
   const ppkg = ratesObj[rateKey] || 65;
   const density = MATERIALS[material]?.density || 7850;
   const totalCost = total * ppkg;
@@ -127,8 +135,10 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
       : w < 1
       ? `${(w * 1000).toFixed(1)} gm`
       : `${w.toFixed(3)} kg`;
+
+  // ── Check if GI is selected — show note about zinc coating ──
+  const isGI = matLower.includes("gi") || matLower.includes("galvanized");
  
-  // ── ShareData ──
   const shareData: ShareData = {
     calcType:   calcType   || "Weight Calculator",
     category:   category   || "General",
@@ -144,7 +154,6 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
  
   return (
     <>
-      {/* ── Existing Result Card ── */}
       <div
         className="mt-5 rounded-xl overflow-hidden"
         style={{
@@ -193,6 +202,14 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
               </div>
             )}
           </div>
+
+          {/* ── GI Note ── */}
+          {isGI && (
+            <p style={{ color: "#facc15", fontSize: 11, marginTop: 8, padding: "6px 10px", background: "rgba(250,204,21,0.08)", borderRadius: 6, border: "1px solid rgba(250,204,21,0.15)" }}>
+              ⚠️ GI weight shown is base MS weight. Zinc coating adds approx. 2–5% to actual weight.
+            </p>
+          )}
+
           <div className="mt-4 pt-4 grid grid-cols-3 gap-3" style={{ borderTop: "1px solid #1e293b" }}>
             <div>
               <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p>
@@ -216,10 +233,8 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
         </div>
       </div>
  
-      {/* ── Share Buttons — Result ke seedhe neeche ── */}
       {shareData && <ShareActions data={shareData} />}
 
-      {/* ── Save Button ── */}
       <SaveButton
         calcType={shareData.calcType || "Weight Calculator"}
         category={shareData.category || "General"}
@@ -253,13 +268,45 @@ export const Breadcrumb = ({ page }: { page: RouteData }) => (
   </div>
 );
 
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  RELATED CALCS — FIXED: Context-aware related pages
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const RELATED_MAP: Record<string, string[]> = {
+  pipe:           ["pipechart", "hollowsection", "plate", "flatbar"],
+  plate:          ["circleplate", "flatbar", "pipe", "bar"],
+  bar:            ["tmt", "squarebar", "flatbar", "pipe"],
+  flatbar:        ["plate", "squarebar", "bar", "pipe"],
+  angle:          ["channel", "beam", "is808", "flatbar"],
+  bolt:           ["pipe", "flatbar", "angle", "bar"],
+  channel:        ["beam", "angle", "is808", "pipe"],
+  beam:           ["channel", "angle", "is808", "plate"],
+  density:        ["pipe", "plate", "bar", "flatbar"],
+  is808:          ["beam", "channel", "angle", "density"],
+  tmt:            ["bar", "squarebar", "pipe", "angle"],
+  squarebar:      ["bar", "flatbar", "tmt", "pipe"],
+  pipechart:      ["pipe", "hollowsection", "plate", "beam"],
+  circleplate:    ["plate", "pipe", "flatbar", "bar"],
+  hollowsection:  ["pipe", "pipechart", "plate", "channel"],
+};
+
 export const RelatedCalcs = ({ currentId }: { currentId: string }) => {
-  const related = ROUTES.filter(r => r.id !== currentId && r.id !== "home" && r.id !== "density").slice(0, 4);
+  const relatedIds = RELATED_MAP[currentId] || [];
+  const related = relatedIds
+    .map(id => ROUTES.find(r => r.id === id))
+    .filter((r): r is RouteData => r !== undefined)
+    .slice(0, 4);
+
+  // Fallback: if no mapping, use old logic
+  const finalRelated = related.length > 0
+    ? related
+    : ROUTES.filter(r => r.id !== currentId && r.id !== "home").slice(0, 4);
+
   return (
     <div className="mt-6 rounded-xl p-5" style={{ background: "#111827", border: "1px solid #1e293b" }}>
       <h3 style={{ color: "#f97316", fontWeight: 700, fontSize: 13, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>Related Calculators</h3>
       <div className="grid grid-cols-2 gap-3">
-        {related.map(r => (
+        {finalRelated.map(r => (
           <Link href={`/${r.path}`} key={r.id} className="p-3 rounded-lg cursor-pointer transition-all group hover:border-orange-500" style={{ background: "#0a0f1a", border: "1px solid #1e293b" }}>
             <span style={{ fontSize: 18 }}>{r.icon}</span>
             <p style={{ color: "#e2e8f0", fontSize: 13, fontWeight: 600, marginTop: 4 }}>{r.label}</p>

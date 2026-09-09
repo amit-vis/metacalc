@@ -79,7 +79,7 @@ export function PWAInstallBanner() {
         </div>
         <div>
           <p style={{ color: "#f1f5f9", fontSize: 13, fontWeight: 700 }}>
-            Install MetalCalc
+            Install MetaCalc
           </p>
           <p style={{ color: "#64748b", fontSize: 11 }}>
             Works offline • No app store needed

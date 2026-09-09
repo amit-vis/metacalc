@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer | MetalCalc.in',
-  description: 'Legal disclaimer and terms of use for MetalCalc.in calculations.',
+  title: 'Disclaimer | MetaCalc.in',
+  description: 'Legal disclaimer and terms of use for MetaCalc.in calculations.',
 };
 
 export default function Disclaimer() {
@@ -31,7 +31,7 @@ export default function Disclaimer() {
         </p>
 
         <p>
-          MetalCalc.in, its developers, and owners shall not be held liable for any direct, indirect, incidental, or consequential damages, losses, or expenses arising from the use of, or inability to use, our calculators and data.
+          MetaCalc.in, its developers, and owners shall not be held liable for any direct, indirect, incidental, or consequential damages, losses, or expenses arising from the use of, or inability to use, our calculators and data.
         </p>
       </div>
     </div>

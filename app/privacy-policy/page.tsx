@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | MetalCalc.in',
-  description: 'Privacy Policy document for MetalCalc.in.',
+  title: 'Privacy Policy | MetaCalc.in',
+  description: 'Privacy Policy document for MetaCalc.in.',
 };
 
 export default function PrivacyPolicy() {
@@ -19,17 +19,17 @@ export default function PrivacyPolicy() {
       
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4 text-slate-300 leading-relaxed text-sm">
         <p>
-          At <strong>MetalCalc.in</strong>, accessible from https://metalcalc.in, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by MetalCalc.in and how we use it.
+          At <strong>MetaCalc.in</strong>, accessible from https://metacalc.in, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by MetaCalc.in and how we use it.
         </p>
 
         <h2 className="text-lg font-bold text-slate-100 mt-4 mb-2">Log Files</h2>
         <p>
-          MetalCalc.in follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
+          MetaCalc.in follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.
         </p>
 
         <h2 className="text-lg font-bold text-slate-100 mt-4 mb-2">Cookies and Web Beacons</h2>
         <p>
-          Like any other website, MetalCalc.in uses "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.
+          Like any other website, MetaCalc.in uses "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.
         </p>
 
         <h2 className="text-lg font-bold text-slate-100 mt-4 mb-2">Google DoubleClick DART Cookie</h2>

@@ -1,30 +1,42 @@
 import { MetadataRoute } from 'next';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // ⚠️ CONFIRM YOUR DOMAIN: metacalc.in ya metacalc.in?
   const baseUrl = 'https://metacalc.in';
 
-  // आपके सभी कैलकुलेटर्स और पेजों के रूट्स
   const routes = [
-    '',
-    '/pipe-weight-calculator',
-    '/plate-weight-calculator',
-    '/round-bar-weight-calculator',
-    '/flat-bar-weight-calculator',
-    '/angle-weight-calculator',
-    '/bolt-weight-calculator',
-    '/channel-weight-calculator',
-    '/beam-weight-calculator',
-    '/density-chart',
-    '/is-808-steel-table',
-    "/square-bar-weight-calculator",
-    "/tmt-bar-weight-calculator",
-    "/ms-pipe-weight-chart"
+    // ── Core pages (highest priority) ──
+    { path: '',                                priority: 1.0 },
+    { path: '/pipe-weight-calculator',         priority: 0.9 },
+    { path: '/plate-weight-calculator',        priority: 0.9 },
+    { path: '/round-bar-weight-calculator',    priority: 0.9 },
+    { path: '/flat-bar-weight-calculator',     priority: 0.9 },
+    // ── Structural ──
+    { path: '/angle-weight-calculator',        priority: 0.8 },
+    { path: '/channel-weight-calculator',      priority: 0.8 },
+    { path: '/beam-weight-calculator',         priority: 0.8 },
+    { path: '/bolt-weight-calculator',         priority: 0.8 },
+    // ── Specialty ──
+    { path: '/tmt-bar-weight-calculator',      priority: 0.8 },
+    { path: '/square-bar-weight-calculator',   priority: 0.8 },
+    { path: '/ms-pipe-weight-chart',           priority: 0.8 },
+    // ── Reference ──
+    { path: '/metal-density-chart',            priority: 0.7 },
+    { path: '/is-808-steel-table',             priority: 0.7 },
+    // ── NEW PAGES ──
+    { path: '/circle-plate-weight-calculator', priority: 0.8 },
+    { path: '/hollow-section-weight-calculator', priority: 0.8 },
+    // ── Legal / Info ──
+    { path: '/about-us',                       priority: 0.3 },
+    { path: '/contact',                        priority: 0.3 },
+    { path: '/privacy-policy',                 priority: 0.2 },
+    { path: '/disclaimer',                     priority: 0.2 },
   ];
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${baseUrl}${route.path}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: route.priority >= 0.8 ? 'weekly' : 'monthly',
+    priority: route.priority,
   }));
 }
