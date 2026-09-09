@@ -19,7 +19,7 @@ export default function AboutUs() {
       
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4 text-slate-300 leading-relaxed text-sm">
         <p>
-          Welcome to <strong className="text-orange-500">MetalCalc.in</strong>, your number one source for accurate and fast metal weight calculations. We are dedicated to providing you with the very best calculation tools, with an emphasis on accuracy, ease of use, and comprehensive material databases.
+          Welcome to <strong className="text-orange-500">MetaCalc.in</strong>, your number one source for accurate and fast metal weight calculations. We are dedicated to providing you with the very best calculation tools, with an emphasis on accuracy, ease of use, and comprehensive material databases.
         </p>
         <h2 className="text-lg font-bold text-slate-100 mt-6 mb-2">Our Mission</h2>
         <p>

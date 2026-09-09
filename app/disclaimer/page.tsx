@@ -22,7 +22,7 @@ export default function Disclaimer() {
         
         <h2 className="text-lg font-bold text-slate-100 mt-4 mb-2">For Estimation Purposes Only</h2>
         <p>
-          The calculators and data provided on <strong className="text-orange-500">MetalCalc.in</strong> are strictly for general estimation and educational purposes. While we strive to ensure that the formulas and density values used are as accurate as possible, theoretical weight often differs from actual scale weight due to manufacturing tolerances, material variations, and surface finishes.
+          The calculators and data provided on <strong className="text-orange-500">MetaCalc.in</strong> are strictly for general estimation and educational purposes. While we strive to ensure that the formulas and density values used are as accurate as possible, theoretical weight often differs from actual scale weight due to manufacturing tolerances, material variations, and surface finishes.
         </p>
 
         <h2 className="text-lg font-bold text-slate-100 mt-4 mb-2">No Professional Liability</h2>
