@@ -22,6 +22,8 @@ export const metadata: Metadata = {
 const faqItems = [
   { q: "What is the weight of 2 inch MS pipe per meter?", a: "A 2-inch (60.3mm OD) Mild Steel pipe weighs approximately 5.44 kg per meter." },
   { q: "Does this calculator work for both seamless and welded pipes?", a: "Yes, the weight calculation formula applies to both seamless and ERW (welded) pipes." },
+  { q: "Why do I need to enter Outer Diameter (OD) instead of Nominal Bore (NB)?", a: "NB (Nominal Bore) is a standard pipe designation, not the exact physical measurement. To calculate the precise volume and weight, the exact physical Outer Diameter (OD) in mm is required." },
+  { q: "How accurate is the rectangular tube weight calculation?", a: "The rectangular and square hollow section (RHS/SHS) calculation is highly accurate as it subtracts the inner hollow volume from the total outer volume. Just ensure you enter the exact wall thickness." }
   // ... add all your FAQ items here
 ];
 

@@ -11,11 +11,14 @@ export default function BeamClient({ route }: { route: RouteData }) {
   // 1. लंबाई का एरर चेक करें (0, माइनस या खाली होने पर)
   const lenNum = parseFloat(len);
   const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
+  const pcsNum = parseInt(pcs);
+  const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
 
   const weight = useMemo(() => { 
-    const wt = BEAM_SIZES[size]; 
-    return wt && !isLenError ? wt * (lenNum / 1000) : 0; 
-  }, [size, lenNum, isLenError]);
+    const wt = BEAM_SIZES[size];
+    if (!wt || isLenError || isPcsError) return 0; 
+    return wt * (lenNum / 1000); 
+  }, [size, lenNum, isLenError, isPcsError]);
 
   return (
     <div>

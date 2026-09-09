@@ -10,23 +10,15 @@ export default function AngleClient({ route }: { route: RouteData }) {
 
   const lenNum = parseFloat(len);
   const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
+  const pcsNum = parseInt(pcs);
+  const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
   
-  const weight = useMemo(() => { 
-    const wt = ANGLE_SIZES[size]; return wt ? wt*(parseFloat(len)/1000||0) : 0; 
-  }, [size,len]);
+ const weight = useMemo(() => { 
+  const wt = ANGLE_SIZES[size]; 
+  if (!wt || isLenError || isPcsError) return 0;
+  return wt * (lenNum / 1000);    // ← wt check upar ho gaya, dobara check mat karo
+}, [size, lenNum, isLenError, isPcsError]);
 
-  // const shareData: ShareData = {
-  //   material:    size,
-  //   inputs: [
-  //     { label: "Length", value: len, unit: "mm" }
-  //   ],
-  //   unitWeight:  weight,
-  //   pieces:      pcs,
-  //   totalWeight: total,
-  //   density:     density,
-  //   costPerKg:   ppkg,
-  //   totalCost:   total * ppkg,
-  // };
 
   return (
     <div>
