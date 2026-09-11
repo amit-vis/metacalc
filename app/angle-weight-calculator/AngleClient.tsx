@@ -13,12 +13,11 @@ export default function AngleClient({ route }: { route: RouteData }) {
   const pcsNum = parseInt(pcs);
   const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
   
- const weight = useMemo(() => { 
-  const wt = ANGLE_SIZES[size]; 
-  if (!wt || isLenError || isPcsError) return 0;
-  return wt * (lenNum / 1000);    // ← wt check upar ho gaya, dobara check mat karo
-}, [size, lenNum, isLenError, isPcsError]);
-
+  const weight = useMemo(() => { 
+    const wt = ANGLE_SIZES[size]; 
+    if (!wt || isLenError || isPcsError) return 0;
+    return wt * (lenNum / 1000);
+  }, [size, lenNum, isLenError, isPcsError]);
 
   return (
     <div>
@@ -30,8 +29,8 @@ export default function AngleClient({ route }: { route: RouteData }) {
         <Select label="Standard Size" value={size} onChange={setSize} options={Object.keys(ANGLE_SIZES).map(k => ({value:k, label:`${k} mm — ${ANGLE_SIZES[k]} kg/m`}))} />
         <div className="grid grid-cols-2 gap-3 mt-3">
           <Input label="Length" unit="mm" value={len} onChange={setLen} 
-          error={isLenError}
-          errorMessage="Length must be greater than 0"
+            error={isLenError}
+            errorMessage="Length must be greater than 0"
           />
           <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
         </div>
@@ -40,37 +39,145 @@ export default function AngleClient({ route }: { route: RouteData }) {
           category="Structural"
           inputs={[{ label: "Size", value: size, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
         />
-        {/* <ShareActions /> */}
         <Formula title="Angle Weight" formula="W = Unit Weight (kg/m) × Length (m)" vars={[{s:"Ref",d:"IS 808 Standard"}]} />
       </div>
+
       <AD position="Below Angle Calculator" size="incontent" />
+
+      {/* ── SEO BLOCK 1: How angle weight is calculated ── */}
       <SEOBlock>
-        <h2 className="text-slate-200 text-[16px] font-bold mb-3">IS 808 Equal Angle Weight Chart</h2>
-        <p className="mb-3">Structural angles have curved inner roots, which means calculating them by simple volume formulas leads to errors. This tool uses exact unit weights defined by the <strong>Indian Standard IS 808</strong>.</p>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">How MS Angle Weight Is Calculated</h2>
+        <p className="mb-3">
+          Structural steel angles cannot be weighed accurately using simple width × thickness × length formulas. 
+          Unlike flat bars, rolled angles have a curved inner root radius at the junction of the two legs and 
+          rounded toes at the outer edges. These curves add material that a rectangular cross-section calculation 
+          would miss, leading to underestimation of 3–8% depending on the size.
+        </p>
+        <p className="mb-3">
+          This calculator uses the exact unit weight per metre as published in IS 808 (Dimensions for Hot Rolled 
+          Steel Beam, Column, Channel and Angle Sections). Select the angle size, enter the length in mm, and the 
+          tool multiplies the unit weight by the length to give the total weight in kg.
+        </p>
+        <p className="mb-4">
+          All angles listed here are equal angles (ISA — Indian Standard Angle) where both legs are the same width. 
+          The designation "50×50×5" means both legs are 50mm wide and the thickness is 5mm throughout. Standard 
+          supply lengths are 6 metres and 12 metres, though custom cutting is available from most stockists.
+        </p>
+
+        <h3 className="text-slate-300 text-[14px] font-bold mb-2">Worked Example — 50×50×6 Angle, 12m Length, 20 Pieces</h3>
+        <p className="mb-2">
+          For a roof truss fabrication job requiring 20 pieces of 50×50×6 angle at 12 metres each:
+        </p>
+        <ul className="list-disc list-inside text-slate-400 text-[13px] mb-4 space-y-1">
+          <li>Unit weight of 50×50×6 (IS 808) = 4.47 kg/m</li>
+          <li>Weight per 12m piece = 4.47 × 12 = 53.64 kg</li>
+          <li>Total weight for 20 pieces = 53.64 × 20 = <span className="text-green-400 font-bold">1,072.8 kg (1.07 tonnes)</span></li>
+        </ul>
+        <p className="text-slate-400 text-[13px]">
+          When ordering, add 3–5% extra for cutting waste, end trims, and manufacturing tolerance — approximately 
+          1.1 to 1.13 tonnes for this example.
+        </p>
+      </SEOBlock>
+
+      {/* ── SEO BLOCK 2: Full weight chart ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">IS 808 Equal Angle Weight Chart — Complete Reference</h2>
+        <p className="mb-3">
+          All standard equal angle sizes from 25×25 to 150×150 as per IS 808, with weight per metre, weight per 
+          standard length, and pieces per tonne. These are the most commonly stocked sizes at steel dealers.
+        </p>
         <table className="w-full border-collapse text-[12px]">
           <thead>
             <tr className="bg-slate-900">
-              {["Size (mm)","Weight (kg/m)","6m Weight (kg)"].map(h => <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+              {["Size (mm)", "Thickness", "kg/m", "6m Piece (kg)", "12m Piece (kg)", "Pieces/Tonne (12m)"].map(h => (
+                <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {Object.entries(ANGLE_SIZES).slice(0, 7).map(([k,v]) => (
-              <tr key={k} className="border-b border-slate-800">
-                <td className="px-3 py-2 text-orange-500 font-mono font-bold">{k}</td>
-                <td className="px-3 py-2 text-slate-300 font-mono">{v}</td>
-                <td className="px-3 py-2 text-slate-300 font-mono">{(v*6).toFixed(1)}</td>
-              </tr>
-            ))}
+            {Object.entries(ANGLE_SIZES).map(([k, v]) => {
+              const parts = k.split("x");
+              const thickness = parts[2] || "—";
+              const per12m = v * 12;
+              const pcsPerTonne = Math.floor(1000 / per12m);
+              return (
+                <tr key={k} className="border-b border-slate-800">
+                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{parts[0]}×{parts[1]}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{thickness} mm</td>
+                  <td className="px-3 py-2 text-green-400 font-mono font-bold">{v}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{(v * 6).toFixed(1)}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{per12m.toFixed(1)}</td>
+                  <td className="px-3 py-2 text-slate-400 font-mono">{pcsPerTonne}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
+        <p className="mt-3 text-slate-500 text-[12px]">
+          Source: IS 808:1989 / IS 808:2021 (Bureau of Indian Standards). Actual weights may vary ±2.5% due to 
+          rolling tolerances as per IS 1852.
+        </p>
       </SEOBlock>
+
+      {/* ── SEO BLOCK 3: Applications ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Common Applications of MS Angles</h2>
+        <p className="mb-3">
+          In roof trusses, angles form the top chord, bottom chord, and diagonal web members. A typical Pratt or 
+          Howe truss for a 15m span industrial shed uses ISA 65×65×6 to ISA 100×100×8 depending on loading. 
+          The angles are connected using gusset plates and bolts or welds at each node.
+        </p>
+        <p className="mb-3">
+          In building frames, angles serve as bracing members (cross bracing or K-bracing) that resist lateral forces 
+          from wind and seismic loads. Tower structures — transmission line towers, telecom towers, and observation 
+          towers — are almost entirely built from angle sections because they can be easily bolted at various orientations.
+        </p>
+        <p className="mb-3">
+          Smaller angles (25×25 to 40×40) are commonly used for window grills, gate frames, furniture fabrication, 
+          and shelf brackets. Medium angles (50×50 to 75×75) suit door frames, staircase stringers, and platform 
+          railings. Larger angles (100×100 and above) are heavy structural members used in trusses, crane gantry 
+          bracings, and industrial plant structures.
+        </p>
+      </SEOBlock>
+
+      {/* ── FAQ ── */}
       <FAQ
-       items={[
-        { q: "What does '50x50x5' mean in an angle size?", a: "It means the structural angle has two equal legs of 50mm width each, and the uniform thickness of the metal is 5mm." },
-{ q: "Are unequal angles supported in this calculator?", a: "Currently, this tool provides standard IS 808 Equal Angles (where both legs are of the same width). For unequal angles, you can manually calculate the weight using the Flat Bar tool by breaking the angle into two flat sections." },
-{ q: "Why use IS 808 standard weights instead of a volume formula?", a: "Standard rolled angles have curved inner roots and rounded toes. A simple volume formula wouldn't account for these curves, so using the standard IS 808 unit weight per meter gives 100% accurate structural estimates." }
-       ]}
+        items={[
+          { 
+            q: "What does '50x50x5' mean in an angle size?", 
+            a: "It means the angle has two equal legs of 50mm width each and a uniform thickness of 5mm. In IS 808 notation, this is designated as ISA 50×50×5. The '×5' refers to thickness — angles are L-shaped, not three-dimensional boxes." 
+          },
+          { 
+            q: "What is the weight of a 50×50×5 angle per metre?", 
+            a: "ISA 50×50×5 has a standard weight of 3.77 kg/m as per IS 808. A 6 metre piece weighs 22.6 kg and a 12 metre piece weighs 45.2 kg. Approximately 22 pieces of 12m length fit in one tonne." 
+          },
+          {
+            q: "What is the weight of a 75×75×6 angle?",
+            a: "ISA 75×75×6 weighs 6.85 kg/m. A 6m piece weighs 41.1 kg and a 12m piece weighs 82.2 kg. This size is commonly used for industrial shed purlins, bracings, and medium-span truss members."
+          },
+          { 
+            q: "Are unequal angles supported in this calculator?", 
+            a: "This tool covers standard IS 808 equal angles (ISA) where both legs are the same width. For unequal angles (e.g. 75×50×6), you can approximate the weight using: (Leg1 + Leg2 − Thickness) × Thickness × Length × 7850 / 10⁹ kg. This will be slightly less accurate than the IS 808 standard value due to the root radius." 
+          },
+          { 
+            q: "Why use IS 808 standard weights instead of a volume formula?", 
+            a: "Rolled angles have a curved inner root radius (typically 1.5–2× the thickness) and rounded toes at the outer edges. A simple L-shaped volume formula treats the cross-section as two rectangles meeting at a sharp corner, which underestimates the weight by 3–8%. IS 808 values account for the actual rolled geometry." 
+          },
+          {
+            q: "How do I convert angle weight from per metre to per foot?",
+            a: "Multiply the kg/m value by 0.3048. For example, 50×50×5 angle weighs 3.77 kg/m × 0.3048 = 1.149 kg/ft. Standard supply in India is in metres, but per-foot calculation is useful for export orders and certain international specifications."
+          },
+          {
+            q: "Is the weight different for stainless steel angles?",
+            a: "Yes, slightly. Mild steel has a density of 7,850 kg/m³ while SS 304 is 7,930 kg/m³ — about 1% higher. The same size SS angle will weigh approximately 1% more than MS. IS 808 values are for mild steel only. To estimate SS weight, multiply the IS 808 value by 7930/7850 = 1.0102."
+          },
+          {
+            q: "How many pieces of 50×50×5 angle fit in one tonne?",
+            a: "At 12m length: weight per piece = 3.77 × 12 = 45.24 kg, so approximately 22 pieces per tonne. At 6m length: weight per piece = 3.77 × 6 = 22.62 kg, so approximately 44 pieces per tonne. This conversion is essential for procurement and transport planning."
+          },
+        ]}
       />
+
       <RelatedCalcs currentId="angle" />
     </div>
   );
