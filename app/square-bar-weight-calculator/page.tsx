@@ -7,7 +7,7 @@ const route = ROUTES.find(r => r.id === "squarebar")!;
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
-  alternates: { canonical: `https://metalcalc.in/${route.path}` },
+  alternates: { canonical: `https://metacalc.in/${route.path}` },
 };
 
 const faqItems = [

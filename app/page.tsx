@@ -29,7 +29,7 @@ export default function HomePage() {
 
       <SEOBlock>
         <h2 style={{ color: "#e2e8f0", fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Why Use MetaCalc.in?</h2>
-        <p>MetalCalc.in is India&apos;s most accurate free metal weight calculator, designed for engineering students, fabricators, and small-scale manufacturers.</p>
+        <p>MetaCalc.in is India&apos;s most accurate free metal weight calculator, designed for engineering students, fabricators, and small-scale manufacturers.</p>
         <h3 style={{ color: "#e2e8f0", fontSize: 15, fontWeight: 700, marginTop: 20, marginBottom: 8 }}>Calculators Available</h3>
         <p><strong style={{ color: "#f97316" }}>Pipe Weight Calculator</strong> — Round pipes (NB ½″ to 24″), square tubes...</p>
       </SEOBlock>

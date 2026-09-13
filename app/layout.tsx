@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    siteName: 'MetalCalc',
+    siteName: 'MetaCalc',
   },
   alternates: {
     canonical: '/',

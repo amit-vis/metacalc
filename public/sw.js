@@ -1,4 +1,4 @@
-const CACHE_NAME = "metalcalc-v1";
+const CACHE_NAME = "metacalc-v1";
 
 // Pages & assets to cache for offline use
 const PRECACHE_URLS = [

@@ -19,7 +19,7 @@ export function Header() {
               <span style={{ fontSize: 18, fontWeight: 900, color: "#000" }}>⚙</span>
             </div>
             <div>
-              <span style={{ fontSize: 17, fontWeight: 800, color: "#f1f5f9", letterSpacing: "-0.02em" }}>MetalCalc<span style={{ color: "#f97316" }}>.in</span></span>
+              <span style={{ fontSize: 17, fontWeight: 800, color: "#f1f5f9", letterSpacing: "-0.02em" }}>MetaCalc<span style={{ color: "#f97316" }}>.in</span></span>
             </div>
           </Link>
 

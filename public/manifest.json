@@ -1,6 +1,6 @@
 {
-  "name": "MetalCalc.in — Metal Weight Calculator",
-  "short_name": "MetalCalc",
+  "name": "MetaCalc.in — Metal Weight Calculator",
+  "short_name": "MetaCalc",
   "description": "Free metal weight calculator for pipes, plates, bars, angles, channels & beams. Works offline.",
   "start_url": "/",
   "display": "standalone",

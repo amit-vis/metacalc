@@ -113,11 +113,13 @@ export default function PlateClient({ route }: { route: RouteData }) {
       </div>
 
       <AD position="Below Plate Calculator" size="incontent" />
-      
+
+      {/* ── SEO BLOCK 1: How to Calculate (existing, improved) ── */}
       <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">How to Calculate Plate Weight?</h2>
         <p>Plate weight is the simplest calculation: <span className="text-sky-400 font-mono">Weight = Length × Width × Thickness × Density</span>. All dimensions must be in the same unit (this calculator converts mm to meters internally).</p>
         <p className="mt-3">A standard MS plate of 1000mm × 500mm × 6mm weighs approximately <strong className="text-orange-500">23.55 kg</strong>. For common sizes like 1250×2500mm (4×8 feet) in 6mm thickness, the weight is about 117.75 kg.</p>
+        <p className="mt-3">The same formula works for any material — just change the density. Stainless Steel 304 uses 7930 kg/m³ (about 1% heavier than MS), while Aluminium 6061 uses 2710 kg/m³ (roughly one-third the weight of steel). Select your material above and the calculator handles the density automatically.</p>
         
         <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">Circle Plate Weight Formula</h3>
         <p>For circular plates (round discs, flanges, blanks): <span className="text-sky-400 font-mono">Weight = π/4 × Diameter² × Thickness × Density</span>. For example, a 300mm diameter × 10mm thick MS circle plate weighs <strong className="text-orange-500">5.55 kg</strong>.</p>
@@ -133,13 +135,133 @@ export default function PlateClient({ route }: { route: RouteData }) {
         </div>
       </SEOBlock>
 
+      {/* ── SEO BLOCK 2: Standard Plate Sizes in India ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Standard MS Plate Sizes Available in India</h2>
+        <p className="mb-3">
+          MS plates in India are manufactured and stocked in standard sheet sizes. Knowing these sizes helps you plan material procurement and minimize cutting waste. The most common sizes available at steel dealers and stockyards are listed below.
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full border-collapse text-[12px]">
+            <thead>
+              <tr className="bg-slate-900">
+                {["Size (mm)", "Size (feet)", "Thickness Range", "Typical Use"].map(h =>
+                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["1250 × 2500", "4′ × 8′", "1.6mm – 50mm", "Most common — fabrication, shuttering, general work"],
+                ["1500 × 3000", "5′ × 10′", "3mm – 80mm", "Structural, boiler, pressure vessel"],
+                ["1500 × 6000", "5′ × 20′", "6mm – 120mm", "Heavy structural, shipbuilding, bridges"],
+                ["2000 × 6000", "6.5′ × 20′", "8mm – 150mm", "Large fabrication, heavy equipment base plates"],
+                ["1220 × 2440", "4′ × 8′", "0.5mm – 3mm", "Thin sheets — roofing, ducting, auto body panels"],
+              ].map((row, i) => (
+                <tr key={i} className="border-b border-slate-800">
+                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{row[1]}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{row[2]}</td>
+                  <td className="px-3 py-2 text-slate-400">{row[3]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-slate-500 text-[12px]">
+          Plates up to 6mm are often called "sheets" in the Indian market. Above 6mm, they are referred to as "plates." The 1250×2500mm (4×8 feet) size is the most commonly stocked and readily available at local steel shops.
+        </p>
+      </SEOBlock>
+
+      {/* ── SEO BLOCK 3: Plate vs Sheet vs Shim ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Plate vs Sheet vs Shim — What's the Difference?</h2>
+        <p className="mb-3">
+          <strong className="text-slate-200">Plate</strong> refers to flat steel products with a thickness of 6mm and above. Plates are used in structural applications — base plates, gusset plates, stiffeners, and heavy fabrication. They are typically hot-rolled and supplied in cut-to-size pieces or standard sheet sizes. Common grades in India are IS 2062 Grade E250 (for general structural use) and SA 516 Grade 70 (for pressure vessels).
+        </p>
+        <p className="mb-3">
+          <strong className="text-slate-200">Sheet</strong> refers to flat steel products thinner than 6mm, typically ranging from 0.5mm to 5mm. Sheets are used for roofing, cladding, ducting, auto body panels, and light fabrication. They can be hot-rolled (HR) or cold-rolled (CR). Cold-rolled sheets have a smoother surface finish and tighter thickness tolerances, making them suitable for visible or precision applications.
+        </p>
+        <p className="mb-3">
+          <strong className="text-slate-200">Shim</strong> refers to very thin precision-ground flat stock, typically 0.05mm to 2mm thick. Shims are used for alignment, spacing, and leveling in machinery installation. They are available in MS, SS, brass, and aluminium. Shim weight is calculated using the same L × W × T × ρ formula — just enter the exact thickness in mm.
+        </p>
+        <p className="mb-3">
+          The weight formula is identical for all three — the only difference is the thickness value. This calculator works for any thickness from 0.01mm foil to 200mm heavy plate.
+        </p>
+      </SEOBlock>
+
+      {/* ── SEO BLOCK 4: Chequered Plate / Checker Plate ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Chequered Plate (Checker Plate) Weight Calculation</h2>
+        <p className="mb-3">
+          Chequered plates (also called checker plates, diamond plates, or tear drop plates) have a raised pattern on one surface that provides anti-slip grip. They are widely used for staircase treads, platform flooring, truck bed linings, and industrial walkways.
+        </p>
+        <p className="mb-3">
+          The raised pattern adds extra material on top of the base plate thickness. As a general rule, chequered plates weigh approximately <strong className="text-orange-500">5% to 8% more</strong> than a plain flat plate of the same base thickness. The exact additional weight depends on the pattern height and density.
+        </p>
+        <p className="mb-3">
+          To estimate chequered plate weight using this calculator, enter the base thickness (not including the pattern height) and multiply the result by 1.05 to 1.08. For example, a 6mm chequered plate weighing 47.10 kg/m² as a plain plate would weigh approximately 49.5 to 50.9 kg/m² with the chequered pattern.
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full border-collapse text-[12px]">
+            <thead>
+              <tr className="bg-slate-900">
+                {["Base Thickness", "Plain Wt/m² (kg)", "Chequered Wt/m² (approx)"].map(h =>
+                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["3mm", "23.55", "24.7 – 25.4"],
+                ["5mm", "39.25", "41.2 – 42.4"],
+                ["6mm", "47.10", "49.5 – 50.9"],
+                ["8mm", "62.80", "65.9 – 67.8"],
+                ["10mm", "78.50", "82.4 – 84.8"],
+                ["12mm", "94.20", "98.9 – 101.7"],
+              ].map((row, i) => (
+                <tr key={i} className="border-b border-slate-800">
+                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{row[1]}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </SEOBlock>
+
+      {/* ── SEO BLOCK 5: Circle Plate / Flange Blanks ── */}
+      <SEOBlock>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Circle Plate & Flange Blank Weight Guide</h2>
+        <p className="mb-3">
+          Circular plates are used extensively in industrial fabrication for flanges, end caps, blanking plates, base plates for columns, and pressure vessel heads. They are typically flame-cut or laser-cut from standard rectangular plates.
+        </p>
+        <p className="mb-3">
+          The weight of a circle plate is calculated as: <span className="text-sky-400 font-mono">Weight = π/4 × D² × T × Density</span>. A circular plate always weighs approximately <strong className="text-orange-500">78.54%</strong> of a square plate with sides equal to the circle's diameter (because π/4 ≈ 0.7854). This ratio is useful for quick mental estimation.
+        </p>
+        <p className="mb-3">
+          For ring-shaped flanges (with a center hole), calculate the weight of the outer disc and subtract the weight of the inner hole disc. For example, a flange with 300mm OD, 150mm ID, and 20mm thickness: Outer disc weight − Inner disc weight = 11.10 kg − 2.78 kg = <strong className="text-orange-500">8.32 kg</strong>.
+        </p>
+        <p className="mb-3">
+          Switch to the Circle Plate tab in the calculator above and enter the diameter and thickness to get instant results. For ring flanges, calculate outer and inner separately and subtract manually.
+        </p>
+      </SEOBlock>
+
+      <AD position="Below Plate Content" size="incontent" />
+
+      {/* ── FAQ (expanded from 6 to 12) ── */}
       <FAQ items={[
-        { q: "What is the weight of 6mm MS plate per square meter?", a: "A 6mm thick Mild Steel plate weighs 47.10 kg per square meter. This is calculated as 1 × 1 × 0.006 × 7850 = 47.10 kg." },
-        { q: "How to calculate circle plate weight?", a: "Use the formula π/4 × D² × T × Density. Switch to the 'Circle Plate' tab above, enter the diameter and thickness in mm, and the tool will calculate the weight instantly." },
-        { q: "Does this tool account for the weight of chequered (checker) plates?", a: "This calculator is designed for plain flat plates. Chequered plates have a raised diamond pattern that adds approximately 5% to 8% to the total weight, depending on the thickness and design." },
-        { q: "Can I calculate the weight of very thin metal sheets or foils?", a: "Yes, as long as you input the exact thickness in millimeters (e.g., 0.5 mm or 1.2 mm), the tool will accurately calculate the weight in kilograms or grams." },
-        { q: "What is the formula for MS flange blank weight?", a: "Flanges are circular plates. Use the Circle Plate tab and enter the outer diameter and thickness. For ring-shaped flanges, calculate the outer disc weight minus the inner hole disc weight." },
-        { q: "Why is my calculated weight slightly different from the supplier's weighbridge?", a: "The calculated weight is the 'theoretical weight' based on exact density. Real-world plates often have a positive thickness tolerance (rolling margin) which can make actual physical plates slightly heavier." }
+        { q: "What is the weight of 6mm MS plate per square meter?", a: "A 6mm thick Mild Steel plate weighs 47.10 kg per square meter. This is calculated as 1 × 1 × 0.006 × 7850 = 47.10 kg. For a standard 4×8 feet (1250×2500mm) plate at 6mm thickness, the total weight is approximately 117.75 kg." },
+        { q: "What is the weight of 10mm MS plate per square meter?", a: "A 10mm thick MS plate weighs 78.50 kg per square meter (1 × 1 × 0.010 × 7850). A standard 1250×2500mm (4×8 feet) plate in 10mm thickness weighs approximately 245.3 kg." },
+        { q: "How to calculate circle plate weight?", a: "Use the formula π/4 × D² × T × Density. Switch to the 'Circle Plate' tab above, enter the diameter and thickness in mm, and the tool will calculate the weight instantly. A 300mm diameter × 10mm thick MS circle plate weighs approximately 5.55 kg." },
+        { q: "How to calculate the weight of a ring-shaped flange?", a: "Calculate the outer disc weight and subtract the inner hole disc weight. Use the circle plate formula twice: once for the outer diameter and once for the inner diameter, then subtract. For example, a 300mm OD × 150mm ID × 20mm thick ring flange weighs approximately 8.32 kg in MS." },
+        { q: "What is the weight of a 4×8 feet MS plate?", a: "A 4×8 feet plate is 1250mm × 2500mm. At 6mm thickness in MS: 1.25 × 2.5 × 0.006 × 7850 = 117.75 kg. At 10mm: 196.25 kg. At 12mm: 235.50 kg. At 16mm: 314.00 kg. At 20mm: 392.50 kg." },
+        { q: "Does this tool account for the weight of chequered (checker) plates?", a: "This calculator is designed for plain flat plates. Chequered plates have a raised diamond pattern that adds approximately 5% to 8% to the total weight, depending on the pattern height. Calculate the plain plate weight and add 5–8% for the chequered pattern." },
+        { q: "What is the difference between HR and CR sheet weight?", a: "For the same dimensions, HR (Hot Rolled) and CR (Cold Rolled) sheets weigh the same — both use the same steel density of 7850 kg/m³. The difference is in surface finish and thickness tolerance: CR sheets are smoother and have tighter tolerances, while HR sheets may have slight thickness variations." },
+        { q: "Can I calculate the weight of very thin metal sheets or foils?", a: "Yes, as long as you input the exact thickness in millimeters (e.g., 0.5mm or 1.2mm), the tool will accurately calculate the weight. For very thin foils (0.05mm or less), the result will be in grams — this is useful for shim and gasket material estimation." },
+        { q: "What is the weight of SS 304 plate per square meter?", a: "SS 304 has a density of 7930 kg/m³, slightly higher than MS (7850). A 6mm SS 304 plate weighs 47.58 kg/m² compared to 47.10 kg/m² for MS — about 1% heavier. For SS 316 (density 8000), the 6mm plate weighs 48.00 kg/m²." },
+        { q: "How much does an aluminium plate weigh compared to MS?", a: "Aluminium 6061 has a density of 2710 kg/m³, which is roughly one-third of MS (7850 kg/m³). A 6mm aluminium plate weighs 16.26 kg/m² versus 47.10 kg/m² for MS. This weight saving makes aluminium ideal for aerospace, marine, and transport applications." },
+        { q: "What is the formula for MS flange blank weight?", a: "Flanges are circular plates. Use the Circle Plate tab and enter the outer diameter and thickness. For ring-shaped flanges with a bore hole, calculate the outer disc weight minus the inner hole disc weight. The formula is: π/4 × (OD² − ID²) × Thickness × Density." },
+        { q: "Why is my calculated weight slightly different from the supplier's weighbridge?", a: "The calculated weight is the 'theoretical weight' based on nominal dimensions and exact density. Real-world plates have positive thickness tolerances (rolling margin) of +2.5% to +5% as per IS 2062. This means actual plates are almost always slightly heavier than the theoretical value. Suppliers charge based on weighbridge weight." },
       ]} />
       
       <RelatedCalcs currentId="plate" />

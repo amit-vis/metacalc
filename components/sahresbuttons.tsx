@@ -111,9 +111,9 @@ function generatePDF(d: ShareData) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.setTextColor(...COLORS.orange);
-  doc.text("MetalCalc", margin + 6, y + 13);
+  doc.text("MetaCalc", margin + 6, y + 13);
 
-  const brandW = doc.getTextWidth("MetalCalc");
+  const brandW = doc.getTextWidth("MetaCalc");
   doc.setTextColor(212, 168, 67); // gold
   doc.text(".in", margin + 6 + brandW, y + 13);
 
@@ -315,7 +315,7 @@ function generatePDF(d: ShareData) {
   doc.text("Free Engineering Weight Calculators", W / 2, 295, { align: "center" });
 
   // ── Save ──
-  const fileName = `MetalCalc_${d.calcType?d.calcType.replace(/\s+/g, "_"):""}_${now.toISOString().slice(0, 10)}.pdf`;
+  const fileName = `MetaCalc_${d.calcType?d.calcType.replace(/\s+/g, "_"):""}_${now.toISOString().slice(0, 10)}.pdf`;
   doc.save(fileName);
 }
 
