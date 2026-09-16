@@ -3,135 +3,80 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'About Us | MetaCalc.in — Free Metal Weight Calculator for India',
-  description: 'Learn about MetaCalc.in — India\'s free online metal weight calculator for MS pipe, plate, round bar, TMT rebar, angle, channel & I-beam. Built for engineers, fabricators & steel traders.',
+  description: 'About MetaCalc.in — a free online metal weight calculator for MS pipe, plate, round bar, TMT rebar, angle, channel, I-beam and bolts, built around Indian Standards for engineers, fabricators, traders and students.',
+  alternates: { canonical: 'https://metacalc.in/about-us' },
 };
 
 export default function AboutUs() {
   return (
     <div className="max-w-4xl mx-auto py-8">
-      <div className="flex items-center gap-2 mb-6 text-xs">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 text-xs">
         <Link href="/" className="text-orange-500 hover:underline">Home</Link>
-        <span className="text-slate-600">›</span>
-        <span className="text-slate-400">About Us</span>
-      </div>
-      
+        <span className="text-slate-600" aria-hidden>›</span>
+        <span className="text-slate-400" aria-current="page">About Us</span>
+      </nav>
+
       <h1 className="text-3xl font-extrabold text-slate-100 mb-6">About MetaCalc.in</h1>
-      
+
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4 text-slate-300 leading-relaxed text-sm">
-        
-        {/* ── Intro ── */}
+
         <p>
-          <strong className="text-orange-500">MetaCalc.in</strong> is a free online metal weight calculator 
-          built specifically for the Indian steel and construction industry. We provide fast, accurate, and 
-          easy-to-use tools for calculating the weight of pipes, plates, round bars, flat bars, TMT rebars, 
-          angles, channels, I-beams, bolts, hollow sections, and more — across 14+ engineering materials.
+          <strong className="text-orange-500">MetaCalc.in</strong> is a free online metal weight calculator
+          built for the Indian steel and construction industry. It calculates the weight of pipes, plates, round bars,
+          flat bars, TMT rebars, angles, channels, I-beams, hollow sections and bolts in 14 engineering materials.
         </p>
 
-        {/* ── Why We Built This ── */}
         <h2 className="text-lg font-bold text-slate-100 mt-6 mb-2">Why We Built MetaCalc.in</h2>
         <p>
-          In the Indian steel market, weight estimation is a daily task for fabricators, contractors, and 
-          steel traders. Yet most people still rely on manual D²/162 calculations, outdated paper charts, or 
-          generic apps that don&apos;t follow Indian Standards. We saw an opportunity to build something better — 
-          a purpose-built tool that is fast, mobile-friendly, and uses the correct IS standard values.
+          In the Indian steel market, weight estimation is a daily task for fabricators, contractors and steel traders.
+          Many people still rely on manual D²/162 calculations, old paper charts, or generic apps that don&apos;t use
+          Indian sizes. We wanted a fast, mobile-friendly tool that uses the section sizes and classes actually sold in India.
         </p>
         <p className="mt-3">
-          Every calculator on MetaCalc.in uses industry-standard formulas and density values sourced from 
-          published Indian Standards (IS 2062, IS 1786, IS 808, IS 1239, IS 4923). Our weight charts and 
-          reference tables are cross-verified against manufacturer catalogs and BIS publications to ensure 
-          accuracy.
+          Weights are calculated from nominal dimensions and standard material densities (for example 7,850 kg/m³ for
+          mild steel). Where an Indian Standard publishes unit weights — IS 808 for structural sections, IS 1239 for
+          MS/GI pipes, IS 1786 for TMT bars — we use those tables, and we cross-check them against published manufacturer
+          charts. Every calculator shows its formula so you can verify the result yourself.
         </p>
 
-        {/* ── Our Mission ── */}
         <h2 className="text-lg font-bold text-slate-100 mt-6 mb-2">Our Mission</h2>
         <p>
-          Our mission is to make metal weight calculation instant, accurate, and accessible to everyone — 
-          from a site supervisor checking TMT bar quantities on his phone to a procurement manager verifying 
-          a supplier&apos;s invoice on her laptop. We believe that essential engineering tools should be free and 
-          available without registration, login, or hidden paywalls.
+          To make metal weight calculation instant, transparent and accessible to everyone — from a site supervisor checking
+          TMT bar quantities on a phone to a purchase manager verifying a supplier&apos;s invoice. Essential engineering
+          tools should be free and usable without registration or login.
         </p>
 
-        {/* ── What We Offer ── */}
         <h2 className="text-lg font-bold text-slate-100 mt-6 mb-2">What We Offer</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
           {[
-            {
-              icon: "⊘",
-              title: "Pipe & Tube Calculator",
-              desc: "Round MS/GI/SS pipes and rectangular/square hollow sections with OD, wall thickness, and length inputs."
-            },
-            {
-              icon: "▭",
-              title: "Plate & Sheet Calculator",
-              desc: "Rectangular and circular plates in any material. Includes MS plate weight chart per sq. meter."
-            },
-            {
-              icon: "●",
-              title: "Round Bar & TMT Calculator",
-              desc: "Solid round bars using D²/162 formula. Dedicated TMT calculator with IS 1786 standard weights and bars-per-ton chart."
-            },
-            {
-              icon: "▬",
-              title: "Flat Bar Calculator",
-              desc: "MS patti weight calculation with width, thickness, and length. Supports 14+ materials."
-            },
-            {
-              icon: "∟",
-              title: "Angle, Channel & Beam",
-              desc: "IS 808 standard weights for ISA angles, ISMC channels, and ISMB I-beams. Select size, enter length, get weight."
-            },
-            {
-              icon: "🔩",
-              title: "Bolt & Nut Calculator",
-              desc: "Metric bolt weight M6 to M36 with optional nut and washer. ISO standard fastener weights."
-            },
-            {
-              icon: "📏",
-              title: "MS Pipe Weight Chart",
-              desc: "Complete reference chart from ½″ to 12″ across SCH 10, 40, 80, and 160. Weight per meter and per 6m/12m."
-            },
-            {
-              icon: "📊",
-              title: "Density Chart & IS 808 Table",
-              desc: "Metal density reference for 14 materials. Searchable IS 808 table with 100+ structural steel sections."
-            },
+            { icon: "⊘", title: "Pipe & Tube Calculator", desc: "Round MS/GI/SS pipes plus rectangular and square tubes, with an IS 1239 Light/Medium/Heavy reference table." },
+            { icon: "▭", title: "Plate & Sheet Calculator", desc: "Rectangular and circular plates in any material, with per-m² charts and chequered plate guidance." },
+            { icon: "●", title: "Round Bar & TMT Calculator", desc: "Solid round bars using D²/162, and a dedicated TMT calculator with IS 1786 nominal weights and bars-per-tonne chart." },
+            { icon: "▬", title: "Flat & Square Bar", desc: "MS patti and square bar weight from width/side, thickness and length, in 14 materials." },
+            { icon: "∟", title: "Angle, Channel & Beam", desc: "IS 808 unit weights for equal and unequal angles, ISMC channels (plus SAIL/JSPL MC series) and ISMB beams." },
+            { icon: "□", title: "Hollow Sections", desc: "RHS, SHS and CHS weight, with an option for real rounded corners or the textbook sharp-corner formula." },
+            { icon: "🔩", title: "Bolt & Nut Calculator", desc: "Hex bolts M6–M36 for any length, with nut and washer, calculated from ISO 4017 / 4032 / 7089 dimensions." },
+            { icon: "📏", title: "Pipe Chart & IS 808 Table", desc: "IS 1239 and ASME SCH 10/40/80/160 pipe weights, and a searchable IS 808 table of 100+ sections with I, Z and r." },
+            { icon: "📌", title: "Save, Share & PDF", desc: "Save calculations on your device, compare them side by side, share on WhatsApp or download a PDF report." },
+            { icon: "📊", title: "Metal Density Chart", desc: "Reference densities for 14 metals in kg/m³ and g/cm³, with comparison to mild steel." },
           ].map((item, i) => (
             <div key={i} className="bg-gray-900 border border-slate-700 rounded-lg p-4">
-              <span className="text-xl">{item.icon}</span>
+              <span className="text-xl" aria-hidden>{item.icon}</span>
               <h3 className="text-slate-100 font-bold mt-2 mb-1">{item.title}</h3>
               <p className="text-slate-400 text-[13px] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* ── Who We Serve ── */}
         <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">Who Uses MetaCalc.in?</h2>
         <div className="space-y-3 mt-3">
           {[
-            {
-              title: "Fabricators & Manufacturers",
-              desc: "For quick Bill of Materials (BOM) estimation, job costing, and material planning. Know the exact weight before ordering from the steel market."
-            },
-            {
-              title: "Civil Contractors & Site Engineers",
-              desc: "For estimating TMT bar quantities, checking steel delivery weights, and preparing material reconciliation reports."
-            },
-            {
-              title: "Steel Traders & Dealers",
-              desc: "For verifying theoretical weight against weighbridge weight, preparing quotations, and calculating transport loads."
-            },
-            {
-              title: "Procurement & Purchase Managers",
-              desc: "For verifying supplier invoices, comparing theoretical vs actual weight, and estimating material costs before placing orders."
-            },
-            {
-              title: "Structural & Mechanical Engineers",
-              desc: "For quick weight estimation during design, dead load calculation for structural analysis, and material specification."
-            },
-            {
-              title: "Engineering Students",
-              desc: "For checking assignment calculations, understanding weight formulas, and preparing project reports with accurate material data."
-            },
+            { title: "Fabricators & Manufacturers", desc: "Quick bill of materials (BOM) estimation, job costing and material planning before ordering from the steel market." },
+            { title: "Civil Contractors & Site Engineers", desc: "Estimating TMT bar quantities, checking steel delivery weights and preparing material reconciliation." },
+            { title: "Steel Traders & Dealers", desc: "Comparing theoretical weight with weighbridge weight, preparing quotations and planning transport loads." },
+            { title: "Procurement & Purchase Managers", desc: "Checking supplier invoices and estimating material cost before placing orders." },
+            { title: "Structural & Mechanical Engineers", desc: "Quick self-weight and dead-load estimates, and section properties for preliminary design." },
+            { title: "Engineering Students", desc: "Checking assignment calculations and learning where the standard formulas come from." },
           ].map((item, i) => (
             <div key={i} className="bg-gray-900 border border-slate-700 rounded-lg p-4">
               <h3 className="text-slate-100 font-bold mb-1">{item.title}</h3>
@@ -140,12 +85,8 @@ export default function AboutUs() {
           ))}
         </div>
 
-        {/* ── Standards We Follow ── */}
-        <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">Standards & References We Follow</h2>
-        <p>
-          Accuracy matters in steel weight estimation. Every value on MetaCalc.in is based on published 
-          Indian and international standards:
-        </p>
+        <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">Standards &amp; References We Use</h2>
+        <p>Our reference data comes from these Indian and international standards:</p>
         <div className="overflow-x-auto mt-3">
           <table className="w-full border-collapse text-[12px]">
             <thead>
@@ -156,16 +97,17 @@ export default function AboutUs() {
             </thead>
             <tbody>
               {[
-                ["IS 2062", "Mild Steel — density, grades (E250, E350)", "All MS calculators"],
-                ["IS 1786", "TMT bar — weight per meter, grades (Fe 500D)", "TMT Bar calculator"],
-                ["IS 808", "Structural sections — ISA, ISMC, ISMB dimensions & weight", "Angle, Channel, Beam"],
-                ["IS 1239", "ERW pipe — OD, wall thickness, tolerances", "Pipe calculator & chart"],
-                ["IS 4923", "Hollow sections — RHS, SHS, CHS dimensions", "Hollow Section calculator"],
-                ["ASTM A106", "Seamless pipe — tolerances, schedules", "Pipe calculator"],
+                ["IS 2062", "Structural steel grades (E250, E350 …); MS weights use the standard density of 7,850 kg/m³", "All MS calculators"],
+                ["IS 808", "Beam, channel and angle sections — dimensions, mass and properties (1989 tables; 2021 is current)", "Angle, Channel, Beam, IS 808 table"],
+                ["IS 1786", "TMT bars — nominal mass per metre, grades Fe 415 to Fe 600", "TMT Bar calculator"],
+                ["IS 1239 (Part 1)", "MS/GI pipes — OD, wall thickness, Light/Medium/Heavy classes, tolerances", "Pipe calculator & chart"],
+                ["IS 4923 / IS 1161", "Square & rectangular hollow sections / circular structural tubes", "Hollow Section calculator"],
+                ["IS 1852", "Rolling and cutting tolerances for hot-rolled products", "Tolerance notes"],
                 ["ASME B36.10", "Pipe schedules — SCH 10, 40, 80, 160 wall thickness", "Pipe chart"],
+                ["ISO 4017 / 4032 / 7089", "Hex bolt, hex nut and plain washer dimensions", "Bolt calculator"],
               ].map((row, i) => (
                 <tr key={i} className="border-b border-slate-800">
-                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
+                  <td className="px-3 py-2 text-orange-500 font-mono font-bold whitespace-nowrap">{row[0]}</td>
                   <td className="px-3 py-2 text-slate-300">{row[1]}</td>
                   <td className="px-3 py-2 text-slate-400">{row[2]}</td>
                 </tr>
@@ -173,59 +115,43 @@ export default function AboutUs() {
             </tbody>
           </table>
         </div>
+        <p className="text-slate-500 text-[12px] mt-2">
+          MetaCalc.in is an independent website and is not affiliated with or endorsed by the Bureau of Indian Standards (BIS) or any steel producer.
+        </p>
 
-        {/* ── What Makes Us Different ── */}
         <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">What Makes MetaCalc.in Different?</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
           {[
-            {
-              icon: "🇮🇳",
-              title: "Built for India",
-              desc: "Uses Indian Standards (IS), Indian market sizes, and rupee-friendly units. Not a generic international tool."
-            },
-            {
-              icon: "📱",
-              title: "Mobile-First Design",
-              desc: "Designed to work perfectly on phone screens — because most calculations happen at the steel shop or construction site."
-            },
-            {
-              icon: "⚡",
-              title: "Instant Results",
-              desc: "No page reloads, no server calls. All calculations happen instantly in your browser as you type."
-            },
-            {
-              icon: "🆓",
-              title: "100% Free",
-              desc: "No registration, no login, no premium tier. Every calculator and chart is free to use, forever."
-            },
-            {
-              icon: "📐",
-              title: "14+ Materials",
-              desc: "MS, SS 304, SS 316, Aluminium, Copper, Brass, GI, Cast Iron, Carbon Steel, Titanium, and more."
-            },
-            {
-              icon: "✅",
-              title: "IS Standard Verified",
-              desc: "All weight values cross-checked against BIS publications and manufacturer catalogs."
-            },
+            { icon: "🇮🇳", title: "Built for India", desc: "Indian Standard sizes, IS 1239 pipe classes, ISMB/ISMC sections and rupee cost estimates." },
+            { icon: "📱", title: "Mobile-First", desc: "Designed for phone screens — because most calculations happen at the steel shop or site." },
+            { icon: "⚡", title: "Instant Results", desc: "Calculations run in your browser as you type; no sign-up needed." },
+            { icon: "🆓", title: "Free to Use", desc: "Every calculator and chart is free. The site is supported by advertising." },
+            { icon: "📐", title: "Formulas Shown", desc: "Each tool shows the formula and assumptions, so results can be checked by hand." },
+            { icon: "🔍", title: "Checked Data", desc: "Reference tables are cross-checked against published standards and mill charts, and reported errors are corrected." },
           ].map((item, i) => (
             <div key={i} className="bg-gray-900 border border-slate-700 rounded-lg p-4 text-center">
-              <span className="text-2xl">{item.icon}</span>
+              <span className="text-2xl" aria-hidden>{item.icon}</span>
               <h3 className="text-slate-100 font-bold mt-2 mb-1 text-[13px]">{item.title}</h3>
               <p className="text-slate-400 text-[12px] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* ── Contact CTA ── */}
+        <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">Accuracy &amp; Limitations</h2>
+        <p>
+          All results are theoretical. Real steel is rolled within tolerances, so weighbridge weight can be a few percent
+          above or below our figures, and cost estimates use indicative rates that change daily. Use MetaCalc.in for
+          estimation and planning; for structural design or billing, confirm values from the applicable standard,
+          the mill test certificate or your supplier. See our <Link href="/disclaimer" className="text-orange-500 hover:underline">Disclaimer</Link>.
+        </p>
+
         <h2 className="text-lg font-bold text-slate-100 mt-8 mb-2">Get In Touch</h2>
         <p>
-          We are always looking to improve. If you have a feature request, found a calculation error, or 
-          want to suggest a new calculator or material, we would love to hear from you.
+          Found a calculation error, or want a new calculator or material? We&apos;d love to hear from you.
         </p>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-3 text-center max-w-sm mx-auto">
           <p className="text-slate-400 mb-2">Email us at:</p>
-          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline text-lg">
+          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline text-lg break-all">
             supportmetacalc@gmail.com
           </a>
           <p className="text-slate-500 text-xs mt-2">We usually respond within 24–48 hours.</p>

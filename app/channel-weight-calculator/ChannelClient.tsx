@@ -1,10 +1,13 @@
 "use client";
 import React, { useState, useMemo } from "react";
-import { CHANNEL_SIZES, RouteData } from "@/lib/data";
+import { CHANNEL_SIZES, MC_CHANNEL_SIZES, CHANNEL_NOTE, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
 
 export default function ChannelClient({ route }: { route: RouteData }) {
-  const [size, setSize] = useState("ISMC 150"); 
+  const [series, setSeries] = useState<"ISMC" | "MC">("ISMC");
+  const [size, setSize] = useState("ISMC 150");
+  const unitWt = (s: string) => series === "ISMC" ? CHANNEL_SIZES[s] : MC_CHANNEL_SIZES[s]?.kgPerM;
+  const switchSeries = (s: "ISMC" | "MC") => { setSeries(s); setSize(s === "ISMC" ? "ISMC 150" : "MC 150"); };
   const [len, setLen] = useState("6000"); 
   const [pcs, setPcs] = useState("1");
   
@@ -14,10 +17,11 @@ export default function ChannelClient({ route }: { route: RouteData }) {
   const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
 
   const weight = useMemo(() => { 
-    const wt = CHANNEL_SIZES[size]; 
+    const wt = unitWt(size);
     if (!wt || isLenError || isPcsError) return 0;
-    return wt * (lenNum / 1000); 
-  }, [size, lenNum, isLenError, isPcsError]);
+    return wt * (lenNum / 1000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series, size, lenNum, isLenError, isPcsError]);
 
   return (
     <div>
@@ -26,7 +30,20 @@ export default function ChannelClient({ route }: { route: RouteData }) {
       <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
-        <Select label="ISMC Size" value={size} onChange={setSize} options={Object.keys(CHANNEL_SIZES).map(k => ({value:k, label:`${k} — ${CHANNEL_SIZES[k]} kg/m`}))} />
+        <div className="flex gap-2 mb-3 flex-wrap">
+          {([["ISMC", "ISMC (IS 808 nominal)"], ["MC", "MC series (SAIL / JSPL mill)"]] as const).map(([k, l]) => (
+            <button key={k} onClick={() => switchSeries(k)}
+              className="px-4 py-2 rounded-lg text-sm font-semibold"
+              style={{ background: series === k ? "#f97316" : "#1e293b", color: series === k ? "#000" : "#94a3b8", border: `1.5px solid ${series === k ? "#f97316" : "#334155"}` }}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <Select label="Channel Size" value={size} onChange={setSize}
+          options={series === "ISMC"
+            ? Object.keys(CHANNEL_SIZES).map(k => ({ value: k, label: `${k} — ${CHANNEL_SIZES[k]} kg/m` }))
+            : Object.entries(MC_CHANNEL_SIZES).map(([k, v]) => ({ value: k, label: `${k} (${v.dims}) — ${v.kgPerM} kg/m` }))} />
+        <p className="text-slate-500 text-[11px] mt-2">{CHANNEL_NOTE}</p>
         
         <div className="grid grid-cols-2 gap-3 mt-3">
           <Input 
@@ -37,11 +54,11 @@ export default function ChannelClient({ route }: { route: RouteData }) {
             error={isLenError}
             errorMessage="Length must be greater than 0"
           />
-          <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} />
+          <Input label="Quantity" unit="pcs" value={pcs} onChange={setPcs} error={isPcsError} errorMessage="Qty must be > 0" />
         </div>
 
         <Result weight={weight} pieces={parseInt(pcs)||1} material="Mild Steel (IS 2062)"
-          calcType="ISMC Channel"
+          calcType={series === "ISMC" ? "ISMC Channel" : "MC Channel"}
           category="Structural"
           inputs={[{ label: "Size", value: size, unit: "" }, { label: "Length", value: len, unit: "mm" }]}
         />
@@ -59,8 +76,10 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           cross-section calculation will underestimate the actual weight.
         </p>
         <p className="mb-3">
-          This calculator uses IS 808 standard unit weights, which account for the actual rolled geometry including 
-          root radius and taper. The formula is: Total Weight (kg) = Unit Weight (kg/m) × Length (m). For example, 
+          This calculator offers two sets of unit weights: the ISMC nominal values from IS 808 / SP 6(1) (used in 
+          design books and most drawings), and the MC series weights published by SAIL and JSPL for the channels 
+          they actually roll today (e.g. MC 100×50×5 = 9.56 kg/m vs ISMC 100 = 9.2 kg/m). For purchase and billing, 
+          use the series and dimensions your supplier quotes. The formula is: Total Weight (kg) = Unit Weight (kg/m) × Length (m). For example, 
           ISMC 200 has a unit weight of 22.1 kg/m, so a 6 metre piece weighs 22.1 × 6 = 132.6 kg.
         </p>
         <p className="mb-4">
@@ -104,8 +123,9 @@ export default function ChannelClient({ route }: { route: RouteData }) {
             {Object.entries(CHANNEL_SIZES).map(([k, v]) => {
               const depthMap: Record<string, {d:number, f:number}> = {
                 "ISMC 75": {d:75, f:40}, "ISMC 100": {d:100, f:50}, "ISMC 125": {d:125, f:65},
-                "ISMC 150": {d:150, f:75}, "ISMC 200": {d:200, f:75}, "ISMC 250": {d:250, f:80},
-                "ISMC 300": {d:300, f:90}, "ISMC 400": {d:400, f:100},
+                "ISMC 150": {d:150, f:75}, "ISMC 175": {d:175, f:75}, "ISMC 200": {d:200, f:75},
+                "ISMC 225": {d:225, f:80}, "ISMC 250": {d:250, f:80}, "ISMC 300": {d:300, f:90},
+                "ISMC 350": {d:350, f:100}, "ISMC 400": {d:400, f:100},
               };
               const info = depthMap[k] || {d:0, f:0};
               const per6m = v * 6;
@@ -126,8 +146,9 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           </tbody>
         </table>
         <p className="mt-3 text-slate-500 text-[12px]">
-          Source: IS 808:1989 (Bureau of Indian Standards). ISMC 200 and above share the same flange width 
-          pattern but have increasing web thickness for higher shear capacity.
+          Source: IS 808 / SP 6(1) nominal ISMC table (each value cross-checked as sectional area × 0.785). 
+          Mill-rolled MC series (SAIL/JSPL) weights: MC 75 = 7.14, MC 100 = 9.56, MC 125 = 13.1, MC 150 = 16.8, 
+          MC 175 = 19.6, MC 200 = 22.3, MC 250 = 30.6, MC 300 = 36.3, MC 400 = 50.1 kg/m.
         </p>
       </SEOBlock>
 
@@ -175,7 +196,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
         items={[
           { 
             q: "What is the weight of ISMC 150 per metre?", 
-            a: "ISMC 150 weighs 16.4 kg/m as per IS 808. A 6m piece weighs 98.4 kg and a 12m piece weighs 196.8 kg. ISMC 150 has a depth of 150mm, flange width of 75mm, web thickness of 5.4mm, and flange thickness of 9.0mm." 
+            a: "ISMC 150 weighs 16.4 kg/m in the IS 808 nominal table (depth 150mm, flange 75mm, web 5.4mm, flange thickness 9.0mm). A 6m piece weighs 98.4 kg. The SAIL/JSPL mill section MC 150×75×5.7 weighs 16.8 kg/m — confirm which one your supplier is quoting." 
           },
           { 
             q: "What does ISMC stand for?", 
@@ -183,7 +204,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           },
           {
             q: "What is the weight of ISMC 200?",
-            a: "ISMC 200 weighs 22.1 kg/m. A 6m piece weighs 132.6 kg and a 12m piece weighs 265.2 kg. ISMC 200 has a depth of 200mm but retains the same 75mm flange width as ISMC 150 — only the depth and web thickness increase."
+            a: "ISMC 200 weighs 22.1 kg/m in the IS 808 nominal table (6m piece: 132.6 kg). The mill MC 200×75×6.2 section weighs 22.3 kg/m. ISMC 200 keeps the same 75mm flange width as ISMC 150 — only the depth and web thickness increase."
           },
           { 
             q: "How is the total weight of an ISMC channel calculated?", 
@@ -191,7 +212,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           },
           { 
             q: "Can I use this for imported or non-standard channels?", 
-            a: "This calculator covers Indian Standard ISMC sizes only. International channels like UPN (European), MC (American AISC), or PFC (British) have different dimensions and weights. For custom folded sheet-metal channels (press-brake formed), use the Plate/Sheet calculator and calculate based on the total unfolded width, thickness, and length." 
+            a: "This calculator covers Indian ISMC nominal sizes and the SAIL/JSPL MC series only. International channels like UPN (European), MC (American AISC), or PFC (British) have different dimensions and weights. For custom folded sheet-metal channels (press-brake formed), use the Plate/Sheet calculator and calculate based on the total unfolded width, thickness, and length." 
           },
           {
             q: "Which ISMC size should I use for roof purlins?",

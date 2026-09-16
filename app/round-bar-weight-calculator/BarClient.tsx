@@ -83,8 +83,8 @@ export default function BarClient({ route }: { route: RouteData }) {
             </div>
           ))}
         </div>
-        <p className="mt-4">The <strong className="text-slate-200">D²/162 formula</strong> is a quick shortcut for Mild Steel round bars. Simply square the diameter in mm and divide by 162 to get the weight per meter in kg. For example, a 25mm bar: 25² / 162 = 3.858 kg/m. This shortcut is derived from the full formula π/4 × D² × ρ, where ρ for MS is 7850 kg/m³.</p>
-        <p className="mt-3">For other materials, the divisor changes based on density: for SS 304 use D²/160, for Aluminium use D²/466, and for Copper use D²/141. However, the calculator above handles all materials automatically — just select from the dropdown.</p>
+        <p className="mt-4">The <strong className="text-slate-200">D²/162 formula</strong> is a quick shortcut for Mild Steel round bars. Simply square the diameter in mm and divide by 162 to get the weight per meter in kg. For example, a 25mm bar: 25² / 162 = 3.858 kg/m (the exact constant 162.2 gives 3.853 kg/m). This shortcut is derived from the full formula π/4 × D² × ρ, where ρ for MS is 7850 kg/m³.</p>
+        <p className="mt-3">For other materials, the divisor changes based on density: roughly D²/160.5 for SS 304, D²/472 for Aluminium (2700 kg/m³), D²/142 for Copper (8940 kg/m³) and D²/150 for Brass (8500 kg/m³). However, the calculator above handles all materials automatically — just select from the dropdown.</p>
       </SEOBlock>
 
       {/* ── SEO BLOCK 2: D²/162 Explained in Detail ── */}
@@ -100,7 +100,7 @@ export default function BarClient({ route }: { route: RouteData }) {
           W = π/4 × (D/1000)² × 1 × 7850 = D² × (π × 7850) / (4 × 1000000) = D² / 162.19
         </p>
         <p className="mb-3">
-          Rounded to 162, this gives you the weight per meter in kg when D is in mm. The formula is accurate to within 0.1% for mild steel (density 7850 kg/m³) and carbon steel (density 7840 kg/m³).
+          Rounded to 162, this gives you the weight per meter in kg when D is in mm. Rounding 162.19 to 162 changes the result by only about 0.1%, which is far smaller than the rolling tolerance of real bars.
         </p>
         <p className="mb-3">
           <strong className="text-slate-200">Quick mental math trick:</strong> For common sizes, memorize that a 10mm bar weighs about 0.617 kg/m. Since weight scales with the square of diameter, a 20mm bar (2× diameter) weighs 4× more = 2.466 kg/m, and a 40mm bar (4× diameter) weighs 16× more = 9.865 kg/m.
@@ -117,7 +117,7 @@ export default function BarClient({ route }: { route: RouteData }) {
           <strong className="text-slate-200">TMT bars</strong> (Thermo-Mechanically Treated bars) have a ribbed surface pattern that provides better bonding with concrete. They are exclusively used as reinforcement in RCC (Reinforced Cement Concrete) construction — foundations, columns, beams, slabs, and retaining walls.
         </p>
         <p className="mb-3">
-          Both have the same theoretical weight per meter for the same diameter, since the density of steel is the same (7850 kg/m³). However, the ribs on TMT bars add a very small amount of material (less than 1%) that is usually accounted for in the IS 1786 standard weight. In practice, the D²/162 formula works accurately for both types.
+          Both have the same theoretical weight per meter for the same diameter, since the density of steel is the same (7850 kg/m³). For TMT (ribbed) bars, IS 1786 defines the nominal mass per metre from the nominal diameter using this same relation, so the D²/162 formula gives the standard nominal weight for both types. Actual TMT bars are accepted within the IS 1786 mass tolerance.
         </p>
         <p className="mb-3">
           TMT bars in India are graded by yield strength: Fe 415, Fe 500, Fe 500D (most common for residential), and Fe 550D (for high-rise and infrastructure). The grade affects strength, not weight — a 12mm Fe 500D bar weighs the same as a 12mm Fe 415 bar.
@@ -183,10 +183,10 @@ export default function BarClient({ route }: { route: RouteData }) {
                 ["Stainless Steel 304", "7930", "3.892 kg", "1.01×"],
                 ["Stainless Steel 316", "8000", "3.927 kg", "1.02×"],
                 ["Carbon Steel (EN8)", "7850", "3.853 kg", "1.00×"],
-                ["Aluminium 6061", "2710", "1.330 kg", "0.35×"],
+                ["Aluminium 6061", "2700", "1.325 kg", "0.34×"],
                 ["Copper", "8940", "4.388 kg", "1.14×"],
                 ["Brass", "8500", "4.172 kg", "1.08×"],
-                ["Titanium Grade 2", "4500", "2.209 kg", "0.57×"],
+                ["Titanium Grade 2", "4510", "2.214 kg", "0.57×"],
               ].map((row, i) => (
                 <tr key={i} className="border-b border-slate-800">
                   <td className="px-3 py-2 text-orange-500 font-bold">{row[0]}</td>
@@ -207,16 +207,16 @@ export default function BarClient({ route }: { route: RouteData }) {
 
       {/* ── FAQ (expanded from 4 to 10) ── */}
       <FAQ items={[
-        { q: "What is the D²/162 formula?", a: "D²/162 is a shortcut to calculate MS round bar weight per meter. Square the diameter in mm and divide by 162. For example, a 16mm bar: 16² / 162 = 256 / 162 = 1.58 kg/m. This works only for mild steel (density 7850 kg/m³). For other materials, the divisor changes — use D²/160 for SS 304, D²/466 for aluminium." },
+        { q: "What is the D²/162 formula?", a: "D²/162 is a shortcut to calculate MS round bar weight per meter. Square the diameter in mm and divide by 162. For example, a 16mm bar: 16² / 162 = 256 / 162 = 1.58 kg/m. This works only for mild steel (density 7850 kg/m³). For other materials, the divisor changes — about D²/160.5 for SS 304 and D²/472 for aluminium." },
         { q: "What is the weight of 12mm round bar per meter?", a: "A 12mm MS round bar weighs 0.888 kg per meter (12² / 162 = 0.888). For a standard 6-meter length, the total weight is about 5.33 kg. This is the same weight for both plain round bars and TMT rebar of the same diameter." },
         { q: "How many 12mm TMT bars are in 1 ton?", a: "A 12-meter length of 12mm TMT bar weighs approximately 10.66 kg. So 1 ton (1000 kg) contains about 94 pieces of 12mm × 12m TMT bars. For 6-meter lengths (5.33 kg each), 1 ton contains about 188 pieces." },
-        { q: "Can I use this calculator for reinforcement TMT bars?", a: "Yes. TMT rebars have a circular cross-section with the same diameter, so this calculator gives accurate weight. The ribs on TMT bars add less than 1% extra material, which is negligible for estimation purposes. The D²/162 formula works for both plain and TMT bars." },
+        { q: "Can I use this calculator for reinforcement TMT bars?", a: "Yes. TMT rebars have a circular cross-section with the same diameter, so this calculator gives accurate weight. IS 1786 nominal mass for TMT bars is itself based on D²/162.2, so the result matches the standard table. The actual bars are accepted within the IS 1786 mass tolerance." },
         { q: "What is the standard commercial length of a round bar in India?", a: "Standard lengths are 6 meters for sizes up to 25mm and 6 or 12 meters for larger sizes. TMT bars are typically 12 meters. Bright bars (cold-drawn) are available in 3m and 6m lengths. Custom lengths can be ordered from mills on bulk quantity." },
         { q: "How do you calculate the weight of a brass or copper rod?", a: "Use the same formula π/4 × D² × L × ρ, but with the correct density. Brass density is 8500 kg/m³ and copper is 8940 kg/m³. Simply select the material from the dropdown above. A 25mm copper rod weighs 4.388 kg/m compared to 3.853 kg/m for MS." },
         { q: "What is the difference between bright bar and black bar?", a: "Black bar (hot-rolled) has a rough, dark oxide surface and wider dimensional tolerances. Bright bar (cold-drawn) has a smooth, shiny surface with tight tolerances (h9 or h11). Both weigh the same for the same nominal diameter. Bright bars cost more and are used where surface finish and dimensional accuracy matter — shafts, pins, machined components." },
         { q: "How to convert round bar weight from kg/m to kg/foot?", a: "Multiply the kg/m value by 0.3048. For example, a 25mm MS bar weighs 3.853 kg/m, so per foot: 3.853 × 0.3048 = 1.174 kg/ft. This conversion is useful when dealing with suppliers who quote in imperial units." },
         { q: "Is EN8 round bar weight different from MS?", a: "No, EN8 carbon steel has the same density as mild steel (7850 kg/m³), so the weight per meter is identical for the same diameter. EN8 differs in carbon content (0.35–0.45% C vs 0.15–0.25% C for MS), which gives it higher hardness and strength — but not higher weight." },
-        { q: "Can I calculate hexagonal bar weight with this tool?", a: "This calculator is for round (circular) bars. For hexagonal bars, the formula is different: Weight = 0.866 × S² × L × ρ / 1000000, where S is the flat-to-flat dimension in mm. A hex bar weighs about 10.3% less than a round bar of the same across-flat dimension." },
+        { q: "Can I calculate hexagonal bar weight with this tool?", a: "This calculator is for round (circular) bars. For hexagonal bars, the formula is different: Weight = 0.866 × S² × L × ρ / 1000000, where S is the flat-to-flat dimension in mm. A hex bar weighs about 10.3% more than a round bar whose diameter equals the hex across-flats dimension (0.866 ÷ 0.7854 ≈ 1.103), because the corners add material outside that circle." },
       ]} />
       
       <RelatedCalcs currentId="bar" />

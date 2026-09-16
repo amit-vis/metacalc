@@ -16,6 +16,7 @@ const route = ROUTES.find(r => r.id === "pipe")!;  // ← Change ID per page
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
+  alternates:{canonical: `https://metacalc.in/${route.path}`}
 };
 
 // ── 3. FAQ Items — MUST match the items in your Client component ──

@@ -2,6 +2,8 @@
 //  IndexedDB Utility — Saved Calculations Store
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+// NOTE: the DB name has a typo vs the brand (metacalc) but is kept on purpose —
+// renaming it would make every user's existing saved calculations disappear.
 const DB_NAME = "metalcalc_db";
 const DB_VERSION = 1;
 const STORE_NAME = "calculations";
@@ -16,16 +18,18 @@ export interface SavedCalc {
   pieces: number;
   totalWeight: number;     // kg
   density: number;         // kg/m³
-  costPerKg: number;       // ₹
-  totalCost: number;       // ₹
+  costPerKg: number | null; // ₹ — null when no rate is available for the material
+  totalCost: number | null; // ₹
   savedAt: number;         // Date.now()
   note?: string;           // optional user note
   isCompare?: boolean;     // flagged for comparison
 }
 
-// ── Open DB ──
+// ── Open DB (connection is cached and reused) ──
+let dbPromise: Promise<IDBDatabase> | null = null;
 function openDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
     if (typeof window === "undefined" || !window.indexedDB) {
       reject(new Error("IndexedDB not supported"));
       return;
@@ -44,9 +48,15 @@ function openDB(): Promise<IDBDatabase> {
       }
     };
 
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => { db.close(); dbPromise = null; };
+      resolve(db);
+    };
+    request.onerror = () => { dbPromise = null; reject(request.error); };
+    request.onblocked = () => { dbPromise = null; reject(new Error("IndexedDB open blocked by another tab")); };
   });
+  return dbPromise;
 }
 
 // ── SAVE ──
@@ -147,14 +157,15 @@ export async function toggleCompare(id: string): Promise<boolean> {
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
     const getReq = store.get(id);
+    let result = false;
     getReq.onsuccess = () => {
-      const entry = getReq.result as SavedCalc;
-      if (entry) {
-        entry.isCompare = !entry.isCompare;
-        store.put(entry);
-        tx.oncomplete = () => resolve(entry.isCompare!);
-      }
+      const entry = getReq.result as SavedCalc | undefined;
+      if (!entry) return; // FIX: missing entry used to leave the promise pending forever
+      entry.isCompare = !entry.isCompare;
+      result = entry.isCompare;
+      store.put(entry);
     };
+    tx.oncomplete = () => resolve(result);
     tx.onerror = () => reject(tx.error);
   });
 }
@@ -167,8 +178,8 @@ export async function getCompareCalcs(): Promise<SavedCalc[]> {
 
 // ── CLEAR COMPARE FLAGS ──
 export async function clearCompareFlags(): Promise<void> {
-  const db = await openDB();
   const all = await getAllCalcs();
+  const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);

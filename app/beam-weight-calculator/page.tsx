@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { ROUTES } from '@/lib/data';
 import BeamClient from './BeamClient';
 
-const route = ROUTES.find(r => r.id === "pipe")!;
+const route = ROUTES.find(r => r.id === "beam")!;
 
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
+  alternates: {canonical: `https://metacalc.in/${route.path}`}
 };
 const faqItems = [
   { q: "What is the difference between ISMB and ISMC?", a: "ISMB (Indian Standard Medium Weight Beam) has an 'I' shaped cross-section, while ISMC is a 'C' shaped channel. Beams are generally heavier and are designed to take higher vertical structural loads." },

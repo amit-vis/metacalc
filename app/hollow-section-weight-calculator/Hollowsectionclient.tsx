@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useMemo } from "react";
-import { MATERIALS, RouteData } from "@/lib/data";
+import { MATERIALS, RouteData, rhsAreaMm2, rhsKgPerM } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 
 type HollowShape = "rectangular" | "square" | "circular";
@@ -15,8 +15,9 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
   const [t, setT] = useState("3");
   const [len, setLen] = useState("6000");
 
+  const [sharp, setSharp] = useState(false); // false = rounded corners (as manufactured)
   const [od, setOd] = useState("60.3");
-  const [cwt, setCwt] = useState("3.91");
+  const [cwt, setCwt] = useState("3.6");
   const [clen, setClen] = useState("6000");
 
   const wNum = parseFloat(w);
@@ -49,13 +50,10 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
     }
     if (isWError || isTError || isLenError || isPcsError) return 0;
     if (shape === "rectangular" && isHError) return 0;
-    const W = wNum / 1000;
-    const H = shape === "square" ? W : hNum / 1000;
-    const T = tNum / 1000;
-    const L = lenNum / 1000;
-    if (W - 2 * T <= 0 || H - 2 * T <= 0) return 0;
-    return (W * H - (W - 2 * T) * (H - 2 * T)) * L * d;
-  }, [shape, wNum, hNum, tNum, lenNum, odNum, cwtNum, clenNum, mat, isWError, isHError, isTError, isLenError, isOdError, isCwtError, isClenError, isPcsError]);
+    const H = shape === "square" ? wNum : hNum;
+    const areaM2 = rhsAreaMm2(wNum, H, tNum, !sharp) / 1e6;
+    return areaM2 * (lenNum / 1000) * d;
+  }, [shape, wNum, hNum, tNum, lenNum, odNum, cwtNum, clenNum, mat, sharp, isWError, isHError, isTError, isLenError, isOdError, isCwtError, isClenError, isPcsError]);
 
   const shapeLabel = shape === "circular" ? "CHS (Circular)" : shape === "square" ? "SHS (Square)" : "RHS (Rectangular)";
 
@@ -67,7 +65,9 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
 
   const currentFormula = shape === "circular"
     ? "W = π/4 × (OD² − ID²) × L × ρ"
-    : "W = [W×H − (W−2t)(H−2t)] × L × ρ";
+    : sharp
+    ? "W = [W×H − (W−2t)(H−2t)] × L × ρ"
+    : "W = {[W×H − (W−2t)(H−2t)] − k(4−π)t²} × L × ρ";
 
   return (
     <div>
@@ -115,6 +115,13 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
           </div>
         )}
 
+        {shape !== "circular" && (
+          <label className="flex items-center gap-2 mt-3 text-[12px] text-slate-400 cursor-pointer select-none">
+            <input type="checkbox" checked={sharp} onChange={e => setSharp(e.target.checked)} />
+            Sharp corners (textbook formula) — untick for real cold-formed tubes with rounded corners
+          </label>
+        )}
+
         {shape === "circular" && (
           <div className="grid grid-cols-2 gap-3 mt-3">
             <Input label="Outer Diameter" unit="mm" value={od} onChange={setOd} info="OD" error={isOdError} errorMessage="Must be > 0" />
@@ -129,7 +136,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
         <Formula title={`${shapeLabel} Hollow Section Formula`} formula={currentFormula}
           vars={shape === "circular"
             ? [{ s: "OD", d: "Outer Diameter" }, { s: "ID", d: "OD − 2 × Wall Thickness" }, { s: "L", d: "Length in meters" }, { s: "ρ", d: "Density in kg/m³" }]
-            : [{ s: "W", d: "Width" }, { s: "H", d: "Height (= Width for SHS)" }, { s: "t", d: "Wall Thickness" }, { s: "L", d: "Length in meters" }, { s: "ρ", d: "Density in kg/m³" }]
+            : [{ s: "W", d: "Width" }, { s: "H", d: "Height (= Width for SHS)" }, { s: "t", d: "Wall Thickness" }, ...(sharp ? [] : [{ s: "k", d: "3 (t≤6), 4 (t≤10), 5 (t>10) — corner radius allowance" }]), { s: "L", d: "Length in meters" }, { s: "ρ", d: "Density in kg/m³" }]
           }
         />
       </div>
@@ -143,6 +150,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
 
         <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">RHS / SHS Formula</h3>
         <p>For rectangular and square tubes: <span className="text-sky-400 font-mono">Weight = [W × H − (W−2t)(H−2t)] × Length × Density</span>. This calculates the cross-sectional area of the metal only (excluding the hollow center), then multiplies by length and density.</p>
+        <p className="mt-3">Real cold-formed tubes have rounded corners (outer radius about 2× wall thickness for walls up to 6mm, per the EN 10219-2 convention), which removes a little material. This calculator subtracts that corner allowance by default: <span className="text-sky-400 font-mono">k × (4 − π) × t²</span> with k = 3 for t ≤ 6mm. The sharp-corner result is typically 2–4% higher — tick &quot;Sharp corners&quot; if your textbook or tender uses that formula.</p>
 
         <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">CHS Formula</h3>
         <p>For circular hollow sections (round pipes): <span className="text-sky-400 font-mono">Weight = π/4 × (OD² − ID²) × Length × Density</span>. This is mathematically identical to the standard pipe weight formula.</p>
@@ -164,27 +172,21 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
               </tr>
             </thead>
             <tbody>
-              {[
-                ["40×20", "2.0", "1.43", "8.58"],
-                ["40×25", "2.0", "1.55", "9.30"],
-                ["50×25", "2.5", "2.73", "16.38"],
-                ["60×40", "2.5", "3.60", "21.60"],
-                ["60×40", "3.0", "4.25", "25.50"],
-                ["80×40", "2.5", "4.42", "26.52"],
-                ["80×40", "3.0", "5.29", "31.74"],
-                ["100×50", "3.0", "6.71", "40.26"],
-                ["100×50", "4.0", "8.78", "52.68"],
-                ["120×60", "3.0", "8.13", "48.78"],
-                ["120×60", "4.0", "10.49", "62.94"],
-                ["150×75", "4.0", "13.50", "81.00"],
-              ].map((row, i) => (
-                <tr key={i} className="border-b border-slate-800">
-                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
-                  <td className="px-3 py-2 text-slate-400 font-mono">{row[1]}</td>
-                  <td className="px-3 py-2 text-slate-300 font-mono">{row[2]}</td>
-                  <td className="px-3 py-2 text-green-400 font-mono">{row[3]}</td>
-                </tr>
-              ))}
+              {([
+                [40, 20, 2.0], [40, 25, 2.0], [50, 25, 2.5], [60, 40, 2.5], [60, 40, 3.0],
+                [80, 40, 2.5], [80, 40, 3.0], [100, 50, 3.0], [100, 50, 4.0],
+                [120, 60, 3.0], [120, 60, 4.0], [150, 75, 4.0],
+              ] as [number, number, number][]).map(([a, b, t], i) => {
+                const kgm = rhsKgPerM(a, b, t);
+                return (
+                  <tr key={i} className="border-b border-slate-800">
+                    <td className="px-3 py-2 text-orange-500 font-mono font-bold">{a}×{b}</td>
+                    <td className="px-3 py-2 text-slate-400 font-mono">{t.toFixed(1)}</td>
+                    <td className="px-3 py-2 text-slate-300 font-mono">{kgm.toFixed(2)}</td>
+                    <td className="px-3 py-2 text-green-400 font-mono">{(kgm * 6).toFixed(2)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -206,29 +208,31 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
               </tr>
             </thead>
             <tbody>
-              {[
-                ["20×20", "1.5", "0.84", "5.04", "Furniture, light frames"],
-                ["25×25", "2.0", "1.36", "8.16", "Window grills, racks"],
-                ["30×30", "2.0", "1.68", "10.08", "Small gates, frames"],
-                ["40×40", "2.5", "2.89", "17.34", "Gates, railing"],
-                ["50×50", "3.0", "4.25", "25.50", "Main gates, columns"],
-                ["60×60", "3.0", "5.17", "31.02", "Structural frames"],
-                ["75×75", "4.0", "8.54", "51.24", "Columns, trusses"],
-                ["80×80", "4.0", "9.22", "55.32", "Heavy structural"],
-                ["100×100", "4.0", "11.77", "70.62", "Industrial columns"],
-                ["100×100", "6.0", "17.17", "103.02", "Heavy load-bearing"],
-              ].map((row, i) => (
-                <tr key={i} className="border-b border-slate-800">
-                  <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
-                  <td className="px-3 py-2 text-slate-400 font-mono">{row[1]}</td>
-                  <td className="px-3 py-2 text-slate-300 font-mono">{row[2]}</td>
-                  <td className="px-3 py-2 text-green-400 font-mono">{row[3]}</td>
-                  <td className="px-3 py-2 text-slate-400">{row[4]}</td>
-                </tr>
-              ))}
+              {([
+                [20, 1.5, "Furniture, light frames"], [25, 2.0, "Window grills, racks"],
+                [30, 2.0, "Small gates, frames"], [40, 2.5, "Gates, railing"],
+                [50, 3.0, "Main gates, columns"], [60, 3.0, "Structural frames"],
+                [75, 4.0, "Columns, trusses"], [80, 4.0, "Heavy structural"],
+                [100, 4.0, "Industrial columns"], [100, 6.0, "Heavy load-bearing"],
+              ] as [number, number, string][]).map(([a, t, use], i) => {
+                const kgm = rhsKgPerM(a, a, t);
+                return (
+                  <tr key={i} className="border-b border-slate-800">
+                    <td className="px-3 py-2 text-orange-500 font-mono font-bold">{a}×{a}</td>
+                    <td className="px-3 py-2 text-slate-400 font-mono">{t.toFixed(1)}</td>
+                    <td className="px-3 py-2 text-slate-300 font-mono">{kgm.toFixed(2)}</td>
+                    <td className="px-3 py-2 text-green-400 font-mono">{(kgm * 6).toFixed(2)}</td>
+                    <td className="px-3 py-2 text-slate-400">{use}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-slate-500 text-[12px]">
+          RHS and SHS values above are calculated for MS with rounded corners (outer radius ≈ 2t). Manufacturer
+          catalogues (APL Apollo, Tata Structura, Jindal) may differ by 1–3% because of their actual corner radius — use the mill chart for billing.
+        </p>
       </SEOBlock>
 
       {/* ── SEO BLOCK 4: RHS vs SHS vs CHS ── */}
@@ -253,7 +257,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
                 ["Welding ease", "Easy — flat surfaces", "Easy — flat surfaces", "Harder — curved surface"],
                 ["Bolting ease", "Easy — flat faces for bolts", "Easy — flat faces", "Requires saddle clamps"],
                 ["Aesthetic", "Modern, rectangular profile", "Clean, symmetric", "Classic, tubular look"],
-                ["IS Standard", "IS 4923", "IS 4923", "IS 1239 / IS 4923"],
+                ["IS Standard", "IS 4923", "IS 4923", "IS 1161 (structural) / IS 1239 (pipes)"],
                 ["Cost", "Standard", "Standard", "Slightly higher for structural grade"],
               ].map((row, i) => (
                 <tr key={i} className="border-b border-slate-800">
@@ -275,16 +279,16 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
       <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">IS 4923 — Indian Standard for Hollow Steel Sections</h2>
         <p className="mb-3">
-          In India, hollow steel sections for structural use are covered under <strong className="text-slate-200">IS 4923</strong> (Hollow Steel Sections for Structural Use — Specification). This standard specifies the dimensions, tolerances, mechanical properties, and testing requirements for hot-formed and cold-formed square and rectangular hollow sections.
+          In India, hollow steel sections for structural use are covered under <strong className="text-slate-200">IS 4923</strong> (Hollow Steel Sections for Structural Use — Specification). This standard specifies the dimensions, tolerances, mechanical properties, and testing requirements for square and rectangular hollow sections. Circular hollow sections for structural use are covered separately under <strong className="text-slate-200">IS 1161</strong>.
         </p>
         <p className="mb-3">
-          <strong className="text-slate-200">Cold-formed sections</strong> are made by bending flat steel strip into shape and welding the seam (ERW process). They are available in thinner walls (1.6mm–6mm) and are more economical for light to medium structural use. Cold-formed sections have slightly rounded corners with a corner radius approximately 2× the wall thickness.
+          <strong className="text-slate-200">Cold-formed sections</strong> are made by bending flat steel strip into shape and welding the seam (ERW process). They are available in thinner walls (1.6mm–6mm) and are more economical for light to medium structural use. Cold-formed sections have rounded corners — the outer corner radius is typically around 2× the wall thickness for thin walls. This is by far the most common type in the Indian market.
         </p>
         <p className="mb-3">
-          <strong className="text-slate-200">Hot-formed sections</strong> are manufactured by heating a steel billet and forming it into the hollow shape. They have sharper corners, thicker walls (4mm–16mm), and higher structural capacity. Hot-formed sections are specified for heavy load-bearing applications and are produced by major mills like SAIL, Tata Steel, JSW, and APL Apollo.
+          <strong className="text-slate-200">Hot-finished sections</strong> are formed (or re-formed) at high temperature. They have tighter corners, more uniform properties and are used mainly for heavier walls and demanding structural work. In India they are less common than cold-formed tubes and are often imported or supplied on order — check availability before specifying.
         </p>
         <p className="mb-3">
-          The weight values in this calculator are based on nominal dimensions as per IS 4923. Actual weight may vary by +/−5% due to manufacturing tolerances, corner radius, and weld seam.
+          The weight values in this calculator are based on nominal dimensions. Actual weight can differ by a few percent because of thickness tolerance, actual corner radius and the weld bead — check the mill certificate or weighbridge for billing.
         </p>
       </SEOBlock>
 
@@ -295,19 +299,19 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
         items={[
           {
             q: "What is the difference between a hollow section and a pipe?",
-            a: "Technically, CHS (Circular Hollow Section) and round pipe are the same shape. The difference is in the standard — pipes follow IS 1239/IS 3589 with NB (Nominal Bore) designation, while CHS follows IS 4923 with OD-based designation. RHS and SHS are exclusively hollow section standards and have no pipe equivalent.",
+            a: "Technically, CHS (Circular Hollow Section) and round pipe are the same shape. The difference is in the standard — pipes follow IS 1239/IS 3589 with NB (Nominal Bore) designation for fluid service, while structural CHS follows IS 1161 with OD × thickness designation. SHS and RHS (IS 4923) are purely structural sections.",
           },
           {
             q: "How to calculate box pipe weight?",
-            a: "Box pipe (rectangular or square tube) weight = [Width × Height − (Width − 2×WT) × (Height − 2×WT)] × Length × Density. Select 'RHS' or 'SHS' above and enter your dimensions. For example, a 50×50×3mm MS box pipe weighs 4.25 kg per meter.",
+            a: "Box pipe (rectangular or square tube) weight = [Width × Height − (Width − 2×WT) × (Height − 2×WT)] × Length × Density. Select 'RHS' or 'SHS' above and enter your dimensions. For example, a 50×50×3mm MS box pipe weighs about 4.25 kg per meter with rounded corners (4.43 kg/m by the sharp-corner formula).",
           },
           {
             q: "What is 80×40×3mm tube weight per meter?",
-            a: "An 80×40mm rectangular tube with 3mm wall thickness in Mild Steel weighs approximately 5.29 kg per meter. For a standard 6m length, total weight is about 31.74 kg.",
+            a: "An 80×40mm rectangular tube with 3mm wall thickness in Mild Steel weighs about 5.19 kg per meter allowing for rounded corners (5.37 kg/m by the sharp-corner formula). A standard 6m length weighs about 31.1 kg.",
           },
           {
             q: "What is 50×50×3mm square tube weight per meter?",
-            a: "A 50×50mm square tube with 3mm wall thickness in Mild Steel weighs approximately 4.25 kg per meter. For a 6-meter length, the total weight is about 25.50 kg. This is one of the most commonly used sizes for gates and frames in India.",
+            a: "A 50×50mm square tube with 3mm wall thickness in Mild Steel weighs about 4.25 kg per meter (rounded corners; 4.43 kg/m by the sharp-corner formula). A 6-meter length weighs about 25.5 kg. This is one of the most commonly used sizes for gates and frames in India.",
           },
           {
             q: "Is SHS stronger than RHS?",
@@ -315,31 +319,31 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
           },
           {
             q: "What wall thickness is available in India for hollow sections?",
-            a: "Standard wall thicknesses in India range from 1.6mm to 8mm for cold-formed sections and up to 16mm for hot-formed sections. Common thicknesses are 2mm, 2.5mm, 3mm, 4mm, and 5mm. For structural applications, minimum 3mm is recommended.",
+            a: "Commonly stocked cold-formed tubes in India range from about 1.2–1.6mm up to 6–8mm wall; heavier walls are available from select mills on order. Common thicknesses are 2mm, 2.5mm, 3mm, 4mm, and 5mm. For structural applications, minimum 3mm is recommended.",
           },
           {
             q: "Can I use this for GI (galvanized) hollow sections?",
-            a: "Yes, select 'GI (Galvanized Iron)' from the material dropdown. The base weight calculation is the same. Actual GI hollow sections may weigh 2–5% more due to the zinc coating. GI hollow sections are commonly used for outdoor applications like fencing, greenhouse frames, and carports.",
+            a: "Yes, select 'GI (Galvanized Iron)' from the material dropdown. The base weight calculation is the same. Actual GI hollow sections weigh a little more because of the zinc coating — a few percent, with thin walls seeing the larger percentage. GI hollow sections are commonly used for outdoor applications like fencing, greenhouse frames, and carports.",
           },
           {
             q: "What is the standard length of hollow sections in India?",
-            a: "Standard supply length is 6 meters for most sizes. Some manufacturers like APL Apollo also supply in 6.1m, 7.5m, and 12m lengths on request. Custom lengths may be available on bulk orders from mills.",
+            a: "Standard supply length is 6 meters for most sizes. Longer lengths (for example 12m) are available from major mills on request. Custom lengths may be available on bulk orders from mills.",
           },
           {
             q: "How is hollow section weight different from solid bar weight?",
-            a: "A hollow section is significantly lighter than a solid bar of the same outer dimension. For example, a 50×50×3mm SHS weighs 4.25 kg/m, while a 50mm solid square bar weighs 19.63 kg/m — the solid bar is nearly 5 times heavier. Hollow sections provide much better strength-to-weight ratio for structural applications.",
+            a: "A hollow section is significantly lighter than a solid bar of the same outer dimension. For example, a 50×50×3mm SHS weighs 4.25 kg/m, while a 50mm solid square bar weighs 19.63 kg/m — the solid bar is about 4.5 times heavier. Hollow sections provide much better strength-to-weight ratio for structural applications.",
           },
           {
             q: "What is the difference between cold-formed and hot-formed hollow sections?",
-            a: "Cold-formed sections are made by bending steel strip and welding (ERW), available in thinner walls (1.6–6mm) with rounded corners. Hot-formed sections are made from heated billets, have sharper corners, thicker walls (4–16mm), and higher load capacity. Cold-formed is more economical; hot-formed is used for heavy structural work.",
+            a: "Cold-formed sections are made by roll-forming steel strip and welding the seam (ERW); they have rounded corners and are the economical, widely stocked option. Hot-finished sections are formed at high temperature, have tighter corners and more uniform properties, and are used for heavier walls and demanding structural work — they are less commonly stocked in India.",
           },
           {
             q: "Which brands manufacture hollow sections in India?",
-            a: "Major manufacturers include APL Apollo (largest in India), Tata Structura, JSW Neo Steel, SAIL, Jindal (Hissar), and Surya Roshni. APL Apollo has the widest range of sizes and is the most commonly available brand at local steel shops.",
+            a: "Well-known manufacturers include APL Apollo (one of the largest structural tube makers in India), Tata Steel (Tata Structura), Jindal, Surya Roshni and Hi-Tech Pipes. Availability of sizes varies by region — check with local stockists.",
           },
           {
             q: "Can I use hollow sections as structural columns?",
-            a: "Yes, SHS and CHS are excellent for columns because they have equal strength in all directions and resist buckling effectively. IS 800 (Indian Standard for steel design) includes provisions for designing hollow section columns. For load-bearing columns, use minimum 3mm wall thickness and consult a structural engineer for sizing.",
+            a: "Yes, SHS and CHS are excellent for columns because they have equal strength in all directions and resist buckling effectively. IS 800:2007 (general construction in steel) covers the design of hollow section members. For load-bearing columns, use minimum 3mm wall thickness and consult a structural engineer for sizing.",
           },
         ]}
       />

@@ -4,6 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Contact Us | MetaCalc.in',
   description: 'Get in touch with the MetaCalc.in team for feedback, suggestions, bug reports, or advertising inquiries. We usually respond within 24-48 hours.',
+  alternates: {canonical: "https://metacalc.in/contact"}
 };
 
 export default function Contact() {

@@ -4,16 +4,11 @@ import { useEffect, useState } from "react";
 // ── Register Service Worker ──
 export function PWARegister() {
   useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker
-        .register("/sw.js")
-        .then((reg) => {
-          console.log("SW registered:", reg.scope);
-        })
-        .catch((err) => {
-          console.log("SW registration failed:", err);
-        });
-    }
+    // Register only in production — a service worker in dev caches stale pages.
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("SW registration failed:", err);
+    });
   }, []);
 
   return null; // no UI — just registers on mount
@@ -27,16 +22,14 @@ export function PWAInstallBanner() {
 
   useEffect(() => {
     // Check if already dismissed this session
-    if (typeof window !== "undefined" && sessionStorage.getItem("pwa_dismissed")) {
-      setDismissed(true);
-    }
+    let wasDismissed = false;
+    try { wasDismissed = !!sessionStorage.getItem("pwa_dismissed"); } catch { /* storage blocked */ }
+    if (wasDismissed) setDismissed(true);
 
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      if (!sessionStorage.getItem("pwa_dismissed")) {
-        setShowBanner(true);
-      }
+      if (!wasDismissed) setShowBanner(true);
     };
 
     window.addEventListener("beforeinstallprompt", handler);
@@ -56,7 +49,7 @@ export function PWAInstallBanner() {
   const handleDismiss = () => {
     setShowBanner(false);
     setDismissed(true);
-    sessionStorage.setItem("pwa_dismissed", "1");
+    try { sessionStorage.setItem("pwa_dismissed", "1"); } catch { /* ignore */ }
   };
 
   if (!showBanner || dismissed) return null;
@@ -82,7 +75,7 @@ export function PWAInstallBanner() {
             Install MetaCalc
           </p>
           <p style={{ color: "#64748b", fontSize: 11 }}>
-            Works offline • No app store needed
+            Quick access from your home screen • No app store needed
           </p>
         </div>
       </div>
@@ -97,6 +90,7 @@ export function PWAInstallBanner() {
         </button>
         <button
           onClick={handleDismiss}
+          aria-label="Dismiss install banner"
           className="px-2 py-2 text-[16px]"
           style={{ color: "#475569" }}
         >

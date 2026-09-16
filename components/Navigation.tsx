@@ -33,10 +33,14 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link href="/saved">📌 Saved</Link>
+            <Link href="/saved" className="px-2.5 py-1.5 rounded-md text-xs font-medium"
+              style={{ background: pathname === "/saved" ? "rgba(249,115,22,0.15)" : "transparent", color: pathname === "/saved" ? "#f97316" : "#64748b" }}>
+              📌 Saved
+            </Link>
           </nav>
 
-          <button onClick={() => setMobileNav(!mobileNav)} className="lg:hidden px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400">
+          <button onClick={() => setMobileNav(!mobileNav)} aria-label={mobileNav ? "Close menu" : "Open menu"} aria-expanded={mobileNav}
+            className="lg:hidden px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400">
             {mobileNav ? "✕" : "☰"}
           </button>
         </div>
@@ -52,7 +56,10 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link onClick={() => setMobileNav(false)} className="px-2 py-2 rounded-lg text-xs border border-slate-800" href="/saved" >📌 Saved</Link>
+            <Link onClick={() => setMobileNav(false)} href="/saved" className="px-2 py-2 rounded-lg text-xs border border-slate-800"
+              style={{ background: pathname === "/saved" ? "rgba(249,115,22,0.15)" : "#0a0f1a", color: pathname === "/saved" ? "#f97316" : "#94a3b8" }}>
+              📌 Saved
+            </Link>
           </div>
         )}
       </div>
@@ -82,8 +89,17 @@ export function Sidebar() {
         <div className="mt-4 rounded-xl p-4 bg-gray-900 border border-slate-800">
           <p className="text-orange-500 font-bold text-[11px] uppercase tracking-wider mb-2">Popular Searches</p>
           <div className="flex flex-wrap gap-2">
-            {["MS Pipe Weight","SS 304 Sheet","16mm TMT Bar","Chequered Plate","GI Pipe Weight","ISMB 200","ISMC 150 Weight","M16 Bolt"].map(t => (
-              <span key={t} className="px-2 py-1 rounded-full bg-slate-900 text-slate-500 text-[10px] border border-slate-800">{t}</span>
+            {([
+              ["MS Pipe Weight", "/ms-pipe-weight-chart"],
+              ["SS 304 Sheet", "/plate-weight-calculator"],
+              ["16mm TMT Bar", "/tmt-bar-weight-calculator"],
+              ["Chequered Plate", "/plate-weight-calculator"],
+              ["GI Pipe Weight", "/pipe-weight-calculator"],
+              ["ISMB 200", "/beam-weight-calculator"],
+              ["ISMC 150 Weight", "/channel-weight-calculator"],
+              ["M16 Bolt", "/bolt-weight-calculator"],
+            ] as const).map(([t, href]) => (
+              <Link key={t} href={href} className="px-2 py-1 rounded-full bg-slate-900 text-slate-500 text-[10px] border border-slate-800 hover:text-orange-400 hover:border-orange-500">{t}</Link>
             ))}
           </div>
         </div>
@@ -100,16 +116,17 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Calculators</p>
-            {ROUTES.filter(r => !["home","density"].includes(r.id)).map(r => (
+            {ROUTES.filter(r => !["home", "density", "is808", "pipechart"].includes(r.id)).map(r => (
               <Link key={r.id} href={`/${r.path}`} className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">{r.label}</Link>
             ))}
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Resources</p>
             <Link href="/metal-density-chart" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Metal Density Chart</Link>
-            <Link href="/pipe-weight-calculator" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Pipe Size Chart</Link>
-            <Link href="/angle-weight-calculator" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">IS 808 Sections</Link>
+            <Link href="/ms-pipe-weight-chart" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">MS Pipe Weight Chart (IS 1239)</Link>
+            <Link href="/is-808-steel-table" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">IS 808 Section Table</Link>
             <Link href="/bolt-weight-calculator" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Bolt Weight Table</Link>
+            <Link href="/saved" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Saved Calculations</Link>
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Company</p>
@@ -128,8 +145,8 @@ export function Footer() {
         </div>
      
         <div className="border-t border-slate-800 pt-4 text-center">
-          <p className="text-slate-500 text-[11px]">© 2026 MetaCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
-          <p className="text-slate-700 text-[10px] mt-1">For estimation purposes only. Always verify critical calculations independently.</p>
+          <p className="text-slate-500 text-[11px]">© {new Date().getFullYear()} MetaCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
+          <p className="text-slate-600 text-[10px] mt-1">Weights are theoretical (nominal dimensions × density) and prices are indicative. For estimation only — verify critical values against the applicable standard or mill certificate.</p>
         </div>
       </div>
     </footer>

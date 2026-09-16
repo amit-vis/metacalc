@@ -61,7 +61,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
         <table className="w-full text-[11px]">
           <thead>
             <tr className="bg-slate-900/80">
-              {["Section", "Type", "Depth", "Flange W", "Web t", "Flange t", "Wt/m (kg)", "Area (cm²)", "Ixx (cm⁴)", "Iyy (cm⁴)", "Zxx (cm³)", "Zyy (cm³)"].map(h => (
+              {["Section", "Type", "Depth", "Flange W", "Web t", "Flange t", "Wt/m (kg)", "Area (cm²)", "Ixx (cm⁴)", "Iyy (cm⁴)", "Zxx (cm³)", "Zyy (cm³)", "rxx (cm)", "ryy (cm)", "r min (cm)", "Cz (cm)"].map(h => (
                 <th key={h} className="px-2 py-2 text-left text-slate-500 border-b border-slate-800 whitespace-nowrap">{h}</th>
               ))}
             </tr>
@@ -69,7 +69,10 @@ export default function IS808Client({ route }: { route: RouteData }) {
           <tbody>
             {filtered.map(s => (
               <tr key={s.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
-                <td className="px-2 py-1.5 font-mono font-bold whitespace-nowrap" style={{ color: CATEGORY_INFO[s.category].color }}>{s.designation}</td>
+                <td className="px-2 py-1.5 font-mono font-bold whitespace-nowrap" style={{ color: CATEGORY_INFO[s.category].color }}>
+                  {s.designation}
+                  {s.note && <span title={s.note} className="ml-1 cursor-help text-yellow-400">⚠</span>}
+                </td>
                 <td className="px-2 py-1.5 text-slate-500">{CATEGORY_INFO[s.category].shape}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.depth}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.flangeWidth}</td>
@@ -81,6 +84,10 @@ export default function IS808Client({ route }: { route: RouteData }) {
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.Iyy}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.Zxx}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.Zyy}</td>
+                <td className="px-2 py-1.5 text-slate-300 font-mono">{s.rxx}</td>
+                <td className="px-2 py-1.5 text-slate-300 font-mono">{s.ryy}</td>
+                <td className="px-2 py-1.5 text-slate-300 font-mono">{s.rvv ?? "—"}</td>
+                <td className="px-2 py-1.5 text-slate-300 font-mono">{s.cz ?? "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -89,7 +96,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
           <p className="text-center text-slate-600 py-8 text-[13px]">No sections found. Try a different search term.</p>
         )}
         <p className="text-slate-600 text-[11px] px-3 py-2 border-t border-slate-800">
-          Showing {filtered.length} of {ALL_SECTIONS.length} sections • Source: IS 808:1989 (BIS India)
+          Showing {filtered.length} of {ALL_SECTIONS.length} sections • Source: IS 808:1989 / SP 6(1) section tables (BIS); IS 808:2021 (fourth revision) is the current edition. Angle properties (I, Z, r, r min, Cz) are calculated from leg size and thickness (±3%). ⚠ = value corrected or still to be verified — hover for details. Always confirm design values from the printed standard.
         </p>
       </div>
 
@@ -101,18 +108,18 @@ export default function IS808Client({ route }: { route: RouteData }) {
         <p className="mb-3">
           IS 808 is the Bureau of Indian Standards (BIS) specification that defines the dimensions, weight, and 
           sectional properties of hot-rolled steel beam, channel, and angle sections used in structural construction 
-          across India. First published in 1989 and updated in 2021, IS 808 covers seven categories of structural 
-          steel sections that form the backbone of every steel building, bridge, industrial shed, and transmission 
-          tower.
+          across India. The third revision (IS 808:1989) introduced the ISMB/ISMC/ISA-style tables still used in most 
+          handbooks; the current fourth revision, IS 808:2021, also covers parallel-flange sections and bearing piles 
+          and uses a revised axis convention (z-z / y-y). This page lists the seven most-used sloping-flange series.
         </p>
         <p className="mb-3">
           Every structural engineer, civil contractor, and steel fabricator works with IS 808 section tables daily — 
           for design calculations, material estimation, and procurement. The standard provides weight per metre, 
-          cross-sectional area, moment of inertia (Ixx, Iyy), section modulus (Zxx, Zyy), and radius of gyration 
-          (rxx, ryy) for each section — all essential inputs for structural analysis under IS 800 (Steel Design Code).
+          cross-sectional area, moment of inertia, section modulus and radius of gyration for each section — 
+          essential inputs for design under IS 800:2007.
         </p>
         <p className="mb-4">
-          This interactive table contains all {ALL_SECTIONS.length}+ sections from IS 808, searchable and filterable 
+          This interactive table contains {ALL_SECTIONS.length} commonly used sections, searchable and filterable 
           by category. Use it as a quick reference during design, estimation, or shop drawing preparation.
         </p>
       </SEOBlock>
@@ -192,10 +199,12 @@ export default function IS808Client({ route }: { route: RouteData }) {
           <li><strong className="text-slate-300">Iyy (cm⁴)</strong> — Moment of inertia about the minor axis, governs lateral buckling</li>
           <li><strong className="text-slate-300">Zxx (cm³)</strong> — Section modulus — higher Zxx means greater bending moment capacity (M = σ × Zxx)</li>
           <li><strong className="text-slate-300">Zyy (cm³)</strong> — Minor axis section modulus for biaxial bending checks</li>
+          <li><strong className="text-slate-300">rxx, ryy, r min (cm)</strong> — Radius of gyration r = √(I/A), used for slenderness (KL/r) in compression design</li>
         </ul>
         <p className="text-slate-400 text-[13px]">
           For column design, compare the radius of gyration (rxx, ryy) — a higher minimum value means better 
-          buckling resistance. For beam design, focus on Zxx for strength and Ixx for stiffness (deflection control).
+          buckling resistance. For single-angle struts, use the <strong className="text-slate-300">r min</strong> (v-v axis) 
+          column, which is always smaller than rxx. Cz is the distance of the centroid from the back of the angle leg. For beam design, focus on Zxx for strength and Ixx for stiffness (deflection control).
         </p>
       </SEOBlock>
 
@@ -218,8 +227,8 @@ export default function IS808Client({ route }: { route: RouteData }) {
             {[
               { d: "ISMB 100", w: 11.5 }, { d: "ISMB 150", w: 14.9 }, { d: "ISMB 200", w: 25.4 },
               { d: "ISMB 250", w: 37.3 }, { d: "ISMB 300", w: 44.2 }, { d: "ISMB 400", w: 61.6 },
-              { d: "ISMC 100", w: 9.2 }, { d: "ISMC 150", w: 16.4 }, { d: "ISMC 200", w: 22.1 },
-              { d: "ISA 50×50×5", w: 3.8 }, { d: "ISA 75×75×6", w: 6.8 }, { d: "ISA 100×100×8", w: 12.1 },
+              { d: "ISMC 100 (nominal)", w: 9.2 }, { d: "MC 100×50×5 (mill)", w: 9.56 }, { d: "ISMC 150 (nominal)", w: 16.4 }, { d: "ISMC 200 (nominal)", w: 22.1 },
+              { d: "ISA 50×50×5", w: 3.8 }, { d: "ISA 50×50×6", w: 4.5 }, { d: "ISA 75×75×6", w: 6.8 }, { d: "ISA 100×100×8", w: 12.1 },
             ].map(item => (
               <tr key={item.d} className="border-b border-slate-800">
                 <td className="px-3 py-2 text-orange-500 font-mono font-bold">{item.d}</td>
@@ -230,6 +239,9 @@ export default function IS808Client({ route }: { route: RouteData }) {
             ))}
           </tbody>
         </table>
+        <p className="mt-3 text-slate-500 text-[12px]">
+          ISMC values are IS 808 nominal weights; channels rolled today by SAIL/JSPL (MC series) can be slightly heavier — see the Channel calculator.
+        </p>
       </SEOBlock>
 
       {/* ── FAQ ── */}
@@ -257,15 +269,15 @@ export default function IS808Client({ route }: { route: RouteData }) {
           },
           {
             q: "What is moment of inertia (Ixx) and why does it matter?",
-            a: "Moment of inertia (Ixx) measures a section's resistance to bending deflection, expressed in cm⁴. Higher Ixx means less deflection under the same load. In IS 800 design, beam deflection must stay within L/300 (live load) or L/240 (total load). The deflection formula δ = WL³/(48EI) shows that doubling Ixx halves the deflection — making it the key parameter for serviceability checks."
+            a: "Moment of inertia (Ixx) measures a section's resistance to bending deflection, expressed in cm⁴. Higher Ixx means less deflection under the same load. IS 800:2007 Table 6 sets deflection limits by member type (for example span/300 under live load for typical floor beams). The deflection formula δ = WL³/(48EI) shows that doubling Ixx halves the deflection — making it the key parameter for serviceability checks."
           },
           {
             q: "How many ISMB 200 beams fit in one tonne?",
-            a: "ISMB 200 weighs 25.4 × 12 = 304.8 kg per 12m piece. One tonne (1,000 kg) accommodates approximately 3 pieces (3 × 304.8 = 914.4 kg). The remaining 85.6 kg is insufficient for another 12m piece. Standard supply is in 12m lengths, though 6m lengths are also available."
+            a: "ISMB 200 weighs 25.4 × 12 = 304.8 kg per 12m piece, so one tonne is about 3.3 pieces — i.e. 3 full pieces (914.4 kg) per tonne. Mills commonly supply around 12m lengths; stockists cut 6m and custom lengths."
           },
           {
             q: "What is radius of gyration (rxx, ryy)?",
-            a: "Radius of gyration r = √(I/A) — it is used in column design for buckling checks. The slenderness ratio λ = Effective Length / r determines the permissible compressive stress from IS 800 Table 9. For I-sections used as columns, the minor-axis ryy is usually the governing value because the section is more slender about that axis. Lower ryy means the column will buckle at a lower load unless bracing is provided."
+            a: "Radius of gyration r = √(I/A) — it is used in column design for buckling checks. The slenderness ratio λ = Effective Length / r determines the design compressive stress from IS 800:2007 Table 9 (buckling classes a–d). For I-sections used as columns, the minor-axis ryy is usually the governing value because the section is more slender about that axis. Lower ryy means the column will buckle at a lower load unless bracing is provided."
           },
         ]}
       />

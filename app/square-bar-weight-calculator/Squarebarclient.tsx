@@ -109,7 +109,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
           So when you multiply the side dimension (in mm) squared by 0.00785, you get the weight per meter in kg. This works because the density of mild steel is 7850 kg/m³, and dividing by 1,000,000 converts mm² to m².
         </p>
         <p className="mb-3">
-          <strong className="text-slate-200">For other materials, the multiplier changes:</strong> SS 304 uses 0.00793, Aluminium 6061 uses 0.00271, Copper uses 0.00894, and Brass uses 0.00850. However, the calculator above handles all materials automatically — just select from the dropdown.
+          <strong className="text-slate-200">For other materials, the multiplier changes:</strong> SS 304 uses 0.00793, Aluminium 6061 uses 0.00270, Copper uses 0.00894, and Brass uses 0.00850. However, the calculator above handles all materials automatically — just select from the dropdown.
         </p>
         <p className="mb-3">
           <strong className="text-slate-200">Comparison with round bar shortcut:</strong> For round bars, the equivalent shortcut is D²/162 (or D² × 0.00617). Notice that 0.00785 / 0.00617 = 1.272, which confirms the 27.3% weight difference between square and round bars of the same dimension.
@@ -123,7 +123,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
           <strong className="text-slate-200">Square bars</strong> are solid cross-sections with no hollow center. They are used in applications where strength, weight, and machinability matter — machine keys, tool shanks, gate grills, window guards, axles, and decorative ironwork. Because they are solid, they are significantly heavier than hollow tubes of the same outer dimension.
         </p>
         <p className="mb-3">
-          <strong className="text-slate-200">Square tubes (SHS — Square Hollow Sections)</strong> are hollow with a defined wall thickness. They are the standard choice for structural frames, columns, trusses, furniture, and gates where strength-to-weight ratio is important. A 50×50mm square tube with 3mm wall weighs 3.42 kg/m, while a 50mm solid square bar weighs 19.63 kg/m — the solid bar is nearly 6 times heavier.
+          <strong className="text-slate-200">Square tubes (SHS — Square Hollow Sections)</strong> are hollow with a defined wall thickness. They are the standard choice for structural frames, columns, trusses, furniture, and gates where strength-to-weight ratio is important. A 50×50mm square tube with 3mm wall weighs about 4.25 kg/m (rounded corners; 4.43 kg/m by the sharp-corner formula), while a 50mm solid square bar weighs 19.63 kg/m — the solid bar is roughly 4.5 times heavier.
         </p>
         <p className="mb-3">
           <strong className="text-slate-200">Rule of thumb:</strong> If the application involves load-bearing structure (frames, columns, trusses), use a square tube. If the application involves machining, grinding, or needs a solid mass (keys, pins, weights, anvils), use a solid square bar. For decorative grills and gates, small solid square bars (10–16mm) are common because they are easy to bend and weld.
@@ -187,7 +187,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
                 ["Mild Steel", "7850", "4.906 kg", "× 0.00785"],
                 ["SS 304", "7930", "4.956 kg", "× 0.00793"],
                 ["SS 316", "8000", "5.000 kg", "× 0.00800"],
-                ["Aluminium 6061", "2710", "1.694 kg", "× 0.00271"],
+                ["Aluminium 6061", "2700", "1.688 kg", "× 0.00270"],
                 ["Copper", "8940", "5.588 kg", "× 0.00894"],
                 ["Brass", "8500", "5.313 kg", "× 0.00850"],
                 ["Cast Iron", "7200", "4.500 kg", "× 0.00720"],
@@ -222,7 +222,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
           },
           {
             q: "What is the difference between a square bar and a square tube?",
-            a: "A square bar is a solid cross-section, while a square tube (SHS — Square Hollow Section) is hollow with a wall thickness. A 50mm solid square bar weighs 19.63 kg/m, while a 50×50×3mm square tube weighs only 3.42 kg/m. Use the Pipe/Tube calculator for hollow sections.",
+            a: "A square bar is a solid cross-section, while a square tube (SHS — Square Hollow Section) is hollow with a wall thickness. A 50mm solid square bar weighs 19.63 kg/m, while a 50×50×3mm square tube weighs only about 4.25 kg/m. Use the Hollow Section calculator for tubes.",
           },
           {
             q: "Is a square bar heavier than a round bar of the same size?",

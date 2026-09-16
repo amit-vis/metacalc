@@ -4,6 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy | MetalCalc.in',
   description: 'Privacy Policy for MetalCalc.in — learn how we handle your data, cookies, analytics, and third-party advertising on our free metal weight calculator.',
+  alternates: {canonical: `https://metacalc.in/privacy-policy`}
 };
 
 export default function PrivacyPolicy() {

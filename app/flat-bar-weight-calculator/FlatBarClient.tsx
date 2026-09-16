@@ -118,8 +118,8 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           </tbody>
         </table>
         <p className="mt-3 text-slate-500 text-[12px]">
-          Standard supply lengths are 6m and 12m. Actual weight may vary ±3–5% due to rolling tolerances 
-          as per IS 1731 / IS 1732.
+          Common supply lengths are around 5.5–6m (longer on order). Flat sizes are listed in IS 1731; actual weight 
+          varies within the rolling tolerances of IS 1852.
         </p>
       </SEOBlock>
 
@@ -141,7 +141,7 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           In the electrical industry, copper and aluminium flat bars (bus bars) carry high-current electrical 
           connections in switchgear panels, transformers, and power distribution boards. The weight calculation 
           formula is identical — only the material density changes. Select Copper (8,940 kg/m³) or Aluminium 
-          (2,710 kg/m³) from the material dropdown.
+          (2,700 kg/m³) from the material dropdown.
         </p>
       </SEOBlock>
 
@@ -162,7 +162,7 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           },
           { 
             q: "Is there a rolling tolerance for MS flat bars?", 
-            a: "Yes. Commercial MS flat bars have a rolling tolerance of ±3% to ±5% on weight, as per IS 1731 and IS 1732. The calculator provides exact theoretical weight — actual weighbridge weight may differ slightly due to minor variations in width, thickness, and straightness." 
+            a: "Yes. Hot-rolled flats are made within the dimensional tolerances of IS 1852 (sizes per IS 1731), so the actual weight can be a few percent above or below the theoretical value. The calculator gives the theoretical weight — billing is usually on weighbridge weight." 
           },
           { 
             q: "How do I calculate the weight of a stainless steel flat bar?", 
@@ -174,7 +174,7 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           },
           { 
             q: "Can I use this calculator for copper or aluminium bus bars?", 
-            a: "Yes. Select Copper (8,940 kg/m³) or Aluminium 6061 (2,710 kg/m³) from the material dropdown. The formula is the same — only the density changes. A 50×6 aluminium flat bar weighs just 0.813 kg/m compared to 2.355 kg/m for MS, because aluminium is about 65% lighter." 
+            a: "Yes. Select Copper (8,940 kg/m³) or Aluminium 6061 (2,700 kg/m³) from the material dropdown. The formula is the same — only the density changes. A 50×6 aluminium flat weighs about 0.81 kg/m compared to 2.355 kg/m for MS — about 65% lighter. (Busbars are usually EC-grade aluminium such as 6101/1350, with practically the same density.)" 
           },
           { 
             q: "How do I calculate the weight of a tapered flat bar?", 

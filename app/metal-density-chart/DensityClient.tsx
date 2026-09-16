@@ -10,11 +10,11 @@ export default function DensityClient({ route }: { route: RouteData }) {
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
       <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
       
-      <div className="rounded-xl overflow-hidden border border-slate-800">
+      <div className="rounded-xl overflow-x-auto border border-slate-800">
         <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="bg-slate-900">
-              {["Material","Density (kg/m³)","Density (g/cm³)","Relative to MS"].map(h =>
+              {["Material","Density (kg/m³)","Density (g/cm³)","Relative to MS","Note"].map(h =>
                 <th key={h} className="px-4 py-3 text-left text-slate-500 font-semibold border-b border-slate-800">{h}</th>
               )}
             </tr>
@@ -29,6 +29,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
                 <td className="px-4 py-3 text-orange-500 font-mono font-bold">{data.density.toLocaleString()}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/1000).toFixed(2)}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/7850).toFixed(2)}×</td>
+                <td className="px-4 py-3 text-slate-500 text-[11px]">{data.note || "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -52,8 +53,12 @@ export default function DensityClient({ route }: { route: RouteData }) {
           and get weight directly in kg.
         </p>
         <p className="mb-3">
-          The "Relative to MS" column shows how each material compares to Mild Steel by weight. A value of 0.35× 
-          (Aluminium) means an identical part in aluminium will weigh just 35% of its MS equivalent. A value of 
+          Values are typical densities (ASM / manufacturer datasheets); the exact figure varies slightly with alloy 
+          and condition, which is why different charts show small differences (e.g. SS 304 is quoted as 7,900–8,000).
+        </p>
+        <p className="mb-3">
+          The "Relative to MS" column shows how each material compares to Mild Steel by weight. A value of 0.34× 
+          (Aluminium) means an identical part in aluminium will weigh just 34% of its MS equivalent. A value of 
           1.14× (Copper) means the same part in copper will weigh 14% more than MS.
         </p>
       </SEOBlock>
@@ -62,26 +67,26 @@ export default function DensityClient({ route }: { route: RouteData }) {
       <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">Density Comparison by Material Group</h2>
 
-        <h3 className="text-slate-300 text-[14px] font-bold mt-4 mb-2">Steel Family (7,840–8,000 kg/m³)</h3>
+        <h3 className="text-slate-300 text-[14px] font-bold mt-4 mb-2">Steel Family (7,850–8,000 kg/m³)</h3>
         <p className="mb-3">
           Mild Steel (IS 2062), Carbon Steel, EN8 Carbon Steel, and GI (Galvanized Iron) all share nearly the 
-          same density — approximately 7,850 kg/m³. The galvanization process adds a thin zinc coating but does 
-          not significantly change the bulk density. Cast Iron is slightly lighter at 7,200 kg/m³ due to the 
+          same density — 7,850 kg/m³ is used for calculations. Galvanizing adds a thin zinc layer that increases 
+          weight slightly (roughly 1–3% for IS 1239 pipes, more for thin sheets) without changing the base-steel density. Cast Iron is slightly lighter at 7,200 kg/m³ due to the 
           graphite flakes in its microstructure. Stainless Steel 304 (7,930 kg/m³) and SS 316 (8,000 kg/m³) are 
           1–2% denser than MS due to their chromium and nickel content.
         </p>
 
-        <h3 className="text-slate-300 text-[14px] font-bold mt-4 mb-2">Light Metals (2,710–4,500 kg/m³)</h3>
+        <h3 className="text-slate-300 text-[14px] font-bold mt-4 mb-2">Light Metals (2,700–4,510 kg/m³)</h3>
         <p className="mb-3">
-          Aluminium 6061 at 2,710 kg/m³ is roughly one-third the density of steel — the primary reason it is 
-          used in aerospace, automotive, and weight-sensitive applications. Titanium Grade 2 at 4,500 kg/m³ sits 
-          between aluminium and steel — it offers near-steel strength at about 57% of the weight, making it 
+          Aluminium 6061 at 2,700 kg/m³ is roughly one-third the density of steel — the primary reason it is 
+          used in aerospace, automotive, and weight-sensitive applications. Titanium Grade 2 at 4,510 kg/m³ sits 
+          between aluminium and steel — it offers strength comparable to mild steel at about 57% of the weight, making it 
           valuable in high-performance engineering and medical implants.
         </p>
 
         <h3 className="text-slate-300 text-[14px] font-bold mt-4 mb-2">Heavy Metals (7,130–11,340 kg/m³)</h3>
         <p className="mb-3">
-          Copper (8,940 kg/m³), Brass (8,500 kg/m³), and Nickel 200 (8,900 kg/m³) are all significantly denser 
+          Copper (8,940 kg/m³), Brass (8,500 kg/m³), and Nickel 200 (8,890 kg/m³) are all significantly denser 
           than steel. Copper is primarily used for electrical conductors (bus bars, cables, windings) where weight 
           is secondary to conductivity. Lead at 11,340 kg/m³ is the densest metal in this table — used for 
           radiation shielding, counterweights, and battery plates. Zinc (7,130 kg/m³) is slightly lighter than 
@@ -102,7 +107,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
           <li><strong className="text-slate-300">Pipe / Tube:</strong> Volume = π/4 × (OD² − ID²) × Length</li>
           <li><strong className="text-slate-300">Circle Plate:</strong> Volume = π/4 × D² × Thickness</li>
           <li><strong className="text-slate-300">Square Bar:</strong> Volume = Side² × Length</li>
-          <li><strong className="text-slate-300">Hollow Section (RHS/SHS):</strong> Volume = [W×H − (W−2t)(H−2t)] × Length</li>
+          <li><strong className="text-slate-300">Hollow Section (RHS/SHS):</strong> Volume = [W×H − (W−2t)(H−2t)] × Length (sharp corners; real tubes with rounded corners are 2–4% lighter)</li>
         </ul>
         <p className="text-slate-400 text-[13px]">
           Once you have the volume in m³, multiply by the density from the table above to get the weight in kg. 
@@ -121,7 +126,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
         items={[
           { 
             q: "Why is density important for weight calculation?", 
-            a: "Density is the mass per unit volume — it determines how heavy a given volume of material will be. A 1-metre steel pipe will weigh almost three times as much as an identical aluminium pipe because steel's density (7,850 kg/m³) is nearly three times that of aluminium (2,710 kg/m³). Without the correct density, weight calculations will be completely wrong." 
+            a: "Density is the mass per unit volume — it determines how heavy a given volume of material will be. A 1-metre steel pipe will weigh almost three times as much as an identical aluminium pipe because steel's density (7,850 kg/m³) is nearly three times that of aluminium (2,700 kg/m³). Without the correct density, weight calculations will be completely wrong." 
           },
           { 
             q: "What is the difference between kg/m³ and g/cm³?", 
@@ -137,7 +142,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
           },
           {
             q: "Does GI pipe have a different density than MS pipe?",
-            a: "The base metal density is the same (7,850 kg/m³). However, galvanized pipes have a zinc coating (80–120 microns thick) that adds approximately 2–5% to the actual weight. The density listed here (7,850 kg/m³) is for the base steel — actual GI pipe weight will be slightly higher due to the coating."
+            a: "The base metal density is the same (7,850 kg/m³). The hot-dip zinc coating adds roughly 1–3% to the weight of IS 1239 GI pipes (a higher percentage on thin walls and sheets). The density listed here is for the base steel — actual GI pipe weight is slightly higher because of the coating."
           },
           {
             q: "Why is Cast Iron lighter than Mild Steel?",
@@ -145,11 +150,11 @@ export default function DensityClient({ route }: { route: RouteData }) {
           },
           {
             q: "How do I calculate weight if my material is not listed?",
-            a: "Use the closest matching material from the table, or look up the specific density from the material's datasheet. Then use any of our calculators — the weight formula is always Volume × Density. For example, Inconel 625 has a density of 8,440 kg/m³ — you could select Nickel 200 (8,900 kg/m³) as the closest option and manually adjust the result by multiplying by 8440/8900 = 0.948."
+            a: "Use the closest matching material from the table, or look up the specific density from the material's datasheet. Then use any of our calculators — the weight formula is always Volume × Density. For example, Inconel 625 has a density of 8,440 kg/m³ — you could select Nickel 200 (8,890 kg/m³) as the closest option and manually adjust the result by multiplying by 8440/8890 = 0.949."
           },
           {
             q: "What is the 'Relative to MS' column?",
-            a: "It shows the ratio of each material's density to Mild Steel (7,850 kg/m³). A value of 1.00 means the same weight as MS. Below 1.00 means lighter (e.g. Aluminium at 0.35× weighs 35% of MS). Above 1.00 means heavier (e.g. Copper at 1.14× weighs 14% more than MS). This ratio lets you quickly estimate how a part's weight changes when switching materials."
+            a: "It shows the ratio of each material's density to Mild Steel (7,850 kg/m³). A value of 1.00 means the same weight as MS. Below 1.00 means lighter (e.g. Aluminium at 0.34× weighs 34% of MS). Above 1.00 means heavier (e.g. Copper at 1.14× weighs 14% more than MS). This ratio lets you quickly estimate how a part's weight changes when switching materials."
           },
         ]}
       />

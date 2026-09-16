@@ -1,6 +1,8 @@
 "use client";
 import React, { useState, useMemo } from "react";
-import { BOLT_DATA, RouteData } from "@/lib/data";
+import { BOLT_DATA, BOLT_DIMS, BOLT_REF_LENGTH_MM, THREAD_PITCH, MATERIALS, RouteData, boltWeight, nutWeight, washerWeight } from "@/lib/data";
+
+const FASTENER_MATERIALS = ["Carbon Steel", "Stainless Steel 304", "Stainless Steel 316", "Brass"];
 import { Breadcrumb, Select, Input, Result, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
 
 export default function BoltClient({ route }: { route: RouteData }) {
@@ -9,6 +11,7 @@ export default function BoltClient({ route }: { route: RouteData }) {
   const [pcs, setPcs] = useState("10");
   const [incNut, setIncNut] = useState(true); 
   const [incWasher, setIncWasher] = useState(true);
+  const [mat, setMat] = useState("Carbon Steel");
 
   const lenNum = parseFloat(len);
   const isLenError = len !== "" && (isNaN(lenNum) || lenNum <= 0);
@@ -17,11 +20,12 @@ export default function BoltClient({ route }: { route: RouteData }) {
   const isPcsError = pcs !== "" && (isNaN(pcsNum) || pcsNum <= 0);
 
   const weight = useMemo(() => {
-    const data = BOLT_DATA[size]; 
-    if (!data || isLenError || isPcsError) return 0;
-    const L = lenNum, n = parseInt(size.replace("M",""));
-    return data.weight * (L / 50) + (incNut ? data.nut : 0) + (incWasher ? n * n * 0.00004 : 0);
-  }, [size, lenNum, isLenError, isPcsError, incNut, incWasher]);
+    if (!BOLT_DIMS[size] || isLenError || isPcsError) return 0;
+    const rho = MATERIALS[mat]?.density || 7850;
+    return boltWeight(size, lenNum, rho)
+      + (incNut ? nutWeight(size, rho) : 0)
+      + (incWasher ? washerWeight(size, rho) : 0);
+  }, [size, lenNum, mat, isLenError, isPcsError, incNut, incWasher]);
 
   return (
     <div>
@@ -30,8 +34,9 @@ export default function BoltClient({ route }: { route: RouteData }) {
       <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
-        <div className="grid grid-cols-2 gap-3">
-          <Select label="Bolt Size" value={size} onChange={setSize} options={Object.keys(BOLT_DATA)} />
+        <Select label="Material" value={mat} onChange={setMat} options={FASTENER_MATERIALS} />
+        <div className="grid grid-cols-2 gap-3 mt-3">
+          <Select label="Bolt Size" value={size} onChange={setSize} options={Object.keys(BOLT_DIMS)} />
           <Input 
             label="Bolt Length" 
             unit="mm" 
@@ -65,10 +70,10 @@ export default function BoltClient({ route }: { route: RouteData }) {
           ))}
         </div>
         
-        <Result weight={weight} pieces={pcsNum || 1} material="Carbon Steel"
+        <Result weight={weight} pieces={pcsNum || 1} material={mat}
           calcType="Bolt & Nut"
           category="Fastener"
-          inputs={[{ label: "Bolt Size", value: size, unit: "" }, { label: "Bolt Length", value: len, unit: "mm" }, { label: "Nut", value: incNut ? "Yes" : "No", unit: "" }, { label: "Washer", value: incWasher ? "Yes" : "No", unit: "" }]}
+          inputs={[{ label: "Bolt Size", value: size, unit: "" }, { label: "Material", value: mat, unit: "" }, { label: "Bolt Length", value: len, unit: "mm" }, { label: "Nut", value: incNut ? "Yes" : "No", unit: "" }, { label: "Washer", value: incWasher ? "Yes" : "No", unit: "" }]}
         />
       </div>
 
@@ -84,15 +89,16 @@ export default function BoltClient({ route }: { route: RouteData }) {
           and the hex head adds concentrated mass at one end.
         </p>
         <p className="mb-3">
-          This calculator uses standard ISO 4014 / IS 1363 metric hex bolt weights as published by fastener 
-          manufacturers. The base weight corresponds to a 50mm long bolt for each size, and scales proportionally 
-          with length. Nut weights follow ISO 4032 standard hex nut dimensions, and washer weights are derived 
-          from the flat washer area formula: Diameter² × 0.00004 kg (approximation for standard plain washers).
+          This calculator works from the nominal dimensions in the standards: hex head size from ISO 4014/4017 
+          (IS 1364 in India), nut size from ISO 4032, and plain washer size from ISO 7089. Bolt weight = hex head 
+          volume + shank volume (π/4 × d² × length), with small allowances for chamfers and thread loss. Only the 
+          shank grows with length — the head stays the same — so doubling the length does <em>not</em> double the weight. 
+          Results are typically within about ±10% of manufacturer catalogue weights.
         </p>
         <p className="mb-4">
-          For accurate BOM (Bill of Material) and procurement estimates, always use standard weight tables rather 
-          than calculating from density. The weights in this tool are for Grade 8.8 / Grade 10.9 high-tensile 
-          carbon steel bolts with a density of approximately 7,840–7,850 kg/m³.
+          For accurate BOM (Bill of Material) and procurement estimates, prefer the manufacturer&apos;s weight table
+          where available. Property class (4.6, 8.8, 10.9) does not change weight. DIN 931/933 bolts use a larger 
+          across-flats size for M10 (17mm) and M12 (19mm) than ISO (16mm and 18mm), so DIN parts of those sizes are slightly heavier.
         </p>
 
         <h3 className="text-slate-300 text-[14px] font-bold mb-2">Worked Example — M16 × 75mm Bolt Set (100 Pieces)</h3>
@@ -100,53 +106,50 @@ export default function BoltClient({ route }: { route: RouteData }) {
           For a steel structure connection requiring 100 sets of M16 × 75mm hex bolts with nuts and washers:
         </p>
         <ul className="list-disc list-inside text-slate-400 text-[13px] mb-4 space-y-1">
-          <li>M16 bolt base weight (at 50mm) = 0.1003 kg</li>
-          <li>Weight at 75mm = 0.1003 × (75 / 50) = 0.1505 kg per bolt</li>
-          <li>M16 hex nut = 0.0374 kg</li>
-          <li>M16 plain washer = 16² × 0.00004 = 0.01024 kg</li>
-          <li>Total per set = 0.1505 + 0.0374 + 0.01024 = <span className="text-green-400 font-bold">0.198 kg</span></li>
-          <li>100 sets = <span className="text-green-400 font-bold">19.8 kg</span></li>
+          <li>Hex head (24mm A/F × 10mm high) ≈ 0.037 kg</li>
+          <li>Shank = π/4 × 16² × 75mm × 7.85×10⁻⁶ (less ~3% for threads) ≈ 0.115 kg</li>
+          <li>M16 × 75 bolt ≈ 0.152 kg</li>
+          <li>M16 hex nut (ISO 4032) ≈ 0.0375 kg; M16 plain washer (ISO 7089, 17/30/3mm) ≈ 0.0113 kg</li>
+          <li>Total per set ≈ 0.152 + 0.0375 + 0.0113 = <span className="text-green-400 font-bold">0.201 kg</span></li>
+          <li>100 sets ≈ <span className="text-green-400 font-bold">20.1 kg</span></li>
         </ul>
       </SEOBlock>
 
       {/* ── SEO BLOCK 2: Full weight chart ── */}
       <SEOBlock>
-        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Metric Bolt & Nut Weight Chart — M6 to M36 (ISO 4014)</h2>
+        <h2 className="text-slate-200 text-[16px] font-bold mb-3">Metric Bolt, Nut &amp; Washer Weight Chart — M6 to M36</h2>
         <p className="mb-3">
-          Standard hex bolt weight at 50mm length, hex nut weight, and combined weight for metric sizes M6 through 
-          M36. Weights are per piece in kilograms following ISO 4014 (bolt) and ISO 4032 (nut) standards. For bolts 
-          longer or shorter than 50mm, weight scales proportionally — a 100mm bolt weighs approximately twice the 
-          listed value.
+          Approximate hex bolt weight at 50mm length, hex nut and plain washer weight for M6 to M36 in carbon steel, 
+          calculated from ISO 4017 / ISO 4032 / ISO 7089 nominal dimensions. For other lengths, use the calculator 
+          above — only the shank part changes with length.
         </p>
         <table className="w-full border-collapse text-[12px]">
           <thead>
             <tr className="bg-slate-900">
-              {["Size", "Bolt (kg)", "Nut (kg)", "Bolt + Nut (kg)", "Thread Pitch (mm)"].map(h => (
+              {["Size", `Bolt @ ${BOLT_REF_LENGTH_MM}mm (kg)`, "Nut (kg)", "Washer (kg)", "Bolt + Nut (kg)", "Thread Pitch (mm)"].map(h => (
                 <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {Object.entries(BOLT_DATA).map(([k, v]) => {
-              const threadPitch: Record<string,string> = {
-                M6:"1.0", M8:"1.25", M10:"1.5", M12:"1.75", M16:"2.0", M20:"2.5", M24:"3.0", M30:"3.5", M36:"4.0"
-              };
               return (
                 <tr key={k} className="border-b border-slate-800">
                   <td className="px-3 py-2 text-orange-500 font-mono font-bold">{k}</td>
                   <td className="px-3 py-2 text-slate-300 font-mono">{v.weight}</td>
                   <td className="px-3 py-2 text-slate-300 font-mono">{v.nut}</td>
+                  <td className="px-3 py-2 text-slate-300 font-mono">{washerWeight(k).toFixed(4)}</td>
                   <td className="px-3 py-2 text-green-400 font-mono">{(v.weight + v.nut).toFixed(4)}</td>
-                  <td className="px-3 py-2 text-slate-400 font-mono">{threadPitch[k] || "—"}</td>
+                  <td className="px-3 py-2 text-slate-400 font-mono">{THREAD_PITCH[k] ?? "—"}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
         <p className="mt-3 text-slate-500 text-[12px]">
-          Note: Weights are for standard hex head bolts at 50mm length. Socket head cap screws (Allen bolts) 
+          Note: Calculated nominal weights (±10% vs catalogues) for hex head bolts. Socket head cap screws (Allen bolts) 
           have different weights due to the cylindrical head shape. U-bolt weights depend on the bend radius 
-          and cannot be derived from this table.
+          and cannot be derived from this table — see the FAQ below.
         </p>
       </SEOBlock>
 
@@ -176,15 +179,15 @@ export default function BoltClient({ route }: { route: RouteData }) {
         items={[
           { 
             q: "Does the bolt length include the head?", 
-            a: "No. For standard hex head bolts (IS 1363 / ISO 4014), the length is measured from under the head to the tip of the threads. The head height is not included. For countersunk bolts, the length includes the head since it sits flush with the surface." 
+            a: "No. For standard hex head bolts (IS 1363 / IS 1364 / ISO 4014), the length is measured from under the head to the tip of the threads. The head height is not included. For countersunk bolts, the length includes the head since it sits flush with the surface." 
           },
           { 
             q: "What is the weight of an M16 bolt?", 
-            a: "A standard M16 × 50mm hex bolt weighs approximately 0.1003 kg (100.3 grams). With a hex nut (0.0374 kg) and plain washer (0.0102 kg), the complete set weighs about 0.148 kg. For a 100mm long M16 bolt, the weight is approximately 0.2006 kg." 
+            a: "An M16 × 50mm hex bolt weighs roughly 0.11 kg (about 114 grams). With a hex nut (~0.038 kg) and plain washer (~0.011 kg), the set weighs about 0.16 kg. An M16 × 100mm bolt weighs about 0.19 kg — not double, because the head weight does not change with length." 
           },
           { 
             q: "How do I calculate the weight of 1,000 bolts?", 
-            a: "Calculate the single bolt weight using this tool, then multiply by 1,000. For example, 1,000 pieces of M12 × 40mm bolts with nuts = (0.0527 × 40/50 + 0.0195) × 1,000 ≈ 61.36 kg. Always add 2–3% margin for manufacturing tolerance." 
+            a: "Enter the size, length and quantity (1000) in the calculator. For example, 1,000 M12 × 40mm bolts (~0.050 kg each) with nuts (~0.015 kg each) come to about 65 kg. Add a small margin, and check the supplier's weight table for billing." 
           },
           { 
             q: "Is there a weight difference between Grade 8.8 and Grade 10.9 bolts?", 
@@ -192,11 +195,11 @@ export default function BoltClient({ route }: { route: RouteData }) {
           },
           { 
             q: "Are washer weights included automatically?", 
-            a: "No — use the 'Include Washer' toggle to add washer weight. The tool calculates standard plain washer weight using the formula: bolt diameter² × 0.00004 kg. For spring washers or lock washers, the actual weight will be slightly different." 
+            a: "Use the 'Include Washer' toggle. The tool calculates a plain washer to ISO 7089 (normal series) dimensions — e.g. M16 washer 17mm hole, 30mm OD, 3mm thick ≈ 11 g. Spring washers, heavy washers and structural (HSFG) washers weigh differently." 
           },
           { 
             q: "What material density is used for fasteners?", 
-            a: "Standard metric bolts (Grade 8.8, 10.9, or 12.9) are made of high-tensile carbon steel or alloy steel with a density of approximately 7,840–7,850 kg/m³. Stainless steel bolts (A2-70, A4-80) have a slightly higher density of about 7,930–8,000 kg/m³ and will weigh 1–2% more." 
+            a: "Standard metric bolts (Grade 8.8, 10.9, or 12.9) are made of high-tensile carbon steel or alloy steel with a density of approximately 7,840–7,850 kg/m³. Stainless steel bolts (A2-70, A4-80) have a slightly higher density of about 7,930–8,000 kg/m³ and weigh 1–2% more — select the material above." 
           },
           { 
             q: "How do I calculate U-bolt weight?", 

@@ -39,8 +39,12 @@ export default function SavedClient() {
 
   // ── Actions ──
   const handleDelete = async (id: string) => {
-    await deleteCalc(id);
-    setCalcs((prev) => prev.filter((c) => c.id !== id));
+    try {
+      await deleteCalc(id);
+      setCalcs((prev) => prev.filter((c) => c.id !== id));
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
   };
 
   const handleClearAll = async () => {
@@ -59,7 +63,7 @@ export default function SavedClient() {
   };
 
   const handleToggleCompare = async (id: string) => {
-    const newState = await toggleCompare(id);
+    const newState = await toggleCompare(id).catch(() => false);
     setCalcs((prev) =>
       prev.map((c) => (c.id === id ? { ...c, isCompare: newState } : c))
     );
@@ -85,7 +89,7 @@ export default function SavedClient() {
         (c.note || "").toLowerCase().includes(q) ||
         c.inputs.some(
           (i) =>
-            i.label.toLowerCase().includes(q) || i.value.includes(q)
+            i.label.toLowerCase().includes(q) || String(i.value).toLowerCase().includes(q)
         )
       );
     }
@@ -95,9 +99,9 @@ export default function SavedClient() {
   // ── Formatters ──
   const fmt = (w: number) =>
     w < 0.01
-      ? `${(w * 1000).toFixed(2)} gm`
+      ? `${(w * 1000).toFixed(2)} g`
       : w < 1
-      ? `${(w * 1000).toFixed(1)} gm`
+      ? `${(w * 1000).toFixed(1)} g`
       : `${w.toFixed(3)} kg`;
 
   const timeAgo = (ts: number) => {
@@ -384,11 +388,11 @@ export default function SavedClient() {
                       },
                       {
                         label: "Rate",
-                        get: (c: SavedCalc) => `₹${c.costPerKg}/kg`,
+                        get: (c: SavedCalc) => (c.costPerKg != null ? `₹${c.costPerKg}/kg` : "—"),
                       },
                       {
                         label: "Est. Cost",
-                        get: (c: SavedCalc) => `₹${c.totalCost.toFixed(2)}`,
+                        get: (c: SavedCalc) => (c.totalCost != null ? `₹${c.totalCost.toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—"),
                         highlight: true,
                       },
                     ].map((row) => (
@@ -596,7 +600,7 @@ export default function SavedClient() {
                     </div>
                     <div>
                       <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
-                      <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 700 }}>₹{calc.totalCost.toFixed(0)}</p>
+                      <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 700 }}>{calc.totalCost != null ? `₹${Math.round(calc.totalCost).toLocaleString("en-IN")}` : "—"}</p>
                     </div>
                   </div>
 

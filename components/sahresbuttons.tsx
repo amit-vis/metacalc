@@ -1,6 +1,8 @@
 "use client";
 import { useState, useCallback } from "react";
-import jsPDF from "jspdf";
+import type { jsPDF as JsPDFType } from "jspdf";
+
+const SITE = "metacalc.in";
 
 // ─── Types ────────────────────────────────────────────────────
 export interface CalcInput {
@@ -18,16 +20,18 @@ export interface ShareData {
   pieces: number;
   totalWeight: number;
   density: number;
-  costPerKg: number;
-  totalCost: number;
+  costPerKg: number | null;   // null → rate not available for this material
+  totalCost: number | null;
 }
 
-// ─── Weight formatter (tera existing logic) ──────────────────
+// ─── Formatters ──────────────────────────────────────────────
 const fmt = (w: number): string => {
-  if (w < 0.01) return `${(w * 1000).toFixed(2)} gm`;
-  if (w < 1) return `${(w * 1000).toFixed(1)} gm`;
+  if (w < 0.01) return `${(w * 1000).toFixed(2)} g`;
+  if (w < 1) return `${(w * 1000).toFixed(1)} g`;
   return `${w.toFixed(3)} kg`;
 };
+const money = (n: number) => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pageUrl = () => (typeof window !== "undefined" ? window.location.origin + window.location.pathname : `https://${SITE}`);
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 //  1. WHATSAPP SHARE
@@ -46,9 +50,11 @@ function buildWhatsAppText(d: ShareData): string {
   if (d.pieces > 1) {
     text += `• Total (${d.pieces} pcs): *${fmt(d.totalWeight)}*\n`;
   }
-  text += `• Est. Cost: *₹${d.totalCost.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}*\n`;
+  if (d.totalCost != null) {
+    text += `• Est. Cost: *₹${money(d.totalCost)}* _(approx. @ ₹${d.costPerKg}/kg, excl. GST)_\n`;
+  }
   text += `━━━━━━━━━━━━━━━━━━\n`;
-  text += `🔗 Free calculator: https://metacalc.in`;
+  text += `🔗 Calculate yourself: ${pageUrl()}`;
 
   return text;
 }
@@ -72,8 +78,10 @@ function buildCopyText(d: ShareData): string {
   if (d.pieces > 1) {
     text += ` | Total (${d.pieces} pcs): ${fmt(d.totalWeight)}`;
   }
-  text += ` | Est. Cost: ₹${d.totalCost.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  text += `\n— metacalc.in`;
+  if (d.totalCost != null) {
+    text += ` | Est. Cost: ₹${money(d.totalCost)} (approx., excl. GST)`;
+  }
+  text += `\n— ${pageUrl()}`;
 
   return text;
 }
@@ -81,8 +89,11 @@ function buildCopyText(d: ShareData): string {
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 //  3. PDF GENERATION
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function generatePDF(d: ShareData) {
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+// jsPDF (~300 KB) is loaded only when the user taps "PDF", not on every page load.
+// NOTE: jsPDF's built-in Helvetica has no "₹" glyph, so the PDF uses "Rs.".
+async function generatePDF(d: ShareData) {
+  const { jsPDF } = await import("jspdf");
+  const doc: JsPDFType = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210;
   const margin = 18;
   const contentW = W - margin * 2;
@@ -136,7 +147,8 @@ function generatePDF(d: ShareData) {
   });
   doc.text(`Generated: ${dateStr}`, margin, y);
 
-  const refNo = `MC-${d.calcType?d.calcType.replace(/\s/g, "").substring(0, 4).toUpperCase(): ""}-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const p2 = (n: number) => String(n).padStart(2, "0");
+  const refNo = `MC-${(d.calcType || "CALC").replace(/[^A-Za-z]/g, "").substring(0, 4).toUpperCase()}-${now.getFullYear()}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}${p2(now.getSeconds())}`;
   doc.text(`Ref: ${refNo}`, W - margin, y, { align: "right" });
 
   // ── Product Type Card ──
@@ -268,7 +280,7 @@ function generatePDF(d: ShareData) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
   doc.setTextColor(...COLORS.green);
-  const costStr = `\u20B9${d.totalCost.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const costStr = d.totalCost != null ? `Rs. ${money(d.totalCost)}` : "Rate not available";
   doc.text(costStr, margin + 6, y + 13);
 
   doc.setFont("helvetica", "normal");
@@ -279,12 +291,12 @@ function generatePDF(d: ShareData) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(...COLORS.white);
-  doc.text(`\u20B9${d.costPerKg}/kg`, margin + 70, y + 13);
+  doc.text(d.costPerKg != null ? `Rs. ${d.costPerKg}/kg` : "-", margin + 70, y + 13);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(6.5);
   doc.setTextColor(...COLORS.dimGray);
-  doc.text("* Market rates may vary. For estimation only.", W - margin - 6, y + 13, { align: "right" });
+  doc.text("* Indicative rate, excl. GST & freight.", W - margin - 6, y + 13, { align: "right" });
 
   // ── Footer ──
   const footerY = 275;
@@ -296,18 +308,18 @@ function generatePDF(d: ShareData) {
   doc.setFontSize(7);
   doc.setTextColor(...COLORS.dimGray);
   doc.text(
-    "This report is for estimation purposes only. Actual weights may vary by \u00B15% depending on manufacturing tolerances.",
+    "For estimation only. Theoretical weight from nominal dimensions and material density; actual weight varies within mill tolerances.",
     margin, footerY + 5
   );
   doc.text(
-    "Calculations based on IS 808 / IS 1161 standards. No professional liability assumed.",
+    "Verify critical values against the applicable standard / mill certificate. No professional liability assumed.",
     margin, footerY + 10
   );
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.orange);
-  doc.text("metacalc.in", W / 2, 291, { align: "center" });
+  doc.text(SITE, W / 2, 291, { align: "center" });
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
@@ -315,7 +327,7 @@ function generatePDF(d: ShareData) {
   doc.text("Free Engineering Weight Calculators", W / 2, 295, { align: "center" });
 
   // ── Save ──
-  const fileName = `MetaCalc_${d.calcType?d.calcType.replace(/\s+/g, "_"):""}_${now.toISOString().slice(0, 10)}.pdf`;
+  const fileName = `MetaCalc_${(d.calcType || "Calculation").replace(/[^\w]+/g, "_")}_${now.toISOString().slice(0, 10)}.pdf`;
   doc.save(fileName);
 }
 
@@ -324,6 +336,15 @@ function generatePDF(d: ShareData) {
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 export default function ShareActions({ data }: { data: ShareData }) {
   const [copied, setCopied] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  const handlePdf = useCallback(async () => {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    try { await generatePDF(data); }
+    catch (err) { console.error("PDF generation failed:", err); }
+    finally { setPdfBusy(false); }
+  }, [data, pdfBusy]);
 
   const handleCopy = useCallback(async () => {
     try {
@@ -353,6 +374,7 @@ export default function ShareActions({ data }: { data: ShareData }) {
       {/* WhatsApp */}
       <button
         onClick={() => shareOnWhatsApp(data)}
+        aria-label="Share on WhatsApp"
         className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm transition-all active:scale-[0.97]"
         style={{ background: "#25D366", color: "#fff" }}
       >
@@ -364,7 +386,9 @@ export default function ShareActions({ data }: { data: ShareData }) {
 
       {/* PDF Download */}
       <button
-        onClick={() => generatePDF(data)}
+        onClick={handlePdf}
+        disabled={pdfBusy}
+        aria-label="Download PDF report"
         className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm transition-all active:scale-[0.97]"
         style={{
           background: "rgba(30,38,56,0.8)",
@@ -378,7 +402,7 @@ export default function ShareActions({ data }: { data: ShareData }) {
           <line x1="12" y1="18" x2="12" y2="12" />
           <polyline points="9 15 12 18 15 15" />
         </svg>
-        PDF
+        {pdfBusy ? "…" : "PDF"}
       </button>
 
       {/* Copy */}

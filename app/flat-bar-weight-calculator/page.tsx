@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { ROUTES } from '@/lib/data';
 import FlatBarClient from './FlatBarClient';
 
-const route = ROUTES.find(r => r.id === "pipe")!;
+const route = ROUTES.find(r => r.id === "flatbar")!;
 
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
+  alternates: {canonical: `https://metacalc.in/${route.path}`}
 };
 
 const faqItems = [

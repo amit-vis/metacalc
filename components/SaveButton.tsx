@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useCallback } from "react";
-import { saveCalc, SavedCalc } from "@/lib/calcDB";
+import Link from "next/link";
+import { saveCalc } from "@/lib/calcDB";
 
 interface SaveButtonProps {
   calcType: string;
@@ -11,8 +12,8 @@ interface SaveButtonProps {
   pieces: number;
   totalWeight: number;
   density: number;
-  costPerKg: number;
-  totalCost: number;
+  costPerKg: number | null;
+  totalCost: number | null;
 }
 
 export default function SaveButton(props: SaveButtonProps) {
@@ -21,10 +22,12 @@ export default function SaveButton(props: SaveButtonProps) {
   const [showNote, setShowNote] = useState(false);
   const [note, setNote] = useState("");
   const [count, setCount] = useState(0);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSave = useCallback(async () => {
     if (saving || saved) return;
     setSaving(true);
+    setError(null);
     try {
       await saveCalc({
         calcType: props.calcType,
@@ -37,7 +40,7 @@ export default function SaveButton(props: SaveButtonProps) {
         density: props.density,
         costPerKg: props.costPerKg,
         totalCost: props.totalCost,
-        note: note || undefined,
+        note: note.trim() || undefined,
       });
       setSaved(true);
       setCount(c => c + 1);
@@ -48,6 +51,7 @@ export default function SaveButton(props: SaveButtonProps) {
       }, 2000);
     } catch (err) {
       console.error("Save failed:", err);
+      setError("Could not save — browser storage may be disabled (e.g. private mode).");
     } finally {
       setSaving(false);
     }
@@ -94,13 +98,13 @@ export default function SaveButton(props: SaveButtonProps) {
 
         {/* View Saved link */}
         {count > 0 && !saved && (
-          <a
+          <Link
             href="/saved"
             className="text-[11px] font-medium px-2 py-1.5 rounded"
             style={{ color: "#64748b", background: "rgba(100,116,139,0.08)" }}
           >
             View Saved →
-          </a>
+          </Link>
         )}
 
         {/* Cancel */}
@@ -133,11 +137,14 @@ export default function SaveButton(props: SaveButtonProps) {
               border: "1.5px solid #334155",
             }}
             maxLength={100}
-            onKeyDown={(e) => e.key === "Enter" && handleSave()}
+            aria-label="Note for this calculation"
+            onKeyDown={(e) => { if (e.key === "Enter") handleSave(); if (e.key === "Escape") { setShowNote(false); setNote(""); } }}
             autoFocus
           />
         </div>
       )}
+      {error && <p className="mt-1 text-[11px]" style={{ color: "#ef4444" }}>{error}</p>}
+      <p className="mt-1 text-[10px]" style={{ color: "#475569" }}>Saved only on this device/browser.</p>
     </div>
   );
 }

@@ -100,28 +100,28 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
           Outer disc = π/4 × 0.4² × 0.02 × 7850 = <strong>19.72 kg</strong>. Inner hole = π/4 × 0.2² × 0.02 × 7850 = <strong>4.93 kg</strong>. Ring weight = 19.72 − 4.93 = <strong className="text-orange-500">14.79 kg</strong>.
         </p>
         <p className="mb-3">
-          This calculator gives you the solid disc weight. For ring flanges, calculate twice (once for OD, once for ID) and subtract manually. Common flange sizes in India follow IS 6392 (steel pipe flanges) and ASME B16.5 (for import/export projects).
+          This calculator gives you the solid disc weight. For ring flanges, calculate twice (once for OD, once for ID) and subtract manually. Common flange sizes in India follow IS 6392 (steel pipe flanges, PN ratings) and ASME B16.5 (Class 150/300… for process and export projects). The table below shows ASME B16.5 Class 150 dimensions — PN-rated flanges have different ODs.
         </p>
 
-        <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">Common Flange Blank Sizes</h3>
+        <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">Common Flange Blank Sizes — ASME B16.5 Class 150</h3>
         <div className="overflow-x-auto mt-3">
           <table className="w-full border-collapse text-[12px]">
             <thead>
               <tr className="bg-slate-900">
-                {["Pipe Size", "Flange OD (mm)", "Bolt Hole PCD", "Typical Thickness"].map(hd => (
+                {["Pipe Size", "Flange OD (mm)", "Bolt Circle / PCD (mm)", "Typical Blank Thickness"].map(hd => (
                   <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {[
-                ["2″ (50 NB)", "165", "125", "16 – 22mm"],
-                ["3″ (80 NB)", "190", "152", "16 – 24mm"],
-                ["4″ (100 NB)", "228", "190", "18 – 26mm"],
-                ["6″ (150 NB)", "280", "241", "20 – 28mm"],
-                ["8″ (200 NB)", "343", "298", "22 – 30mm"],
-                ["10″ (250 NB)", "406", "362", "24 – 32mm"],
-                ["12″ (300 NB)", "483", "432", "26 – 36mm"],
+                ["2″ (50 NB)", "152.4", "120.7", "~20 – 25mm"],
+                ["3″ (80 NB)", "190.5", "152.4", "~25 – 30mm"],
+                ["4″ (100 NB)", "228.6", "190.5", "~25 – 32mm"],
+                ["6″ (150 NB)", "279.4", "241.3", "~28 – 35mm"],
+                ["8″ (200 NB)", "342.9", "298.5", "~30 – 38mm"],
+                ["10″ (250 NB)", "406.4", "362.0", "~32 – 40mm"],
+                ["12″ (300 NB)", "482.6", "431.8", "~35 – 45mm"],
               ].map((row, i) => (
                 <tr key={i} className="border-b border-slate-800">
                   <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
@@ -133,6 +133,9 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-slate-500 text-[12px]">
+          Blank thickness is indicative (finished flange thickness plus machining allowance) — check the flange type and drawing. For a PN16 flange (EN 1092-1 / IS 6392), a 50 NB flange has 165mm OD and 125mm PCD.
+        </p>
       </SEOBlock>
 
       {/* ── SEO BLOCK 3: Applications ── */}
@@ -211,7 +214,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
           </table>
         </div>
         <p className="mt-3 text-slate-500 text-[12px]">
-          For SS 304, add approximately 1% to these values. For Aluminium, multiply by 0.345 (density ratio 2710/7850). For Copper, multiply by 1.139 (density ratio 8940/7850).
+          For SS 304, add approximately 1% to these values. For Aluminium, multiply by 0.344 (density ratio 2700/7850). For Copper, multiply by 1.139 (density ratio 8940/7850).
         </p>
       </SEOBlock>
 
@@ -228,8 +231,8 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
           { q: "How is a circle plate cut from a rectangular sheet?", a: "Circle plates are cut from standard rectangular steel sheets using CNC flame cutting (for MS, 6mm+), plasma cutting (for thinner plates and SS), laser cutting (for precision work), or waterjet cutting (for heat-sensitive materials). The scrap percentage is approximately 21.5% (the corners cut away from a circle inscribed in a square)." },
           { q: "Can I use this for round bar end faces?", a: "Yes. The formula is mathematically identical. A circle plate of diameter D and thickness T is the same as a very short round bar of the same diameter. For thin discs (under 5mm), this calculator is more practical than the round bar calculator." },
           { q: "What is the material wastage when cutting circles from a sheet?", a: "When cutting a single circle from a square piece of equal side, the material wastage is approximately 21.5% (1 − π/4 = 0.2146). By nesting multiple circles on a larger sheet using optimized cutting patterns, wastage can be reduced to 10–15% depending on the arrangement." },
-          { q: "How to calculate the weight of a dished end / pressure vessel head?", a: "A dished end (torispherical or ellipsoidal head) is not a flat circle plate — it is formed into a curved shape. Its weight is slightly higher than a flat plate of the same diameter due to the knuckle radius and dish radius. For approximate estimation, calculate the flat circle weight and add 5–10%. For accurate dished end weight, use the specific dished end formula from ASME Section VIII." },
-          { q: "What thickness of circle plate is commonly used for pipe end caps?", a: "For low-pressure applications (water, air), 3–6mm thick end caps are common for pipes up to 6 inches. For medium pressure, 8–12mm is typical. For high-pressure vessels and boiler applications, 16mm and above is specified. Always follow the design code (IS 2825, ASME VIII) for pressure-rated applications." },
+          { q: "How to calculate the weight of a dished end / pressure vessel head?", a: "A dished end (torispherical or ellipsoidal head) is pressed from a flat circular blank that is larger than the finished head OD — roughly 1.1 to 1.3 × OD depending on head type and straight face. For a quick estimate, enter that blank diameter and the plate thickness here (the forming process thins the knuckle slightly, but the mass of the blank is what you buy). For accurate figures, use the dished-end manufacturer's blank-size chart. Head shapes and thickness design follow ASME Section VIII / IS 2825." },
+          { q: "What thickness of circle plate is commonly used for pipe end caps?", a: "For low-pressure applications (water, air), 3–6mm thick end caps are common for pipes up to 6 inches. For medium pressure, 8–12mm is typical. For high-pressure vessels and boiler applications, 16mm and above is specified. These are rough practice values — always follow the design code (IS 2825, ASME VIII) for pressure-rated applications." },
         ]}
       />
 

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useMemo } from "react";
-import { RouteData } from "@/lib/data";
+import { RouteData, IS1239_PIPES, IS1239_NOTE } from "@/lib/data";
 import { Breadcrumb, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 
 // ── Comprehensive pipe data: NB, OD, Schedules with wall thickness ──
@@ -17,11 +17,18 @@ const PIPE_DATA = [
   { nb: "5″",   nbMM: 125, od: 141.3, schedules: { "SCH 10": 3.40, "SCH 40": 6.55, "SCH 80": 9.53, "SCH 160": 15.88 } },
   { nb: "6″",   nbMM: 150, od: 168.3, schedules: { "SCH 10": 3.40, "SCH 40": 7.11, "SCH 80": 10.97, "SCH 160": 18.26 } },
   { nb: "8″",   nbMM: 200, od: 219.1, schedules: { "SCH 10": 3.76, "SCH 40": 8.18, "SCH 80": 12.70, "SCH 160": 23.01 } },
-  { nb: "10″",  nbMM: 250, od: 273.1, schedules: { "SCH 10": 4.19, "SCH 40": 9.27, "SCH 80": 15.09, "SCH 160": 28.58 } },
-  { nb: "12″",  nbMM: 300, od: 323.8, schedules: { "SCH 10": 4.57, "SCH 40": 10.31, "SCH 80": 17.48 } },
+  { nb: "10″",  nbMM: 250, od: 273.0, schedules: { "SCH 10": 4.19, "SCH 40": 9.27, "SCH 80": 15.09, "SCH 160": 28.58 } },
+  { nb: "12″",  nbMM: 300, od: 323.9, schedules: { "SCH 10": 4.57, "SCH 40": 10.31, "SCH 80": 17.48, "SCH 160": 33.32 } },
 ];
 
+// SCH 10 small-bore values match ASME B36.19 "10S" (stainless) — carbon-steel availability varies.
 const ALL_SCHEDULES = ["SCH 10", "SCH 40", "SCH 80", "SCH 160"];
+const IS_CLASSES = [
+  { key: "light", label: "Light (A)" },
+  { key: "medium", label: "Medium (B)" },
+  { key: "heavy", label: "Heavy (C)" },
+] as const;
+type IsClass = typeof IS_CLASSES[number]["key"];
 const DENSITY = 7850;
 
 function calcWeight(od: number, wt: number): number {
@@ -32,6 +39,8 @@ function calcWeight(od: number, wt: number): number {
 }
 
 export default function PipeChartClient({ route }: { route: RouteData }) {
+  const [standard, setStandard] = useState<"IS" | "ASME">("IS");
+  const [isClass, setIsClass] = useState<IsClass>("medium");
   const [schedule, setSchedule] = useState("SCH 40");
   const [lengthM, setLengthM] = useState(6);
 
@@ -47,7 +56,37 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
       <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
 
-      {/* ── Schedule Selector ── */}
+      {/* ── Standard Selector ── */}
+      <div className="flex gap-2 mb-3 flex-wrap">
+        {([["IS", "IS 1239 (India)"], ["ASME", "ASME B36.10 Schedules"]] as const).map(([k, l]) => (
+          <button key={k} onClick={() => setStandard(k)}
+            className="px-4 py-2 rounded-lg text-sm font-bold transition-all"
+            style={{
+              background: standard === k ? "#38bdf8" : "#1e293b",
+              color: standard === k ? "#000" : "#94a3b8",
+              border: `1.5px solid ${standard === k ? "#38bdf8" : "#334155"}`,
+            }}>
+            {l}
+          </button>
+        ))}
+      </div>
+
+      {/* ── Class / Schedule Selector ── */}
+      {standard === "IS" ? (
+      <div className="flex gap-2 mb-3 flex-wrap">
+        {IS_CLASSES.map(c => (
+          <button key={c.key} onClick={() => setIsClass(c.key)}
+            className="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
+            style={{
+              background: isClass === c.key ? "#f97316" : "#1e293b",
+              color: isClass === c.key ? "#000" : "#94a3b8",
+              border: `1.5px solid ${isClass === c.key ? "#f97316" : "#334155"}`,
+            }}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+      ) : (
       <div className="flex gap-2 mb-3 flex-wrap">
         {ALL_SCHEDULES.map(s => (
           <button
@@ -64,6 +103,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
           </button>
         ))}
       </div>
+      )}
 
       {/* ── Length Selector ── */}
       <div className="flex gap-2 mb-4">
@@ -97,7 +137,23 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
               </tr>
             </thead>
             <tbody>
-              {PIPE_DATA.map(pipe => {
+              {standard === "IS" ? Object.entries(IS1239_PIPES).map(([nb, p]) => {
+                const c = p[isClass];
+                return (
+                  <tr key={nb} className="border-b border-slate-800 hover:bg-slate-900/50 transition-colors">
+                    <td className="px-3 py-2.5 text-orange-500 font-mono font-bold">{p.inch}″</td>
+                    <td className="px-3 py-2.5 text-slate-400 font-mono">{nb}</td>
+                    <td className="px-3 py-2.5 text-slate-300 font-mono">{p.od}</td>
+                    {c ? (<>
+                      <td className="px-3 py-2.5 text-slate-300 font-mono">{c.t}</td>
+                      <td className="px-3 py-2.5 text-slate-200 font-mono font-semibold">{c.kgPerM.toFixed(2)}</td>
+                      <td className="px-3 py-2.5 text-green-400 font-mono font-bold">{(c.kgPerM * lengthM).toFixed(2)}</td>
+                    </>) : (
+                      <td colSpan={3} className="px-3 py-2.5 text-slate-600 text-center text-[11px]">Not listed for this class</td>
+                    )}
+                  </tr>
+                );
+              }) : PIPE_DATA.map(pipe => {
                 const wt = pipe.schedules[schedule as keyof typeof pipe.schedules];
                 if (!wt) return (
                   <tr key={pipe.nb} className="border-b border-slate-800">
@@ -122,6 +178,11 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
+        <p className="text-slate-600 text-[11px] px-3 py-2 border-t border-slate-800">
+          {standard === "IS"
+            ? `IS 1239 (Part 1):2004 nominal weights. ${IS1239_NOTE}`
+            : "ASME B36.10 dimensions; weight calculated at 7850 kg/m³. SCH 10 small-bore values follow B36.19 (10S)."}
+        </p>
       </div>
 
       <AD position="Below Pipe Chart" size="incontent" />
@@ -130,15 +191,18 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
       <SEOBlock>
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">MS Pipe Weight Chart — Complete Reference</h2>
         <p className="mb-3">
-          This chart lists the theoretical weight of Mild Steel pipes from ½ inch to 12 inch across all major 
-          schedules (SCH 10, SCH 40, SCH 80, SCH 160). The weight is calculated using the standard pipe formula: 
+          This chart covers the two systems used in India: IS 1239 (Part 1) Light, Medium and Heavy class pipes 
+          from ½ inch to 6 inch — the standard for &quot;MS pipe&quot; and &quot;GI pipe&quot; in the Indian market — 
+          and ASME B36.10 schedules (SCH 10, 40, 80, 160) from ½ inch to 12 inch, used on export, oil &amp; gas 
+          and process-plant drawings. For schedules, the weight is calculated using the standard pipe formula: 
           <span className="text-sky-400 font-mono"> Weight/m = π/4 × (OD² − ID²) × Density</span>, where 
           ID = OD − 2 × Wall Thickness.
         </p>
         <p className="mb-3">
-          SCH 40 is the most commonly used thickness for general plumbing, water supply, and low-pressure 
-          structural applications in India. SCH 80 is specified for higher-pressure industrial piping, while 
-          SCH 160 is used in high-pressure process plants and oil and gas applications.
+          For local purchase, Medium (B) class is the most commonly stocked MS/GI pipe; Heavy (C) class is 
+          commonly specified for fire-fighting lines. IS 1239 classes are not the same as ASME schedules — for 
+          most sizes Medium is thinner than SCH 40 and Heavy is thinner than SCH 80. Pipes above 150 NB are 
+          generally supplied to IS 3589. SCH 80 and SCH 160 are used for higher-pressure industrial and process piping.
         </p>
       </SEOBlock>
 
@@ -176,14 +240,14 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
           per metre is identical for the same size and schedule.
         </p>
         <p className="mb-3">
-          In practice, seamless pipes may weigh slightly more than ERW pipes of the same size because seamless 
-          manufacturing has wider wall thickness tolerances (up to +12.5% as per ASTM A106). ERW pipes have tighter 
-          tolerances (typically +/−10% as per IS 1239) and more uniform wall thickness.
+          In practice, seamless pipes show more piece-to-piece variation because the seamless process has a wider 
+          wall-thickness tolerance (ASTM A106 allows the wall to be up to 12.5% under nominal). IS 1239 ERW pipes 
+          carry a weight tolerance of −8% (Light) and −10% (Medium/Heavy).
         </p>
         <p className="mb-3">
           For weight calculation and estimation purposes, this chart applies equally to ERW and seamless MS pipes. 
           The weight values are based on nominal dimensions — actual weight at the weighbridge may vary within the 
-          tolerance range specified by the relevant standard (IS 1239 for ERW, IS 3589/ASTM A106 for seamless).
+          tolerance range specified by the relevant standard (IS 1239 / IS 3589 in India, ASTM A53 / A106 for ASME-sized pipe).
         </p>
       </SEOBlock>
 
@@ -193,18 +257,18 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
         <table className="w-full border-collapse text-[12px] mt-2">
           <thead>
             <tr className="bg-slate-900">
-              {["Size", "Common Application", "Typical Schedule"].map(h => (
+              {["Size", "Common Application", "Typical Class / Schedule"].map(h => (
                 <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {[
-              ["½″ – 1″", "Domestic plumbing, water connections, gas lines", "SCH 40 / GI Medium"],
-              ["1¼″ – 2″", "Main water supply, fire hydrant lines, irrigation", "SCH 40"],
-              ["2½″ – 4″", "Industrial piping, HVAC, structural columns, scaffolding", "SCH 40 / SCH 80"],
-              ["6″ – 8″", "Water mains, process piping, oil and gas transmission", "SCH 40 / SCH 80"],
-              ["10″ – 12″", "Large-diameter transmission, heavy industrial piping", "SCH 40 / SCH 80 / SCH 160"],
+              ["½″ – 1″", "Domestic plumbing, water connections", "IS 1239 Medium (GI)"],
+              ["1¼″ – 2″", "Main water supply, fire hydrant lines, irrigation, scaffolding (40 NB)", "IS 1239 Medium / Heavy"],
+              ["2½″ – 4″", "Fire-fighting mains, industrial piping, HVAC, structural columns", "IS 1239 Heavy / SCH 40"],
+              ["6″ – 8″", "Water mains, process piping", "IS 1239 (6″) / IS 3589 / SCH 40"],
+              ["10″ – 12″", "Large-diameter water & process lines", "IS 3589 / SCH 40 / SCH 80"],
             ].map(([size, app, sch], i) => (
               <tr key={i} className="border-b border-slate-800">
                 <td className="px-3 py-2 text-orange-500 font-mono font-bold">{size}</td>
@@ -215,8 +279,8 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
           </tbody>
         </table>
         <p className="mt-3 text-slate-500 text-[12px]">
-          Standard supply lengths in India are 6 metres (IS 1239 ERW pipes) and 5.8–6.1 metres (seamless pipes). 
-          Some mills also supply 12-metre random lengths on bulk orders.
+          Typical guidance only — the project specification decides. Standard supply length for IS 1239 pipes 
+          is 6 metres; seamless pipes are often supplied in random lengths, and 12-metre lengths are available on order.
         </p>
       </SEOBlock>
 
@@ -225,7 +289,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
         items={[
           {
             q: "What is the weight of 2-inch MS pipe per meter?",
-            a: "A 2-inch SCH 40 MS pipe (OD 60.3mm, WT 3.91mm) weighs approximately 5.44 kg per metre. For a 6-metre length, the total weight is about 32.64 kg. In SCH 80 (WT 5.54mm), the same pipe weighs 7.48 kg/m.",
+            a: "As per IS 1239, a 2-inch (50 NB, OD 60.3mm) MS pipe weighs 4.08 kg/m (Light, 2.9mm), 5.03 kg/m (Medium, 3.6mm) and 6.19 kg/m (Heavy, 4.5mm). In ASME SCH 40 (3.91mm) it weighs 5.44 kg/m and in SCH 80 (5.54mm) 7.48 kg/m.",
           },
           {
             q: "What is the difference between NB and OD?",
@@ -233,23 +297,23 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
           },
           {
             q: "What is the weight of a 4-inch MS pipe per metre?",
-            a: "A 4-inch SCH 40 pipe (OD 114.3mm, WT 6.02mm) weighs approximately 16.07 kg/m. A 6-metre piece weighs about 96.4 kg. In SCH 80 (WT 8.56mm), the same pipe weighs 22.32 kg/m.",
+            a: "As per IS 1239, a 4-inch (100 NB, OD 114.3mm) pipe weighs 9.75 kg/m (Light), 12.1 kg/m (Medium) and 14.4 kg/m (Heavy). In ASME SCH 40 (6.02mm) it weighs 16.07 kg/m, and in SCH 80 (8.56mm) 22.32 kg/m.",
           },
           {
-            q: "Which schedule is used for domestic plumbing in India?",
-            a: "SCH 40 (equivalent to GI Medium class under IS 1239) is the standard for domestic water supply. For higher-pressure applications like fire fighting lines, SCH 80 (equivalent to GI Heavy class) may be specified. Most residential plumbing uses ½-inch to 1-inch GI or CPVC pipes.",
+            q: "Which pipe class is used for plumbing and fire-fighting in India?",
+            a: "Indian specifications normally use IS 1239 classes, not ASME schedules. GI Medium (B) class is common for water supply, and Heavy (C) class is commonly specified for fire-fighting lines. IS 1239 Medium is not the same as SCH 40 (50 NB: 3.6mm vs 3.91mm). Many new homes use CPVC/PPR for internal plumbing.",
           },
           {
             q: "Is this chart valid for GI pipes?",
-            a: "The OD and wall thickness are the same for MS and GI pipes of the same size and schedule. However, GI pipes have a hot-dip zinc coating (80–120 microns) that adds approximately 2–5% to the bare MS weight. This chart shows theoretical MS weight — for GI, add 3–5% to the listed values.",
+            a: "Yes — GI pipe uses the same IS 1239 OD and wall thickness as MS pipe. The hot-dip zinc coating adds roughly 1–3% to the bare MS weight (more for thin walls). This chart shows bare MS weight, so add about 1–3% for GI.",
           },
           {
             q: "What is the difference between ERW and seamless pipe weight?",
-            a: "For the same size and schedule, the theoretical weight is identical. In practice, seamless pipes may weigh slightly more due to wider wall thickness tolerances (up to +12.5%). ERW pipes have more uniform walls and tighter tolerances. For estimation purposes, this chart applies to both types.",
+            a: "For the same size and wall thickness, the theoretical weight is identical. Seamless pipes have a wider wall-thickness tolerance (ASTM A106 allows up to 12.5% under nominal), so individual pieces vary more. For estimation, this chart applies to both types.",
           },
           {
             q: "Why is the actual pipe weight different from the chart?",
-            a: "Steel mills have positive rolling tolerances: +5% to +10% as per IS 1239 (ERW) and up to +12.5% as per ASTM A106 (seamless). This means the actual pipe will almost always weigh slightly more than the theoretical chart value. Suppliers typically charge based on actual weighbridge weight, not theoretical weight.",
+            a: "Real pipes are made within tolerances, so they can weigh more or less than the chart. IS 1239 allows −8% (Light) and −10% (Medium/Heavy) on weight; ASTM/ASME specs also carry a weight tolerance (roughly ±10% depending on the spec). Suppliers usually bill on actual weighbridge weight.",
           },
           {
             q: "What does SCH 40 and SCH 80 mean?",

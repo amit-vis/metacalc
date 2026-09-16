@@ -26,7 +26,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
     }
     const D = diaNum;
     const L = lenNum / 1000;
-    return (D * D / 162) * L;
+    return (D * D / 162.2) * L;
   }, [diaNum, lenNum, isDiaError, isLenError, isPcsError, selectedSize]);
 
   return (
@@ -42,7 +42,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           onChange={setDia}
           options={Object.keys(TMT_SIZES).map(k => ({
             value: k,
-            label: `${k} mm — ${TMT_SIZES[k].kgPerM} kg/m (${TMT_SIZES[k].grade})`
+            label: `${k} mm — ${TMT_SIZES[k].kgPerM} kg/m`
           }))}
         />
 
@@ -61,7 +61,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
         <Formula title="TMT Bar Formula (D²/162)" formula="W = (D² / 162) × Length (m)"
           vars={[
             { s: "D", d: "Diameter in mm" },
-            { s: "162", d: "Constant for MS (density ÷ π/4)" },
+            { s: "162", d: "= 10⁶ ÷ (π/4 × 7850), rounded from 162.2" },
             { s: "W", d: "Weight in kg" },
           ]}
         />
@@ -74,7 +74,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
         <h2 className="text-slate-200 text-[16px] font-bold mb-3">TMT Bar Weight Chart — IS 1786</h2>
         <p className="mb-3">
           TMT (Thermo Mechanically Treated) bars are the standard reinforcement steel used in all RCC construction in India.
-          This calculator uses the exact IS 1786 standard weight per meter values. The D²/162 shortcut formula gives the same result for mild steel density (7850 kg/m³).
+          This calculator uses the IS 1786 nominal mass per metre values, which are based on D²/162.2 (steel density 7850 kg/m³). Actual bars are accepted within the IS 1786 mass tolerance — commonly cited as about ±7% up to 10mm, ±5% for 12–16mm and ±3% for 20mm and above (check the current standard for exact limits).
         </p>
         <table className="w-full border-collapse text-[12px]">
           <thead>
@@ -98,7 +98,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
 
         <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">TMT Bar Grade Comparison</h3>
         <p>
-          TMT bars come in grades Fe 415, Fe 500, Fe 500D, and Fe 550D as per IS 1786. The grade number indicates the minimum yield
+          IS 1786 covers grades Fe 415, Fe 415D, Fe 500, Fe 500D, Fe 550, Fe 550D and Fe 600 (plus S-grades). The grade number indicates the minimum yield
           strength in MPa. Fe 500D is the most commonly used grade in India for residential and commercial construction.
           All grades have the same density and therefore the same weight — the grade only affects strength, not mass.
         </p>
@@ -120,10 +120,12 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             </thead>
             <tbody>
               {[
-                ["Fe 415", "≥ 415 MPa", "≥ 14.5%", "General construction, low-rise buildings"],
-                ["Fe 500", "≥ 500 MPa", "≥ 12%", "Multi-story buildings, bridges"],
+                ["Fe 415", "≥ 415 MPa", "≥ 14.5%", "Older / legacy designs, low-rise"],
+                ["Fe 415D", "≥ 415 MPa", "≥ 18%", "Where extra ductility is specified"],
+                ["Fe 500", "≥ 500 MPa", "≥ 12%", "General RCC work"],
                 ["Fe 500D", "≥ 500 MPa", "≥ 16%", "Earthquake zones, residential (most popular)"],
                 ["Fe 550D", "≥ 550 MPa", "≥ 14.5%", "High-rise, infrastructure, heavy loads"],
+                ["Fe 600", "≥ 600 MPa", "≥ 10%", "Special high-strength applications"],
               ].map((row, i) => (
                 <tr key={i} className="border-b border-slate-800">
                   <td className="px-3 py-2 text-orange-500 font-mono font-bold">{row[0]}</td>
@@ -139,7 +141,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           The "D" in Fe 500D and Fe 550D stands for "Ductility." These grades have higher elongation, meaning they can bend more before breaking — critical in earthquake-prone zones (Seismic Zones III, IV, V in India). Fe 500D is now the default specification for most residential and commercial construction projects.
         </p>
         <p className="mt-3">
-          <strong className="text-slate-200">Important:</strong> All grades weigh the same for the same diameter. A 12mm Fe 500D bar weighs exactly the same as a 12mm Fe 415 bar — 0.889 kg/m. The grade affects structural strength, not weight.
+          <strong className="text-slate-200">Important:</strong> All grades weigh the same for the same diameter. A 12mm Fe 500D bar has the same nominal mass as a 12mm Fe 415 bar — 0.888 kg/m. The grade affects strength and ductility, not weight.
         </p>
       </SEOBlock>
 
@@ -235,7 +237,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           </table>
         </div>
         <p className="mt-3 text-slate-500 text-[12px]">
-          These numbers assume standard 12-meter bar length. If your supplier provides cut lengths (6m, 9m), divide accordingly. Always add 5–8% extra for lapping (overlap at joints) and cutting wastage.
+          These numbers assume standard 12-meter bar length. If your supplier provides cut lengths (6m, 9m), divide accordingly. Always add extra for lapping (overlap at joints) and cutting wastage — typically 5–8% on site.
         </p>
       </SEOBlock>
 
@@ -258,7 +260,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           },
           {
             q: "Is Fe 500D heavier than Fe 415?",
-            a: "No. All TMT grades have the same density (7850 kg/m³) and therefore the same weight for the same diameter. A 12mm Fe 500D bar weighs exactly the same as a 12mm Fe 415 bar — 0.889 kg/m. The grade only indicates tensile strength and ductility, not weight.",
+            a: "No. All TMT grades have the same density (7850 kg/m³) and therefore the same weight for the same diameter. A 12mm Fe 500D bar has the same nominal mass as a 12mm Fe 415 bar — 0.888 kg/m. The grade only indicates strength and ductility, not weight.",
           },
           {
             q: "What is the standard length of TMT bars in India?",
@@ -278,7 +280,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           },
           {
             q: "What is the lapping length for TMT bars?",
-            a: "Lapping length (overlap at joints) is typically 40 to 50 times the bar diameter. For 12mm bars: 12 × 50 = 600mm lap. For 16mm: 16 × 50 = 800mm. This extra length must be accounted for when calculating total steel quantity — add 5–8% to the net calculated weight.",
+            a: "Lap length depends on concrete grade, steel grade and whether the bar is in tension or compression (IS 456 cl. 26.2.5) — for common Fe 500 / M20–M25 work it usually works out to around 40–50 times the bar diameter, and many drawings simply specify 50d. For 12mm bars at 50d: 600mm lap; for 16mm: 800mm. Always follow the structural drawing, and add the laps when calculating steel quantity.",
           },
           {
             q: "How much steel is needed per square foot of construction?",
@@ -286,7 +288,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           },
           {
             q: "What is the difference between TMT bar and plain round bar?",
-            a: "TMT bars have ribs on the surface for better concrete bonding and are heat-treated for higher strength. Plain round bars are smooth and used for machining, fabrication, and non-concrete applications. Both weigh the same per meter for the same diameter. TMT bars should never be used for welding or machining.",
+            a: "TMT bars have ribs on the surface for better concrete bonding and are heat-treated for higher strength. Plain round bars are smooth and used for machining, fabrication, and non-concrete applications. Both weigh the same per meter for the same diameter. TMT bars are not meant for machining; welding should only be done where the designer allows it, using a suitable procedure, because heat can affect the bar's treated outer layer.",
           },
           {
             q: "Can I use this calculator for stainless steel rebar?",
