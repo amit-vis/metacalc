@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   verification: { google: '2Sy_7C9wVM3EXKw1qZg-NaCILet-BTKu_CDzHbAiLxs' },
   appleWebApp: { capable: true, title: 'MetaCalc', statusBarStyle: 'black-translucent' },
-  icons: { apple: '/icons/icon-192.png' },
+  icons: { 
+  icon: '/icon.svg', // Yeh tab mein SVG icon dikhayega
+  apple: '/icons/icon-192.png' 
+},
   openGraph: {
     type: 'website',
     locale: 'en_IN',
