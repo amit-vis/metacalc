@@ -50,7 +50,7 @@ const jsonLd = {
       name: 'MetaCalc.in',
       url: SITE_URL,
       logo: `${SITE_URL}/icons/icon-192.png`,
-      email: 'supportmetacalc@gmail.com',
+      email: 'support@metacalc.in',
       description: 'Free online metal weight calculators for the Indian construction and fabrication industry',
     },
     {

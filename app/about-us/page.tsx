@@ -151,8 +151,8 @@ export default function AboutUs() {
         </p>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-3 text-center max-w-sm mx-auto">
           <p className="text-slate-400 mb-2">Email us at:</p>
-          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline text-lg break-all">
-            supportmetacalc@gmail.com
+          <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline text-lg break-all">
+            support@metacalc.in
           </a>
           <p className="text-slate-500 text-xs mt-2">We usually respond within 24–48 hours.</p>
         </div>

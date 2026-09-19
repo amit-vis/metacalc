@@ -30,8 +30,8 @@ export default function PrivacyPolicy() {
         <p>
           If you have additional questions or require more information about our Privacy Policy, please 
           contact us at{' '}
-          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono hover:underline">
-            supportmetacalc@gmail.com
+          <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono hover:underline">
+            support@metacalc.in
           </a>.
         </p>
 
@@ -168,7 +168,7 @@ export default function PrivacyPolicy() {
           <li>Disable cookies through your browser settings</li>
           <li>Use the Google Analytics Opt-out Add-on to prevent analytics tracking</li>
           <li>Opt out of personalized ads through Google Ads Settings</li>
-          <li>Contact us at supportmetacalc@gmail.com with any privacy-related questions</li>
+          <li>Contact us at support@metacalc.in with any privacy-related questions</li>
         </ul>
 
         {/* ── 10. Changes ── */}
@@ -194,8 +194,8 @@ export default function PrivacyPolicy() {
         </p>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-3 text-center max-w-sm mx-auto">
           <p className="text-slate-400 mb-1">Email:</p>
-          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline">
-            supportmetacalc@gmail.com
+          <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline">
+            support@metacalc.in
           </a>
           <p className="text-slate-500 text-xs mt-2">Website: metacalc.in</p>
         </div>

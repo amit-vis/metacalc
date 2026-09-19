@@ -164,8 +164,8 @@ export default function Disclaimer() {
         <p>
           If you have any questions or concerns about this disclaimer, privacy policy, or terms of use, 
           please contact us at{' '}
-          <a href="mailto:supportmetacalc@gmail.com" className="text-orange-500 font-mono font-bold hover:underline">
-            supportmetacalc@gmail.com
+          <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline">
+            support@metacalc.in
           </a>.
         </p>
         
