@@ -383,12 +383,14 @@ export const ROUTES: RouteData[] = [
     h1: "MS Pipe Weight Chart — IS 1239 & ASME Schedules",
     subtitle: "IS 1239 A/B/C class (15–150 NB) and ASME SCH 40/80 (½″–12″) with OD & wall thickness",
   },
-  {
-    id: "circleplate", path: "circle-plate-weight-calculator", label: "Circle Plate", icon: "⬤",
-    metaTitle: "Circle Plate Weight Calculator — Round Plate & Disc Weight in Kg Online",
-    metaDesc: "Calculate circular plate weight from diameter & thickness in mm. Supports MS, SS 304, aluminium, copper, GI. Uses π/4 × D² × T × density formula. Free online tool.",
-    h1: "Circle Plate Weight Calculator",
-    subtitle: "Weight of circular plates, round discs & blank flanges — π/4 × D² × Thickness × Density",
+ {
+    id: "circleplate", path: "circle-plate-weight-calculator", label: "Round Plate", icon: "⬤",
+    // Title mein exact top 2 keywords dale hain + "in Kg" hook
+    metaTitle: "Round Plate Weight Calculator in Kg | Circular Plate Weight", 
+    // Description mein MS, formula aur baki high volume keywords dale hain
+    metaDesc: "Calculate round plate & circular plate weight from diameter & thickness. Free MS round plate weight calculator formula. Supports SS 304, aluminium & GI.",
+    h1: "Round Plate Weight Calculator",
+    subtitle: "Calculate weight of round plates, circular discs & blank flanges — π/4 × D² × Thickness × Density",
   },
   {
     id: "hollowsection", path: "hollow-section-weight-calculator", label: "Hollow Section", icon: "□",
