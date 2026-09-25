@@ -16,7 +16,7 @@ const route = ROUTES.find(r => r.id === "pipe")!;  // ← Change ID per page
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
-  alternates:{canonical: `https://metacalc.in/${route.path}`}
+  alternates:{canonical: `https://www.metacalc.in/${route.path}`}
 };
 
 // ── 3. FAQ Items — MUST match the items in your Client component ──
@@ -48,7 +48,7 @@ const calculatorSchema = {
   "@type": "WebApplication",
   "name": route.metaTitle,
   "description": route.metaDesc,
-  "url": `https://metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
+  "url": `https://www.metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "offers": {

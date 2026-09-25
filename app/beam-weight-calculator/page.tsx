@@ -7,7 +7,7 @@ const route = ROUTES.find(r => r.id === "beam")!;
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
-  alternates: {canonical: `https://metacalc.in/${route.path}`}
+  alternates: {canonical: `https://www.metacalc.in/${route.path}`}
 };
 const faqItems = [
   { q: "What is the difference between ISMB and ISMC?", a: "ISMB (Indian Standard Medium Weight Beam) has an 'I' shaped cross-section, while ISMC is a 'C' shaped channel. Beams are generally heavier and are designed to take higher vertical structural loads." },
@@ -33,7 +33,7 @@ const calculatorSchema = {
   "@type": "WebApplication",
   "name": route.metaTitle,
   "description": route.metaDesc,
-  "url": `https://metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
+  "url": `https://www.metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "offers": {

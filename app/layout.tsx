@@ -5,7 +5,7 @@ import { AD } from '@/components/ui';
 import { PWAInstallBanner, PWARegister } from '@/components/component/PWAComponents';
 import './globals.css';
 
-const SITE_URL = 'https://metacalc.in';
+const SITE_URL = 'https://www.metacalc.in';
 const GA_ID = 'G-H6RB62S5CT';
 
 export const metadata: Metadata = {

@@ -17,11 +17,11 @@ const route = ROUTES.find(r => r.id === "is808") || {
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
-  alternates: { canonical: `https://metacalc.in/${route.path}` },
+  alternates: { canonical: `https://www.metacalc.in/${route.path}` },
   openGraph: {
     title: route.metaTitle,
     description: route.metaDesc,
-    url: `https://metacalc.in/${route.path}`,
+    url: `https://www.metacalc.in/${route.path}`,
     type: "website",
   },
 };
@@ -54,7 +54,7 @@ const calculatorSchema = {
   "@type": "WebApplication",
   "name": route.metaTitle,
   "description": route.metaDesc,
-  "url": `https://metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
+  "url": `https://www.metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "offers": {

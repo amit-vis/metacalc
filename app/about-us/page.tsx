@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'About Us | MetaCalc.in — Free Metal Weight Calculator for India',
   description: 'About MetaCalc.in — a free online metal weight calculator for MS pipe, plate, round bar, TMT rebar, angle, channel, I-beam and bolts, built around Indian Standards for engineers, fabricators, traders and students.',
-  alternates: { canonical: 'https://metacalc.in/about-us' },
+  alternates: { canonical: 'https://www.metacalc.in/about-us' },
 };
 
 export default function AboutUs() {

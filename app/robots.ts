@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     // ⚠️ CONFIRM YOUR DOMAIN: metacalc.in ya metacalc.in?
-    sitemap: 'https://metacalc.in/sitemap.xml',
+    sitemap: 'https://www.metacalc.in/sitemap.xml',
   };
 }

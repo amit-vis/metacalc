@@ -231,7 +231,7 @@ export const Formula = ({ title, formula, vars }: { title: string; formula: stri
 );
 
 // ── Breadcrumb (+ BreadcrumbList structured data) ──
-const SITE_URL = "https://metacalc.in";
+const SITE_URL = "https://www.metacalc.in";
 export const Breadcrumb = ({ page }: { page: RouteData }) => {
   const jsonLd = {
     "@context": "https://schema.org",

@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ⚠️ CONFIRM YOUR DOMAIN: metacalc.in ya metacalc.in?
-  const baseUrl = 'https://metacalc.in';
+  const baseUrl = 'https://www.metacalc.in';
 
   const routes = [
     // ── Core pages (highest priority) ──

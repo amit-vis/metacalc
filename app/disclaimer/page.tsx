@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Disclaimer, Privacy Policy & Terms of Use | MetaCalc.in',
   description: 'Legal disclaimer, privacy policy, cookie policy, and terms of use for MetaCalc.in — a free online metal weight calculator for the Indian steel industry.',
-  alternates: {canonical: "https://metacalc.in/disclaimer"}
+  alternates: {canonical: "https://www.metacalc.in/disclaimer"}
 };
 
 export default function Disclaimer() {

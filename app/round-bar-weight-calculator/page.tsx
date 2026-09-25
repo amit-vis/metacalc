@@ -7,7 +7,7 @@ const route = ROUTES.find(r => r.id === "bar")!;
 export const metadata: Metadata = {
   title: route.metaTitle,
   description: route.metaDesc,
-  alternates: {canonical: `https://metacalc.in/${route.path}`}
+  alternates: {canonical: `https://www.metacalc.in/${route.path}`}
 };
 
 const faqItems = [
@@ -36,7 +36,7 @@ const calculatorSchema = {
   "@type": "WebApplication",
   "name": route.metaTitle,
   "description": route.metaDesc,
-  "url": `https://metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
+  "url": `https://www.metacalc.in/${route.path}`,   // ⚠️ CONFIRM DOMAIN
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "offers": {
