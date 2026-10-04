@@ -23,12 +23,12 @@ export function AuthShell({ title, subtitle, children, footer, width = 420 }: Sh
               <span style={{ fontSize: 17, fontWeight: 800, color: "#f1f5f9", letterSpacing: "-0.02em" }}>MetaCalc<span style={{ color: "#f97316" }}>.in</span></span>
             </div>
           </Link>
-        <Link
+        {/* <Link
           href="/subscription"
           className="rounded-lg border border-orange-500 px-3.5 py-2 text-sm font-bold text-orange-500 transition-colors hover:bg-orange-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
         >
           Subscription
-        </Link>
+        </Link> */}
       </header>
 
       <section className="w-full mx-auto" style={{ maxWidth: width }}>

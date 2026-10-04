@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Field, FormAlert, PrimaryButton, inputClass } from "../component/Authshell";
 import { EMAIL_RE, PINCODE_RE, errorMessage, lookupPincode, normalizePhone, savePending } from "../utils/AuthUtils";
+import { createUser, sendOtp } from "@/lib/api/auth";
+import Script from "next/script";
 
 type FormState = {
   name: string;
@@ -28,6 +30,11 @@ export default function SignUpForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const pinRequest = useRef<AbortController | null>(null);
+   const [pinError, setPinError] = useState<string >("");
+    const [pinLoading, setPinLoading] = useState(false);
+       const [turnstileToken, setTurnstileToken] = useState("");
+      const turnstileRef = useRef<HTMLDivElement>(null);
+      const widgetIdRef = useRef<string | null>(null);
 
   function update(key: keyof FormState, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -74,9 +81,59 @@ export default function SignUpForm() {
     return e;
   }
 
+      useEffect(() => {
+   
+      const timer = setInterval(() => {
+        // @ts-ignore
+        if (window.turnstile && turnstileRef.current && !widgetIdRef.current) {
+          // @ts-ignore
+          widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+            sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+            theme: "dark",
+            callback: (token: string) => setTurnstileToken(token),
+            "error-callback": () => setTurnstileToken(""),
+            "expired-callback": () => setTurnstileToken(""),
+          });
+          clearInterval(timer);
+        }
+      }, 150);
+  
+      return () => {
+        clearInterval(timer);
+        // @ts-ignore
+        if (window.turnstile && widgetIdRef.current) {
+          // @ts-ignore
+          window.turnstile.remove(widgetIdRef.current);
+        }
+        widgetIdRef.current = null;
+        setTurnstileToken("");
+      };
+    }, []);
+
+    useEffect(() => {
+          const clean = form.pincode.replace(/\D/g, "");
+          if (clean.length !== 6) { setForm((f) => ({ ...f, city: "", state: "" })); setPinError(""); return; }
+          let cancelled = false;
+          setPinLoading(true); setPinError("");
+          fetch(`https://api.postalpincode.in/pincode/${clean}`)
+              .then(r => r.json())
+              .then(data => {
+                  if (cancelled) return;
+                  if (data?.[0]?.Status === "Success" && data[0].PostOffice?.length) {
+                      const po = data[0].PostOffice[0];
+                      setForm((f) => ({ ...f, city: po.District || po.Block || "", state: po.State || "" }));
+                      setPinError("");
+                  } else { setForm((f) => ({ ...f, city: "", state: "" })); setPinError("Invalid pincode"); }
+              })
+              .catch(() => { if (!cancelled) setPinError("Could not fetch location"); })
+              .finally(() => { if (!cancelled) setPinLoading(false); });
+          return () => { cancelled = true; };
+      }, [form.pincode]);
+
   async function handleSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     setSubmitError(null);
+      if (!turnstileToken) return; 
 
     const e = validate();
     setErrors(e);
@@ -87,21 +144,29 @@ export default function SignUpForm() {
     }
 
     const payload = {
-      name: form.name.trim(),
-      phoneNumber: normalizePhone(form.phone)!,
-      email: form.email.trim().toLowerCase(),
+      userName: form.name.trim(),
+      userMobileNumber: normalizePhone(form.phone)!,
+      userEmail: form.email.trim().toLowerCase(),
       organizationName: form.organization.trim(),
-      pincode: form.pincode,
-      city: form.city,
-      state: form.state,
+      addresses: [
+        {
+          pincode: form.pincode,
+          city: form.city,
+          state: form.state,
+        }
+      ],
+      isMetcalc: true,
+      turnstileToken: turnstileToken,
     };
 
     setLoading(true);
     try {
       // TODO: yahan apna signup API call lagao, `payload` mein saara form data hai.
-      // Fail hone pe throw new Error(message) karo, wo message button ke upar dikhega.
+   
+      await createUser(payload);
+      await sendOtp({ phoneNumber: payload.userMobileNumber, turnstileToken: payload.turnstileToken });
 
-      savePending({ identifier: payload.phoneNumber, type: "phone", flow: "signup" });
+      savePending({ identifier: payload.userMobileNumber, type: "phone", flow: "signup" });
       router.push("/verify-otp");
     } catch (err) {
       setSubmitError(errorMessage(err, "Couldn't create your account. Try again in a moment."));
@@ -109,18 +174,20 @@ export default function SignUpForm() {
     }
   }
 
-  const pinError =
-    errors.pincode ??
-    (pinStatus === "not-found"
-      ? "No area found for this pincode. Check the number."
-      : pinStatus === "failed"
-        ? "Couldn't look up this pincode. Check your connection and retype it."
-        : undefined);
+  // const pinError =
+  //   errors.pincode ??
+  //   (pinStatus === "not-found"
+  //     ? "No area found for this pincode. Check the number."
+  //     : pinStatus === "failed"
+  //       ? "Couldn't look up this pincode. Check your connection and retype it."
+  //       : undefined);
 
   const describedBy = (key: keyof FormState, hasHint = false) =>
     errors[key] ? `${key}-error` : hasHint ? `${key}-hint` : undefined;
 
   return (
+    <div>
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <Field id="name" label="Full name" error={errors.name}>
         <input
@@ -216,10 +283,12 @@ export default function SignUpForm() {
       </div>
 
       {submitError && <FormAlert tone="error">{submitError}</FormAlert>}
+      <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
 
-      <PrimaryButton type="submit" loading={loading} loadingText="Creating account…" disabled={pinStatus === "loading"}>
+      <PrimaryButton type="submit" loading={loading} loadingText="Creating account…" disabled={pinStatus === "loading" || !turnstileToken}>
         Sign up
       </PrimaryButton>
     </form>
+    </div>
   );
 }

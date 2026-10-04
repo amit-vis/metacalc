@@ -1,0 +1,376 @@
+"use client";
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import SearchableSelect, { OptionGroup } from "./SearchableSelect";
+import Script from "next/script";
+
+export type ExistingUser = { name: string; phone: string };
+export type QuoteFormData = {
+    name: string; phoneNumber: string; requirement: string;
+    pinCode: string; city: string; state: string;
+     turnstileToken: string;
+};
+
+interface Props {
+    open: boolean;
+    onClose: () => void;
+    onSubmit: (data: QuoteFormData) => Promise<void> | void;
+    defaultRequirement?: string;                               // har page apna product pre-select kar sakta hai
+    existingUser?: ExistingUser | null;                        // agar pehle se pata ho (logged-in user)
+    onCheckUser?: (phone: string) => Promise<ExistingUser | null>; // optional: phone daalte hi check
+}
+const REQUIREMENT_GROUPS: OptionGroup[] = [
+    {
+        group: "Plates & Sheets",
+        items: [
+            "MS Plate (IS 2062)",
+            "Boiler Quality Plate (SA 516 Gr 70)",
+            "Chequered / Tread Plate",
+            "HR Sheet / Coil",
+            "CR Sheet / Coil",
+            "GI Sheet / Coil",
+            "SS 304 Plate / Sheet",
+            "SS 316 Plate / Sheet",
+            "Aluminium Sheet / Plate",
+            "Copper Sheet / Plate",
+            "Brass Sheet / Plate",
+        ],
+    },
+    {
+        group: "Circles, Discs & Flanges",
+        items: [
+            "Circle / Round Plate / Disc",
+            "Flange Blank (Plate Flange)",
+            "Ring Blank",
+            "Pipe End Cap",
+            "Dished End / Vessel Head",
+            "Gasket Blank",
+            "Column Base Plate",
+        ],
+    },
+    {
+        group: "Beams (I-Section)",
+        items: [
+            "ISMB — Medium Beam",
+            "ISLB — Light Beam",
+            "ISWB — Wide Flange Beam",
+            "ISHB — H-Beam / Column",
+            "Imported Beam (UB / UC / IPE / HEB)",
+        ],
+    },
+    {
+        group: "Channels",
+        items: [
+            "ISMC — Medium Channel",
+            "ISLC — Light Channel",
+            "MC Series (SAIL / JSPL)",
+            "Imported Channel (UPN / PFC)",
+        ],
+    },
+    {
+        group: "Angles",
+        items: [
+            "MS Equal Angle (ISA)",
+            "MS Unequal Angle",
+            "SS Angle",
+        ],
+    },
+    {
+        group: "Bars — Round, Square, Flat",
+        items: [
+            "MS Round Bar / Rod",
+            "MS Square Bar",
+            "MS Flat Bar (Patti)",
+            "Hexagonal Bar",
+            "Bright Bar (EN8 / EN24)",
+            "Shaft (EN8 / EN19 / EN24)",
+            "SS Round Bar",
+            "SS Flat Bar",
+        ],
+    },
+    {
+        group: "TMT & Reinforcement",
+        items: [
+            "TMT Bar / Rebar (Fe 500 / 550D)",
+            "Binding Wire",
+            "Weld Mesh",
+        ],
+    },
+    {
+        group: "Pipes & Tubes",
+        items: [
+            "MS Round Pipe (IS 1239)",
+            "GI Pipe",
+            "SS Pipe / Tube",
+            "ERW Pipe",
+            "Seamless Pipe",
+            "Schedule Pipe (SCH 40 / 80)",
+            "Large Dia Pipe (IS 3589)",
+        ],
+    },
+    {
+        group: "Hollow Sections",
+        items: [
+            "Square Hollow (SHS)",
+            "Rectangular Hollow (RHS) / Box Pipe",
+            "Circular Hollow (CHS)",
+        ],
+    },
+    {
+        group: "Fasteners",
+        items: [
+            "Hex Bolt & Nut",
+            "Washer",
+            "Stud / Threaded Rod",
+            "Foundation / Anchor Bolt",
+        ],
+    },
+    {
+        group: "Non-Ferrous",
+        items: [
+            "Aluminium Products",
+            "Copper Products",
+            "Brass Products",
+            "Lead / Zinc",
+        ],
+    },
+    {
+        group: "Other",
+        items: ["Other / Custom Requirement"],
+    },
+];
+
+export default function QuoteModal({
+    open, onClose, onSubmit, defaultRequirement, existingUser, onCheckUser,
+}: Props) {
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [requirement, setRequirement] = useState(defaultRequirement || "");
+    const [pincode, setPincode] = useState("");
+    const [city, setCity] = useState("");
+    const [state, setState] = useState("");
+
+    const [locked, setLocked] = useState(false);     // name + phone locked (existing user)
+    const [pinLoading, setPinLoading] = useState(false);
+    const [pinError, setPinError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+    const [touched, setTouched] = useState(false);
+     const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+    // known existing user → prefill + lock
+    useEffect(() => {
+        if (existingUser) {
+            setName(existingUser.name);
+            setPhone(existingUser.phone);
+            setLocked(true);
+        }
+    }, [existingUser]);
+
+    useEffect(() => {
+        if (open && defaultRequirement) setRequirement(defaultRequirement);
+    }, [open, defaultRequirement]);
+
+    // phone 10 digit hote hi existing user check (dynamic case)
+    const handlePhoneBlur = useCallback(async () => {
+        if (!onCheckUser || locked) return;
+        const clean = phone.replace(/\D/g, "");
+        if (clean.length === 10) {
+            const found = await onCheckUser(clean);
+            if (found) { setName(found.name); setPhone(found.phone); setLocked(true); }
+        }
+    }, [phone, onCheckUser, locked]);
+
+    useEffect(() => {
+    if (!open) return;
+    const timer = setInterval(() => {
+      // @ts-ignore
+      if (window.turnstile && turnstileRef.current && !widgetIdRef.current) {
+        // @ts-ignore
+        widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+          theme: "dark",
+          callback: (token: string) => setTurnstileToken(token),
+          "error-callback": () => setTurnstileToken(""),
+          "expired-callback": () => setTurnstileToken(""),
+        });
+        clearInterval(timer);
+      }
+    }, 150);
+
+    return () => {
+      clearInterval(timer);
+      // @ts-ignore
+      if (window.turnstile && widgetIdRef.current) {
+        // @ts-ignore
+        window.turnstile.remove(widgetIdRef.current);
+      }
+      widgetIdRef.current = null;
+      setTurnstileToken("");
+    };
+  }, [open]);
+
+    // pincode → city/state auto-fill (non-editable)
+    useEffect(() => {
+        const clean = pincode.replace(/\D/g, "");
+        if (clean.length !== 6) { setCity(""); setState(""); setPinError(""); return; }
+        let cancelled = false;
+        setPinLoading(true); setPinError("");
+        fetch(`https://api.postalpincode.in/pincode/${clean}`)
+            .then(r => r.json())
+            .then(data => {
+                if (cancelled) return;
+                if (data?.[0]?.Status === "Success" && data[0].PostOffice?.length) {
+                    const po = data[0].PostOffice[0];
+                    setCity(po.District || po.Block || "");
+                    setState(po.State || "");
+                } else { setCity(""); setState(""); setPinError("Invalid pincode"); }
+            })
+            .catch(() => { if (!cancelled) setPinError("Could not fetch location"); })
+            .finally(() => { if (!cancelled) setPinLoading(false); });
+        return () => { cancelled = true; };
+    }, [pincode]);
+
+    if (!open) return null;
+
+    const cleanPhone = phone.replace(/\D/g, "");
+    const errs = {
+        name: !name.trim(),
+        phone: cleanPhone.length !== 10,
+        requirement: !requirement,
+        pincode: pincode.replace(/\D/g, "").length !== 6 || !city,
+    };
+    const isValid = !errs.name && !errs.phone && !errs.requirement && !errs.pincode;
+
+    const handleSubmit = async () => {
+        setTouched(true);
+        if (!isValid) return;
+          if (!turnstileToken) return; 
+        setSubmitting(true);
+        try {
+            await onSubmit({ name: name.trim(), phoneNumber: cleanPhone, requirement, pinCode: pincode.replace(/\D/g, ""), city, state,turnstileToken });
+            setSubmitted(true);
+        } finally { setSubmitting(false); }
+    };
+
+    const close = () => {
+        onClose();
+        setTimeout(() => {
+            setSubmitted(false); setTouched(false);
+            if (!existingUser) { setName(""); setPhone(""); setLocked(false); }
+            setRequirement(defaultRequirement || "");
+            setPincode(""); setCity(""); setState(""); setPinError("");
+        }, 200);
+    };
+
+    return (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} />
+
+            <div className="relative w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto">
+                <div className="flex items-start justify-between px-5 pt-5 pb-3 border-b border-slate-800">
+                    <div>
+                        <h3 className="text-slate-100 text-[17px] font-extrabold">Get Bulk Price</h3>
+                        <p className="text-slate-500 text-[12px] mt-0.5">Best factory rate for your requirement</p>
+                    </div>
+                    <button onClick={close} className="text-slate-500 hover:text-slate-300 text-xl leading-none p-1">✕</button>
+                </div>
+
+                {submitted ? (
+                    <div className="px-5 py-10 text-center">
+                        <div className="text-4xl mb-3">✅</div>
+                        <h4 className="text-slate-100 font-bold text-[16px] mb-1">Request Submitted!</h4>
+                        <p className="text-slate-400 text-[13px]">Our team will call you shortly with the best price.</p>
+                        <button onClick={close} className="mt-5 px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[13px] font-bold">Done</button>
+                    </div>
+                ) : (
+                    <div className="px-5 py-4">
+                        {/* instruction */}
+                        <div className="flex gap-2 p-3 mb-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
+                            <span className="text-orange-400 text-[14px]">📋</span>
+                            <p className="text-orange-200/80 text-[12px] leading-relaxed">
+                                Please fill this form <strong>only if you have a genuine bulk requirement.</strong> We'll connect you with verified sellers offering the best factory rates. Kindly avoid test or fake entries.
+                            </p>
+                        </div>
+
+                        <div className="space-y-3">
+                            <Field label="Name" locked={locked}>
+                                <input value={name} onChange={e => setName(e.target.value)} readOnly={locked}
+                                    placeholder="Your full name" className={inputCls(touched && errs.name, locked)} />
+                                {touched && errs.name && <Err>Name is required</Err>}
+                            </Field>
+
+                            <Field label="Phone Number" locked={locked}>
+                                <input value={phone} inputMode="numeric" readOnly={locked}
+                                    onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                                    onBlur={handlePhoneBlur} placeholder="10-digit mobile number"
+                                    className={inputCls(touched && errs.phone, locked)} />
+                                {touched && errs.phone && <Err>Enter a valid 10-digit number</Err>}
+                            </Field>
+
+                            <SearchableSelect
+                                label="Requirement"
+                                value={requirement}
+                                onChange={setRequirement}
+                                options={REQUIREMENT_GROUPS}
+                                placeholder="Select your product requirement"
+                                error={touched && errs.requirement}
+                                errorMessage="Please select a requirement"
+                            />
+
+                            <Field label="Pincode">
+                                <div className="relative">
+                                    <input value={pincode} inputMode="numeric"
+                                        onChange={e => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                                        placeholder="6-digit area pincode" className={inputCls(touched && errs.pincode, false)} />
+                                    {pinLoading && <span className="absolute right-3 top-2.5 text-[11px] text-slate-500">loading…</span>}
+                                </div>
+                                {pinError && <Err>{pinError}</Err>}
+                                {touched && errs.pincode && !pinError && <Err>Enter a valid pincode</Err>}
+                            </Field>
+
+                            <div className="grid grid-cols-2 gap-3">
+                                <Field label="City" locked>
+                                    <input value={city} readOnly placeholder="Auto-filled" className={inputCls(false, true)} />
+                                </Field>
+                                <Field label="State" locked>
+                                    <input value={state} readOnly placeholder="Auto-filled" className={inputCls(false, true)} />
+                                </Field>
+                            </div>
+                        </div>
+<div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
+                        <button onClick={handleSubmit} disabled={submitting || !turnstileToken}
+                            className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition">
+                            {submitting ? "Submitting…" : "Submit Requirement →"}
+                        </button>
+                        <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are safe and used only for this enquiry.</p>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
+
+/* ---- helpers (same file) ---- */
+function Field({ label, locked, children }: { label: string; locked?: boolean; children: React.ReactNode }) {
+    return (
+        <div>
+            <label className="block text-slate-400 text-[12px] mb-1">
+                {label}{locked && <span className="ml-1 text-[10px] text-slate-600">(locked)</span>}
+            </label>
+            {children}
+        </div>
+    );
+}
+function Err({ children }: { children: React.ReactNode }) {
+    return <p className="text-red-400 text-[11px] mt-1">{children}</p>;
+}
+function inputCls(error?: boolean, locked?: boolean) {
+    const base = "w-full px-3 py-2 rounded-lg text-[13px] outline-none transition border";
+    if (locked) return `${base} bg-slate-900/60 text-slate-400 cursor-not-allowed border-slate-800`;
+    const border = error ? "border-red-500/60" : "border-slate-700 focus:border-orange-500/60";
+    return `${base} bg-gray-900 text-slate-100 placeholder:text-slate-600 ${border}`;
+}

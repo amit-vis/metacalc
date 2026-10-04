@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AuthShell, FormAlert, PrimaryButton, inputBase } from "../component/Authshell";
 import { clearPending, errorMessage, maskIdentifier, readPending, type PendingOtp } from "../utils/AuthUtils";
+import { verifyOtp } from "@/lib/api/auth";
 
 const OTP_LENGTH = 6; // match your backend's sendOTP()
 const RESEND_SECONDS = 30;
@@ -20,6 +21,8 @@ export default function OtpForm() {
   const [cooldown, setCooldown] = useState(RESEND_SECONDS);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const submitting = useRef(false);
+  const searchParams = useSearchParams();
+  const phoneNUmber = searchParams.get("phone") as string
 
   // sessionStorage is only available in the browser
   useEffect(() => {
@@ -56,10 +59,12 @@ export default function OtpForm() {
     try {
       // TODO: yahan apna "verify OTP" API call lagao (pending.identifier, code, pending.flow).
       // Galat OTP pe throw new Error(message) karo, wo message boxes ke neeche dikhega.
+      await verifyOtp({phoneNumber: phoneNUmber, otp: code})
 
       clearPending();
-      router.replace("/"); // TODO: success ke baad jahan bhejna ho
-      router.refresh();
+      // TODO: success ke baad jahan bhejna ho
+      // router.refresh();
+       router.replace("/dashboard");
     } catch (err) {
       submitting.current = false;
       setVerifying(false);

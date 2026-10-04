@@ -1,6 +1,7 @@
 import { Header, Sidebar, Footer } from '@/components/Navigation';
 import { AD } from '@/components/ui';
 import { PWAInstallBanner } from '@/components/component/PWAComponents';
+import FloatingQuoteButton from '@/components/modal/FloatingQuoteButton';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <PWAInstallBanner />
+      <FloatingQuoteButton /> 
     </>
   );
 }

@@ -141,6 +141,12 @@ export function Footer() {
               <p key={l} className="text-slate-500 text-[11px] mb-1.5 cursor-pointer hover:text-slate-300">{l}</p>
             ))}
           </div> */}
+          <div>
+  <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">For Sellers</p>
+  <Link href="/sell" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Sell on MetaCalc</Link>
+  <Link href="/signup" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Register as Seller</Link>
+  <Link href="/signin" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Seller Login</Link>
+</div>
 
         </div>
      
