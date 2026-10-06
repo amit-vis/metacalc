@@ -2,12 +2,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { getUser, setAccessToken, setUser } from "@/lib/auth/store";
 import { HeaderDefault } from "../../component/headers";
-// apne project ke hisaab se path theek kar lena:
 import { deactivateUser, deleteUser, logout } from "@/lib/api/auth";
-// agar deactivate/delete par subscription bhi rokni ho to:
+import { BackButton } from "../../component/backbutton";
+
 // import { stopSubscription } from "@/lib/api/subscription";
 
 // TODO: apne real support contacts daal dena
@@ -30,7 +29,6 @@ const DEACTIVATION_REASONS = [
 ];
 
 export default function AccountSettingsPage() {
-  const router = useRouter();
   const user: any = getUser();
 
   // modal state
@@ -92,7 +90,9 @@ export default function AccountSettingsPage() {
       <div className="flex-1 flex flex-col min-w-0">
         {/* top bar */}
         <HeaderDefault USER_NAME={user?.userName ?? ""} />
-
+        <br/>
+ <BackButton /> 
+ <br/>
         <h1 className="text-[15px] ml-5 font-bold text-slate-100">
           Account Settings
         </h1>

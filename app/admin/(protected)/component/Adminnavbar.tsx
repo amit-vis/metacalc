@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clearAuth, getUser } from "@/lib/auth/store";
+import { logout } from "@/lib/api/auth";
 // import { logout } from "@/lib/api/auth"; // apna logout API (rt cookie clear karne ke liye)
 
 const NAV = [
-  { key: "assign", label: "Assign Leads", href: "/admin/dashboard/assign-leads" },
-  { key: "payments", label: "Payment Log", href: "/admin/dashboard/payments" },
+  { key: "assign", label: "Assign Leads", href: "/admin/dashboard" },
+  { key: "payments", label: "Payment Log", href: "/admin/paymentLog" },
 ];
 
 export default function AdminNavbar({ active }: { active: "assign" | "payments" }) {
@@ -30,7 +31,7 @@ export default function AdminNavbar({ active }: { active: "assign" | "payments" 
 
   async function handleSignout() {
     try {
-      // await logout(); // backend se rt cookie clear karao
+      await logout(); // backend se rt cookie clear karao
     } catch {
       /* ignore */
     } finally {

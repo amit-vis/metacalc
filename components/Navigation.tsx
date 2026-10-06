@@ -5,16 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "../lib/data";
 import { AD } from "./ui";
+import { useEnquiry } from "./Enquirycontext"; // 👈 naya
 
 export function Header() {
   const [mobileNav, setMobileNav] = useState(false);
   const pathname = usePathname();
+  const { openEnquiry } = useEnquiry(); // 👈 naya
 
   return (
     <header style={{ background: "#111827", borderBottom: "1px solid #1e293b", position: "sticky", top: 0, zIndex: 50 }}>
       <div className="max-w-6xl mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 cursor-pointer">
+        <div className="flex items-center justify-between gap-2">
+          <Link href="/" className="flex items-center gap-3 cursor-pointer shrink-0">
             <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg,#f97316,#ea580c)" }}>
               <span style={{ fontSize: 18, fontWeight: 900, color: "#000" }}>⚙</span>
             </div>
@@ -39,10 +41,21 @@ export function Header() {
             </Link>
           </nav>
 
-          <button onClick={() => setMobileNav(!mobileNav)} aria-label={mobileNav ? "Close menu" : "Open menu"} aria-expanded={mobileNav}
-            className="lg:hidden px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400">
-            {mobileNav ? "✕" : "☰"}
-          </button>
+          {/* right cluster: Get Quotes CTA (always visible) + mobile hamburger */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => openEnquiry()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white whitespace-nowrap"
+              style={{ background: "linear-gradient(135deg,#f97316,#ea580c)" }}
+            >
+              📦 Get Quotes
+            </button>
+
+            <button onClick={() => setMobileNav(!mobileNav)} aria-label={mobileNav ? "Close menu" : "Open menu"} aria-expanded={mobileNav}
+              className="lg:hidden px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400">
+              {mobileNav ? "✕" : "☰"}
+            </button>
+          </div>
         </div>
 
         {mobileNav && (
@@ -69,7 +82,7 @@ export function Header() {
 
 export function Sidebar() {
   const pathname = usePathname();
-  
+
   return (
     <div className="lg:w-72 flex-shrink-0">
       <div className="lg:sticky lg:top-20">
@@ -132,24 +145,18 @@ export function Footer() {
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Company</p>
             <Link href="/about-us" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">About Us</Link>
             <Link href="/contact" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Contact</Link>
+            <Link href="/post-requirement" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Post a Requirement</Link>
             <Link href="/privacy-policy" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Privacy Policy</Link>
             <Link href="/disclaimer" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Disclaimer</Link>
           </div>
-          {/* <div>
-            <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Connect</p>
-            {["YouTube","Instagram","LinkedIn","Email Us"].map(l => (
-              <p key={l} className="text-slate-500 text-[11px] mb-1.5 cursor-pointer hover:text-slate-300">{l}</p>
-            ))}
-          </div> */}
           <div>
-  <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">For Sellers</p>
-  <Link href="/sell" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Sell on MetaCalc</Link>
-  <Link href="/signup" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Register as Seller</Link>
-  <Link href="/signin" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Seller Login</Link>
-</div>
-
+            <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">For Sellers</p>
+            <Link href="/sell" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Sell on MetaCalc</Link>
+            <Link href="/signup" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Register as Seller</Link>
+            <Link href="/signin" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Seller Login</Link>
+          </div>
         </div>
-     
+
         <div className="border-t border-slate-800 pt-4 text-center">
           <p className="text-slate-500 text-[11px]">© {new Date().getFullYear()} MetaCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
           <p className="text-slate-600 text-[10px] mt-1">Weights are theoretical (nominal dimensions × density) and prices are indicative. For estimation only — verify critical values against the applicable standard or mill certificate.</p>

@@ -6,7 +6,7 @@ import AdminNavbar from "../component/Adminnavbar";
 import { getAllLeads } from "@/lib/api/lead";
 
 import { CloseIcon, SearchIcon } from "@/components/dashboard/Icons";
-import { LeadLog, LeadRow } from "../../admin.type";
+import { LeadLog } from "../../admin.type";
 import { LeadDetailDrawer } from "../component/admindrawer";
 import { Badge, Th } from "../component/childhelpercomponent/childhelper";
 
@@ -14,9 +14,10 @@ import { Badge, Th } from "../component/childhelpercomponent/childhelper";
 
 
 export default function AssignLeadsPage() {
-  const [leads, setLeads] = useState<LeadRow[]>([]);
+  const [leads, setLeads] = useState<LeadLog[]>([]);
   const [loading, setLoading] = useState(false);
   const [meta, setMeta] = useState({ total: 0, page: 1, totalPages: 1 });
+  console.log("here is the", leads)
 
   // filters
   const [search, setSearch] = useState("");
@@ -27,7 +28,7 @@ export default function AssignLeadsPage() {
   const limit = 10;
 
   // detail drawer
-  const [active, setActive] = useState<LeadRow | null>(null);
+  const [active, setActive] = useState<LeadLog | null>(null);
 
   // debounce search
   useEffect(() => {
@@ -66,8 +67,8 @@ export default function AssignLeadsPage() {
     fetchLeads();
   }, [fetchLeads]);
 
-  function primaryLog(l: LeadRow): LeadLog | undefined {
-    return l.leadlogs?.[0];
+  function primaryLog(l: LeadLog): LeadLog | undefined {
+    return l;
   }
 
   return (
@@ -162,11 +163,11 @@ export default function AssignLeadsPage() {
                         onClick={() => setActive(lead)}
                         className="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 cursor-pointer transition"
                       >
-                        <td className="px-4 py-3 font-medium text-slate-100">{lead.name}</td>
-                        <td className="px-4 py-3 text-slate-300">{lead.phoneNumber}</td>
-                        <td className="px-4 py-3 text-slate-300">{log?.pinCode ?? "—"}</td>
-                        <td className="px-4 py-3 text-slate-300">{log?.city ?? "—"}</td>
-                        <td className="px-4 py-3 text-slate-300">{log?.state ?? "—"}</td>
+                        <td className="px-4 py-3 font-medium text-slate-100">{lead.lead.name}</td>
+                        <td className="px-4 py-3 text-slate-300">{lead.lead.phoneNumber}</td>
+                        <td className="px-4 py-3 text-slate-300">{lead?.pinCode ?? "—"}</td>
+                        <td className="px-4 py-3 text-slate-300">{lead?.city ?? "—"}</td>
+                        <td className="px-4 py-3 text-slate-300">{lead?.state ?? "—"}</td>
                         <td className="px-4 py-3">
                           {log?.isVerified ? (
                             <Badge tone="emerald">Verified</Badge>

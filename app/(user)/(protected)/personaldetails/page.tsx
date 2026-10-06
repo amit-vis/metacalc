@@ -5,6 +5,7 @@ import { getUser, setAccessToken, setUser } from "@/lib/auth/store";
 import { deleteSession, getAllSession, updateUserDetails } from "@/lib/api/auth";
 import { useRouter } from "next/navigation";
 import { HeaderDefault } from "../../component/headers";
+import { BackButton } from "../../component/backbutton";
 
 export default function PersonalDetails() {
   const router = useRouter();
@@ -125,6 +126,7 @@ export default function PersonalDetails() {
       {/* --- Main Content --- */}
       <main className="flex-1 p-6 md:p-10 overflow-y-auto">
         <div className="max-w-5xl mx-auto space-y-8">
+           <BackButton /> 
           <div>
             <h1 className="text-3xl font-bold text-slate-100">Personal Details</h1>
             <p className="text-slate-400 mt-2">

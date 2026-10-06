@@ -62,7 +62,7 @@ export default function MainHomePage (){
         </p>
       </SEOBlock>
       <AD position="Homepage Bottom" size="banner" />
-      // return ke andar, sabse end me (modal ke paas) ye daal:
+  
 
     </div>
     )

@@ -1,34 +1,56 @@
 "use client";
-import { useEffect, useState } from "react";
-import { getRechargeLogs } from "@/lib/api/recharge"; // 👈 apne actual API path/naam se badal lena
+import { useEffect, useState, useCallback } from "react";
+import { getPaymentLog } from "@/lib/api/lead"; // 👈 same helper jo admin page use karta hai
+import { StatusBadge } from "./component/statusbadge";
+import { Tag } from "./component/tag";
+import { WalletIcon } from "@/components/dashboard/Icons";
+import { SkeletonRows } from "./component/skeleton";
+import { SummaryCard } from "./component/summaryCard";
+import { BackButton } from "../../component/backbutton";
+import { HeaderDefault } from "../../component/headers";
+import { getUser } from "@/lib/auth/store";
 
 export default function RechargeLogs() {
   const [logs, setLogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchLogs = async () => {
+  const [counts, setCounts] = useState({ all: 0, PENDING: 0, SUCCESS: 0, FAILED: 0 });
+  const [meta, setMeta] = useState({ total: 0, page: 1, totalPages: 1 });
+  const [page, setPage] = useState(1);
+  const limit = 10;
+  const user: any = getUser()
+
+  const fetchLogs = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await getRechargeLogs();
-      // response shape flexible — jo bhi tera API deta ho usme se array nikaal lo
-      const data = res?.data ?? res?.recharges ?? res ?? [];
-      setLogs(Array.isArray(data) ? data : []);
+      // backend non-admin ke liye userId khud force karta hai, to yahan params dena zaroori nahi
+      const res = await getPaymentLog({ page, limit, sortBy: "latest" });
+
+      // helper axios response return karta hai -> res.data = { success, result }
+      const result = res?.data?.result; // { data, total, page, totalPages, counts }
+
+      setLogs(Array.isArray(result?.data) ? result.data : []);
+      setCounts(result?.counts ?? { all: 0, PENDING: 0, SUCCESS: 0, FAILED: 0 });
+      setMeta({
+        total: result?.total ?? 0,
+        page: result?.page ?? 1,
+        totalPages: result?.totalPages ?? 1,
+      });
     } catch (e) {
+      console.error("Error fetching recharge logs:", e);
       setLogs([]);
     } finally {
       setLoading(false);
     }
-  };
+  }, [page]);
 
   useEffect(() => {
     fetchLogs();
-  }, []);
+  }, [fetchLogs]);
 
   // ---- totals ----
-  const totalAmount = logs.reduce((sum, r) => sum + (Number(r?.amount) || 0), 0);
-  const successCount = logs.filter((r) =>
-    ["SUCCESS", "COMPLETED", "PAID"].includes(String(r?.PaymentStatus).toUpperCase())
-  ).length;
+  // NOTE: amount schema me String hai + ye sum sirf IS page ka hai (grand total nahi).
+  const pageAmount = logs.reduce((sum, r) => sum + (Number(r?.amount) || 0), 0);
 
   function formatDate(dateString: string) {
     if (!dateString) return "-";
@@ -45,9 +67,11 @@ export default function RechargeLogs() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col">
+       <HeaderDefault USER_NAME={user?.userName ?? ""} />
       <main className="flex-1 p-6 md:p-10 overflow-y-auto">
         <div className="max-w-6xl mx-auto space-y-8">
           {/* Heading */}
+           <BackButton /> 
           <div>
             <h1 className="text-3xl font-bold text-slate-100">Recharge Logs</h1>
             <p className="text-slate-400 mt-2">
@@ -55,13 +79,14 @@ export default function RechargeLogs() {
             </p>
           </div>
 
-          {/* Summary cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <SummaryCard label="Total Transactions" value={String(logs.length)} />
-            <SummaryCard label="Successful" value={String(successCount)} accent="emerald" />
+          {/* Summary cards (counts = saare pages ke accurate totals) */}
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <SummaryCard label="Total Transactions" value={String(counts.all)} />
+            <SummaryCard label="Successful" value={String(counts.SUCCESS)} accent="emerald" />
+            <SummaryCard label="Pending" value={String(counts.PENDING)} accent="orange" />
             <SummaryCard
-              label="Total Amount"
-              value={`₹${totalAmount.toLocaleString("en-IN")}`}
+              label="Amount (this page)"
+              value={`₹${pageAmount.toLocaleString("en-IN")}`}
               accent="orange"
             />
           </div>
@@ -126,98 +151,34 @@ export default function RechargeLogs() {
                 </tbody>
               </table>
             </div>
+
+            {/* Pagination */}
+            {!loading && logs.length > 0 && (
+              <div className="flex items-center justify-between px-5 py-4 border-t border-slate-800">
+                <p className="text-xs text-slate-500">
+                  {meta.total} total · Page {meta.page} of {meta.totalPages}
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={page <= 1}
+                    className="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300 hover:bg-slate-800/50 transition disabled:opacity-30 disabled:cursor-not-allowed"
+                  >
+                    Prev
+                  </button>
+                  <button
+                    onClick={() => setPage((p) => Math.min(meta.totalPages, p + 1))}
+                    disabled={page >= meta.totalPages}
+                    className="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300 hover:bg-slate-800/50 transition disabled:opacity-30 disabled:cursor-not-allowed"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </main>
     </div>
-  );
-}
-
-/* ---------- Small components ---------- */
-
-function SummaryCard({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: "orange" | "emerald";
-}) {
-  const valueColor =
-    accent === "orange"
-      ? "text-orange-400"
-      : accent === "emerald"
-      ? "text-emerald-400"
-      : "text-slate-100";
-  return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.6)]">
-      <p className="text-sm text-slate-400">{label}</p>
-      <p className={`text-2xl font-bold mt-1 ${valueColor}`}>{value}</p>
-    </div>
-  );
-}
-
-function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
-      {children}
-    </span>
-  );
-}
-
-function StatusBadge({ status }: { status?: string }) {
-  const s = String(status ?? "").toUpperCase();
-
-  let cls = "bg-slate-500/10 text-slate-400 border-slate-500/20"; // default
-  if (["SUCCESS", "COMPLETED", "PAID"].includes(s))
-    cls = "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
-  else if (["PENDING", "PROCESSING", "INITIATED"].includes(s))
-    cls = "bg-orange-500/10 text-orange-400 border-orange-500/20";
-  else if (["FAILED", "CANCELLED", "DECLINED", "REFUNDED"].includes(s))
-    cls = "bg-red-500/10 text-red-400 border-red-500/20";
-
-  return (
-    <span
-      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${cls}`}
-    >
-      {status ?? "-"}
-    </span>
-  );
-}
-
-function SkeletonRows() {
-  return (
-    <>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <tr key={i} className="border-b border-slate-800/60">
-          {Array.from({ length: 7 }).map((__, j) => (
-            <td key={j} className="px-5 py-4">
-              <div className="h-4 rounded bg-slate-800 animate-pulse" />
-            </td>
-          ))}
-        </tr>
-      ))}
-    </>
-  );
-}
-
-function WalletIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="mx-auto text-slate-700"
-    >
-      <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
-      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
-      <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
-    </svg>
   );
 }

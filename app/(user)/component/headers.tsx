@@ -40,7 +40,9 @@ export const HeaderDefault = ({ USER_NAME }: { USER_NAME: string }) => {
                   <a href="/personaldetails">
                   <MenuRow icon={<UserIcon />} label="Personal details" onClick={() => setMenuOpen(false)} />
                   </a>
+                  <a href="/recharge">
                   <MenuRow icon={<CardIcon />} label="Subscription & payment" onClick={() => setMenuOpen(false)} />
+                  </a>
                   <a href="/account">
                   <MenuRow icon={<AccountIcon />} label="Account settings" onClick={() => setMenuOpen(false)} />
                   </a>

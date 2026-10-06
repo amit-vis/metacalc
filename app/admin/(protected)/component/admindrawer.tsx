@@ -1,6 +1,6 @@
 "use client"
 import { useState } from "react";
-import { LeadRow, UserOption } from "../../admin.type";
+import { LeadLog, LeadRow, UserOption } from "../../admin.type";
 import { updateLeadLog } from "@/lib/api/lead";
 import { CloseIcon } from "@/components/dashboard/Icons";
 import { fmtDate } from "../../service/adminservice";
@@ -13,11 +13,11 @@ export function LeadDetailDrawer({
   onClose,
   onSaved,
 }: {
-  lead: LeadRow;
+  lead: LeadLog;
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const log = lead.leadlogs?.[0];
+  const log = lead;
 
   // "assign button" tabhi dikhega jab: (userId assign nahi YA verify nahi) AUR note empty
   const needsAction =
@@ -68,7 +68,7 @@ export function LeadDetailDrawer({
       <div className="relative w-full max-w-md h-full bg-slate-900 border-l border-slate-800 shadow-2xl overflow-y-auto">
         {/* header */}
         <div className="sticky top-0 bg-slate-900 border-b border-slate-800 px-5 py-4 flex items-center justify-between">
-          <h3 className="text-[15px] font-semibold text-slate-100">{lead.name}</h3>
+          <h3 className="text-[15px] font-semibold text-slate-100">{lead.lead.name}</h3>
           <button onClick={onClose} className="text-slate-500 hover:text-slate-200">
             <CloseIcon />
           </button>
@@ -77,9 +77,9 @@ export function LeadDetailDrawer({
         <div className="p-5 space-y-5">
           {/* Lead info */}
           <Section title="Lead details">
-            <Row label="Phone" value={lead.phoneNumber} />
-            <Row label="Email" value={lead.emailId ?? "—"} />
-            <Row label="Rating" value={lead.rating != null ? String(lead.rating) : "—"} />
+            <Row label="Phone" value={lead.lead.phoneNumber} />
+            <Row label="Email" value={lead.lead.emailId ?? "—"} />
+            <Row label="Rating" value={lead.lead.rating != null ? String(lead.lead.rating) : "—"} />
             <Row label="Created" value={fmtDate(lead.createdAt)} />
           </Section>
 

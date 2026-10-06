@@ -21,3 +21,39 @@ export const updateLeadLog = async ( data: any) => {
     const response = await axiosInstance.patch(`/leads/updateLeadController`, data, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
     return response.data;
 }
+
+export const createRechaged = async (data: any)=>{
+    const token = getAccessToken();
+    const resp = await axiosInstance.post(`/leads/createRechargeController`, data,
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+    );
+    return resp
+}
+
+export const updateLeadStatus = async (data: any)=>{
+    const token = getAccessToken();
+    const resp = await axiosInstance.patch(`/leads/updateLeadStatusController`, data,
+        {headers: token ? {Authorization: `Bearer ${token}`}: {}}
+    );
+    return resp
+}
+
+export const getPaymentLog = async (query: any)=>{
+    const token = getAccessToken();
+    const resp = await axiosInstance.get('/leads/getPaymentLogController',{
+        params:query,
+        headers: token ? {Authorization: `Bearer ${token}`}:{}
+    });
+    return resp
+}
+
+export const updatePaymentStatus = async (rechargeId: string, status: string)=>{
+    const token = getAccessToken();
+    const resp = await axiosInstance.patch("/leads/updateRechargeStatus", {
+        rechargeId: rechargeId, 
+        status: status
+    },{
+        headers: token ? {Authorization: `Bearer ${token}`}:{}
+    });
+    return resp
+}

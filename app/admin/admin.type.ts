@@ -13,6 +13,8 @@ export type LeadLog = {
   user?: { id: string; userName?: string } | null;
    addressId?: string | null;                 // NEW
   useraddress?: AddressOption | null; 
+  leadRow: LeadRow;
+  lead: any | null
 };
 
 export type AddressOption = {
@@ -29,7 +31,7 @@ export type LeadRow = {
   emailId?: string | null;
   rating?: number | null;
   createdAt: string;
-  leadlogs: LeadLog[];
+
 };
 export type UserOption = {
   id: string;

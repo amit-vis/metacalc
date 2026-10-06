@@ -2,10 +2,12 @@ import { Header, Sidebar, Footer } from '@/components/Navigation';
 import { AD } from '@/components/ui';
 import { PWAInstallBanner } from '@/components/component/PWAComponents';
 import FloatingQuoteButton from '@/components/modal/FloatingQuoteButton';
+import { EnquiryProvider } from '@/components/Enquirycontext';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+    <EnquiryProvider>
       <Header />
       <div className="max-w-6xl mx-auto px-4 mt-3">
         <AD position="Header Leaderboard" size="leaderboard" />
@@ -18,7 +20,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <PWAInstallBanner />
-      <FloatingQuoteButton /> 
+      {/* <FloatingQuoteButton /> */}
+      </EnquiryProvider> 
     </>
   );
 }

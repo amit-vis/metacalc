@@ -2,12 +2,15 @@
 
 export type Lead = {
   id: string;
-  name: string;
-  phoneNumber: string;
+  name: string;           // flat
+  phoneNumber: string;    // flat
+  emailId?: string | null;
   requirement: string;
-  pincode: string;
+  pinCode: string;
   city: string;
   state: string;
+  recharge?: any | null;
+  raw: any | null
 };
 
 /* ─── config placeholders — fill with your real values ─── */

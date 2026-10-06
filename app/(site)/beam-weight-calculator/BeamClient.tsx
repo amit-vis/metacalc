@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { BEAM_SIZES, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function BeamClient({ route }: { route: RouteData }) {
   const [size, setSize] = useState("ISMB 200"); 
@@ -44,6 +45,7 @@ export default function BeamClient({ route }: { route: RouteData }) {
           category="Structural"
           inputs={[{ label: "Size", value: size, unit: "" }, { label: "Length", value: len, unit: "mm" }]}
         />
+        <BuyCta requirement="ISMB — Medium Beam "/>
       </div>
 
       <AD position="Below Beam" size="incontent" />

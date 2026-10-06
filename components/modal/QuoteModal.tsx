@@ -7,7 +7,7 @@ export type ExistingUser = { name: string; phone: string };
 export type QuoteFormData = {
     name: string; phoneNumber: string; requirement: string;
     pinCode: string; city: string; state: string;
-     turnstileToken: string;
+    turnstileToken: string;
 };
 
 interface Props {
@@ -18,6 +18,7 @@ interface Props {
     existingUser?: ExistingUser | null;                        // agar pehle se pata ho (logged-in user)
     onCheckUser?: (phone: string) => Promise<ExistingUser | null>; // optional: phone daalte hi check
 }
+
 const REQUIREMENT_GROUPS: OptionGroup[] = [
     {
         group: "Plates & Sheets",
@@ -155,9 +156,9 @@ export default function QuoteModal({
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [touched, setTouched] = useState(false);
-     const [turnstileToken, setTurnstileToken] = useState("");
-  const turnstileRef = useRef<HTMLDivElement>(null);
-  const widgetIdRef = useRef<string | null>(null);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const turnstileRef = useRef<HTMLDivElement>(null);
+    const widgetIdRef = useRef<string | null>(null);
 
     // known existing user → prefill + lock
     useEffect(() => {
@@ -183,33 +184,33 @@ export default function QuoteModal({
     }, [phone, onCheckUser, locked]);
 
     useEffect(() => {
-    if (!open) return;
-    const timer = setInterval(() => {
-      // @ts-ignore
-      if (window.turnstile && turnstileRef.current && !widgetIdRef.current) {
-        // @ts-ignore
-        widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-          sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-          theme: "dark",
-          callback: (token: string) => setTurnstileToken(token),
-          "error-callback": () => setTurnstileToken(""),
-          "expired-callback": () => setTurnstileToken(""),
-        });
-        clearInterval(timer);
-      }
-    }, 150);
+        if (!open) return;
+        const timer = setInterval(() => {
+            // @ts-ignore
+            if (window.turnstile && turnstileRef.current && !widgetIdRef.current) {
+                // @ts-ignore
+                widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+                    sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+                    theme: "dark",
+                    callback: (token: string) => setTurnstileToken(token),
+                    "error-callback": () => setTurnstileToken(""),
+                    "expired-callback": () => setTurnstileToken(""),
+                });
+                clearInterval(timer);
+            }
+        }, 150);
 
-    return () => {
-      clearInterval(timer);
-      // @ts-ignore
-      if (window.turnstile && widgetIdRef.current) {
-        // @ts-ignore
-        window.turnstile.remove(widgetIdRef.current);
-      }
-      widgetIdRef.current = null;
-      setTurnstileToken("");
-    };
-  }, [open]);
+        return () => {
+            clearInterval(timer);
+            // @ts-ignore
+            if (window.turnstile && widgetIdRef.current) {
+                // @ts-ignore
+                window.turnstile.remove(widgetIdRef.current);
+            }
+            widgetIdRef.current = null;
+            setTurnstileToken("");
+        };
+    }, [open]);
 
     // pincode → city/state auto-fill (non-editable)
     useEffect(() => {
@@ -246,10 +247,10 @@ export default function QuoteModal({
     const handleSubmit = async () => {
         setTouched(true);
         if (!isValid) return;
-          if (!turnstileToken) return; 
+        if (!turnstileToken) return;
         setSubmitting(true);
         try {
-            await onSubmit({ name: name.trim(), phoneNumber: cleanPhone, requirement, pinCode: pincode.replace(/\D/g, ""), city, state,turnstileToken });
+            await onSubmit({ name: name.trim(), phoneNumber: cleanPhone, requirement, pinCode: pincode.replace(/\D/g, ""), city, state, turnstileToken });
             setSubmitted(true);
         } finally { setSubmitting(false); }
     };
@@ -266,15 +267,15 @@ export default function QuoteModal({
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+            <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
 
             <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} />
 
             <div className="relative w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl shadow-black/50 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-start justify-between px-5 pt-5 pb-3 border-b border-slate-800">
                     <div>
-                        <h3 className="text-slate-100 text-[17px] font-extrabold">Get Bulk Price</h3>
-                        <p className="text-slate-500 text-[12px] mt-0.5">Best factory rate for your requirement</p>
+                        <h3 className="text-slate-100 text-[17px] font-extrabold">Get Seller Quotes</h3>
+                        <p className="text-slate-500 text-[12px] mt-0.5">Tell us what you need — verified sellers will send you quotes.</p>
                     </div>
                     <button onClick={close} className="text-slate-500 hover:text-slate-300 text-xl leading-none p-1">✕</button>
                 </div>
@@ -283,17 +284,25 @@ export default function QuoteModal({
                     <div className="px-5 py-10 text-center">
                         <div className="text-4xl mb-3">✅</div>
                         <h4 className="text-slate-100 font-bold text-[16px] mb-1">Request Submitted!</h4>
-                        <p className="text-slate-400 text-[13px]">Our team will call you shortly with the best price.</p>
+                        <p className="text-slate-400 text-[13px]">
+                            Our team will call you within 2 business hours to confirm your requirement and connect you with verified sellers.
+                        </p>
                         <button onClick={close} className="mt-5 px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[13px] font-bold">Done</button>
                     </div>
                 ) : (
                     <div className="px-5 py-4">
-                        {/* instruction */}
+                        {/* trust microcopy + genuine-requirement note */}
                         <div className="flex gap-2 p-3 mb-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
                             <span className="text-orange-400 text-[14px]">📋</span>
-                            <p className="text-orange-200/80 text-[12px] leading-relaxed">
-                                Please fill this form <strong>only if you have a genuine bulk requirement.</strong> We'll connect you with verified sellers offering the best factory rates. Kindly avoid test or fake entries.
-                            </p>
+                            <div className="text-orange-200/80 text-[12px] leading-relaxed">
+                                <p className="mb-1 font-semibold text-orange-200">
+                                    ✓ Free for buyers · ✓ Up to 3 verified sellers · ✓ We call within 2 business hours
+                                </p>
+                                <p>
+                                    Please submit <strong>only if you have a genuine requirement.</strong> This isn't for
+                                    price-checking — kindly avoid test or fake entries.
+                                </p>
+                            </div>
                         </div>
 
                         <div className="space-y-3">
@@ -341,12 +350,14 @@ export default function QuoteModal({
                                 </Field>
                             </div>
                         </div>
-<div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
+
+                        <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
+
                         <button onClick={handleSubmit} disabled={submitting || !turnstileToken}
                             className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition">
                             {submitting ? "Submitting…" : "Submit Requirement →"}
                         </button>
-                        <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are safe and used only for this enquiry.</p>
+                        <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
                     </div>
                 )}
             </div>

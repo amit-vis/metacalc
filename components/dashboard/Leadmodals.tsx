@@ -6,22 +6,113 @@ import { WhatsAppIcon, QrPlaceholder } from "./Icons";
 import { Lead, UNLOCK_AMOUNT, UPI_ID } from "./types";
 
 /* ─── Lead detail (shown after a lead is unlocked) ─── */
-export function LeadDetailModal({ lead, onClose }: { lead: Lead; onClose: () => void }) {
+import { useState } from "react"; // ⚠️ agar already import nahi hai to add kar lena
+import { updateLeadStatus } from "@/lib/api/lead";
+
+// deal status options + seller ko dikhne wali description
+const DEAL_STATUS_OPTIONS = [
+    {
+    value: "PENDING",
+    label: "Pending",
+    desc: "Still in progress — you haven't closed the deal with this buyer yet.",
+    tone: "amber",
+  },
+
+  {
+    value: "SUCCESS",
+    label: "Success",
+    desc: "The buyer made a purchase through you. Deal closed successfully! 🎉",
+    tone: "emerald",
+  },
+  {
+    value: "UNSUCCESS",
+    label: "Unsuccess",
+     desc: "The buyer declined — the deal didn't go through.",
+    tone: "red",
+  }
+
+] as const;
+
+type DealStatusValue = (typeof DEAL_STATUS_OPTIONS)[number]["value"];
+
+// pura string hona zaroori hai warna Tailwind purge kar deta hai
+const toneMap: Record<string, string> = {
+  amber: "bg-amber-500/10 border-amber-500/20 text-amber-300",
+  emerald: "bg-emerald-500/10 border-emerald-500/20 text-emerald-300",
+  red: "bg-red-500/10 border-red-500/20 text-red-300",
+  slate: "bg-slate-500/10 border-slate-500/20 text-slate-300",
+};
+
+export function LeadDetailModal({ lead, onClose, fetchLeads }: { lead: Lead; onClose: () => void; fetchLeads:()=>void }) {
+  // agar backend se existing status aata hai to woh pre-fill ho jayega
+  const [status, setStatus] = useState<DealStatusValue | "">(
+    (lead?.raw.status as DealStatusValue) ?? ""
+  );
+  const [saving, setSaving] = useState(false);
+
+  const selected = DEAL_STATUS_OPTIONS.find((o) => o.value === status);
+
+  async function handleSave() {
+    if (!status) return;
+    setSaving(true);
+    try {
+      // TODO: apna deal-status update API yaha call karo, e.g.
+      await updateLeadStatus({ id: lead.id, status: status });
+      onClose();
+      await fetchLeads();
+    } catch (err) {
+      console.error("Failed to update deal status:", err);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <Modal title="Lead details" onClose={onClose}>
       <div className="space-y-3">
         <DetailRow label="Name" value={lead.name} />
         <DetailRow label="Phone" value={lead.phoneNumber} />
-        <DetailRow label="Requirement" value={lead.requirement} />
-        <DetailRow label="Pincode" value={lead.pincode} />
-        <DetailRow label="City" value={lead.city} />
-        <DetailRow label="State" value={lead.state} />
+        <DetailRow label="Requirement" value={lead.raw?.requirement} />
+        <DetailRow label="Pincode" value={lead.raw.pinCode} />
+        <DetailRow label="City" value={lead.raw.city} />
+        <DetailRow label="State" value={lead.raw.state} />
+        <DetailRow label="details" value={lead.raw.note} />
       </div>
+
+      {/* ─── Deal status ─── */}
+      <div className="mt-5">
+        <label className="block text-[12px] font-medium text-slate-400 mb-1.5">
+          Deal status
+        </label>
+        <select
+          value={status}
+          onChange={(e) => setStatus(e.target.value as DealStatusValue)}
+          className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 outline-none focus:border-orange-500/40 cursor-pointer"
+        >
+          <option value="" disabled>
+            Select status…
+          </option>
+          {DEAL_STATUS_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+
+        {/* select kiye hue status ka description */}
+        {selected && (
+          <div className={`mt-2 rounded-lg border px-3 py-2 text-[12px] ${toneMap[selected.tone]}`}>
+            {selected.desc}
+          </div>
+        )}
+      </div>
+
       <button
-        onClick={onClose}
-        className="mt-5 w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[14px] font-bold"
+        onClick={status ? handleSave : onClose}
+        disabled={saving}
+        className="mt-5 w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[14px] font-bold disabled:opacity-50"
       >
-        Done
+        {saving ? "Saving…" : status ? "Save & Done" : "Done"}
       </button>
     </Modal>
   );

@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { ANGLE_SIZES, UNEQUAL_ANGLE_SIZES, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function AngleClient({ route }: { route: RouteData }) {
   const [kind, setKind] = useState<"equal" | "unequal">("equal");
@@ -54,6 +55,7 @@ export default function AngleClient({ route }: { route: RouteData }) {
           category="Structural"
           inputs={[{ label: "Size", value: size, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
         />
+        <BuyCta requirement={kind === "equal"? "MS Equal Angle (ISA)" : "MS Unequal Angle"}/>
         <Formula title="Angle Weight" formula="W = Unit Weight (kg/m) × Length (m)" vars={[{s:"Ref",d:"IS 808 nominal unit weight"},{s:"Approx.",d:"(A + B − t) × t × 0.00785 kg/m"}]} />
       </div>
 

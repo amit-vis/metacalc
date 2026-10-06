@@ -12,16 +12,13 @@ import { CloseIcon, LockIcon, SearchIcon, UnlockIcon } from "@/components/dashbo
 import { Lead, UNLOCK_AMOUNT, WHATSAPP_NUMBER } from "@/components/dashboard/types";
 import { HeaderDefault } from "../../component/headers";
 import { getUser } from "@/lib/auth/store";
-import { getAllLeads } from "@/lib/api/lead";
+import { createRechaged, getAllLeads } from "@/lib/api/lead";
 import { toRow } from "../../component/toCompo";
 import { Th } from "@/app/admin/(protected)/component/childhelpercomponent/childhelper";
 import { Masked } from "../../component/masked";
-
-// Backend lead → flat row. city/state/pinCode/requirement leadlog pe hote hain,
-// display ke liye pehla (latest) leadlog use kar rahe hain.
+import { PaymentStatusPill } from "../recharge/component/paymentstatus";
 
 export default function DashboardPage() {
-  const [unlockedIds, setUnlockedIds] = useState<Set<string>>(new Set());
   const [freeLeadsLeft, setFreeLeadsLeft] = useState(3); // TODO: real value from backend
 
   // modal state
@@ -65,6 +62,7 @@ export default function DashboardPage() {
 
       const res = await getAllLeads(params);
       const result = res?.result;
+     
       if (result?.data) {
         setLeads(result.data.map(toRow));
         setMeta({
@@ -72,6 +70,7 @@ export default function DashboardPage() {
           page: result.page ?? 1,
           totalPages: result.totalPages ?? 1,
         });
+        setFreeLeadsLeft(result?.freeLeadsLeft)
       }
     } catch (error) {
       console.error("Error fetching leads:", error);
@@ -84,11 +83,10 @@ export default function DashboardPage() {
     fetchLeads();
   }, [fetchLeads]);
 
-  // ─── unlock / modal logic ───
-  const isUnlocked = (id: string) => unlockedIds.has(id);
+
 
   function handleRowClick(lead: Lead) {
-    if (isUnlocked(lead.id)) setDetailLead(lead);
+    if (lead?.recharge?.PaymentStatus === "SUCCESS" || lead?.recharge?.PaymentStatus === "FAILED") setDetailLead(lead);
     else startUnlock(lead);
   }
 
@@ -101,13 +99,22 @@ export default function DashboardPage() {
   }
 }
 
-  function shareOnWhatsApp(lead: Lead) {
+  async function shareOnWhatsApp(lead: Lead) {
     const text =
       `Hi, I've paid ₹${UNLOCK_AMOUNT} to unlock this lead.%0A%0A` +
       `Lead: ${lead.name}%0ALead ID: ${lead.id}%0A%0APlease verify and unlock. Thanks!`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    
+    await createRechaged({
+        paymentType: "RECHARGE",
+        paymentMode: "USER_RECHARGE",
+        paymentMedium: "UPI",
+        amount: "249",
+        leadLogId: lead.id
+      })
     setPayLead(null);
     setPaySent(true);
+    fetchLeads();
   }
 
   return (
@@ -176,7 +183,9 @@ export default function DashboardPage() {
                     <Th>Pincode</Th>
                     <Th>City</Th>
                     <Th>State</Th>
+                    <Th>Payment Status</Th>
                     <Th className="text-right pr-4">Action</Th>
+                    
                   </tr>
                 </thead>
                 <tbody>
@@ -194,20 +203,29 @@ export default function DashboardPage() {
                     </tr>
                   ) : (
                     leads.map((lead) => {
-                      const open = isUnlocked(lead.id);
+                      const open = lead?.recharge?.PaymentStatus === "SUCCESS" || 
+                      lead?.recharge?.PaymentStatus === "FAILED";
+                      const isFailed = lead?.recharge?.PaymentStatus === "FAILED";
                       return (
                         <tr
-                          key={lead.id}
-                          onClick={() => handleRowClick(lead)}
-                          className="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 cursor-pointer transition"
-                        >
+  key={lead.id}
+  onClick={() => handleRowClick(lead)}
+  className={`border-b border-slate-800/60 last:border-0 cursor-pointer transition ${
+    isFailed
+      ? "bg-red-500/5 hover:bg-red-500/10"
+      : "hover:bg-slate-800/30"
+  }`}
+>
                           <td className="px-4 py-3 font-medium text-slate-100">
-                            {lead.name}
+                            {lead?.name}
                           </td>
                           <Masked open={open}>{lead.phoneNumber}</Masked>
-                          <Masked open={open}>{lead.pincode}</Masked>
-                          <Masked open={open}>{lead.city}</Masked>
-                          <Masked open={open}>{lead.state}</Masked>
+                          <Masked open={open}>{lead?.raw.pinCode}</Masked>
+                          <Masked open={open}>{lead.raw.city}</Masked>
+                          <Masked open={open}>{lead.raw.state}</Masked>
+                          <td className="px-4 py-3">
+  <PaymentStatusPill status={lead?.recharge?.PaymentStatus} />
+</td>
                           <td className="px-4 py-3 text-right">
                             <span
                               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold ${
@@ -256,20 +274,29 @@ export default function DashboardPage() {
 
       {/* ─── modals ─── */}
       {detailLead && (
-        <LeadDetailModal lead={detailLead} onClose={() => setDetailLead(null)} />
+        <LeadDetailModal lead={detailLead} fetchLeads={fetchLeads} onClose={() => setDetailLead(null)} />
       )}
 
       {freeModal && (
          <FreeUnlockModal
     left={freeModal.left}
     onClose={() => setFreeModal(null)}      // ✅ band kiya → data masked hi rahega
-    onViewLead={() => {
+    onViewLead={async () => {
       const lead = freeModal.lead;
       // ✅ ab unlock karo
-      setUnlockedIds((s) => new Set(s).add(lead.id));
-      setFreeLeadsLeft(freeModal.left);     // ✅ free count ab consume hua
+      await createRechaged({
+        paymentType: "FREE",
+        paymentMode: "FREE_CREDIT",
+        paymentMedium: "SYSTEM",
+        PaymentStatus: "SUCCESS",
+        amount: "0",
+        leadLogId: lead.id
+      });
+
+     // ✅ free count ab consume hua
       setFreeModal(null);
       setDetailLead(lead);
+      fetchLeads();
     }}
         />
       )}
@@ -286,9 +313,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-/* ─── helpers ─── */
-
-
-
-
