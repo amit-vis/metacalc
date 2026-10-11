@@ -3,6 +3,7 @@ import React, { useState, useMemo } from "react";
 import { RouteData } from "@/lib/data";
 import { ALL_SECTIONS, ALL_CATEGORIES, CATEGORY_INFO, SectionCategory, SteelSection } from "@/lib/Is808data";
 import { Breadcrumb, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function IS808Client({ route }: { route: RouteData }) {
   const [category, setCategory] = useState<SectionCategory | "ALL">("ALL");
@@ -99,6 +100,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
           Showing {filtered.length} of {ALL_SECTIONS.length} sections • Source: IS 808:1989 / SP 6(1) section tables (BIS); IS 808:2021 (fourth revision) is the current edition. Angle properties (I, Z, r, r min, Cz) are calculated from leg size and thickness (±3%). ⚠ = value corrected or still to be verified — hover for details. Always confirm design values from the printed standard.
         </p>
       </div>
+        <BuyCta requirement="Other / Custom Requirement"/>
 
       <AD position="Below IS808 Table" size="incontent" />
 

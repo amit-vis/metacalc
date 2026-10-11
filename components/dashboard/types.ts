@@ -1,19 +1,22 @@
 // components/dashboard/types.ts
 
 export type Lead = {
-  id: string;
-  name: string;           // flat
-  phoneNumber: string;    // flat
+  id: string;             // assignment id (recharge/status isi pe bhejna)
+  name: string;
+  phoneNumber: string;
   emailId?: string | null;
   requirement: string;
   pinCode: string;
   city: string;
   state: string;
-  recharge?: any | null;
-  raw: any | null
+  status?: string;        // deal status (LeadLog se)
+  note?: string | null;   // assignment note
+  isPaid: boolean;        // 🔑 masking isi pe
+  recharge?: any | null;  // payment record (pill + FAILED highlight ke liye)
+  raw: any | null;
 };
 
-/* ─── config placeholders — fill with your real values ─── */
+/* ─── config — apni real values daal ─── */
 export const UNLOCK_AMOUNT = 249;
-export const UPI_ID = "metacalc@upi";            // TODO: your UPI id
-export const WHATSAPP_NUMBER = "919999999999";   // TODO: country code + number, no "+"
+export const UPI_ID = "metacalc@upi";            // TODO
+export const WHATSAPP_NUMBER = "919999999999";   // TODO (country code + number, no "+")

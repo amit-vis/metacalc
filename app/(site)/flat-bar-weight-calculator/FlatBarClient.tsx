@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function FlatBarClient({ route }: { route: RouteData }) {
   const [w, setW] = useState("50"); 
@@ -50,6 +51,8 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
           inputs={[{ label: "Width", value: w, unit: "mm" }, { label: "Thickness", value: t, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
         />
         <Formula title="Flat Bar Formula" formula="W = Width × Thickness × Length × ρ" vars={[{s:"W",d:"Width"},{s:"T",d:"Thickness"},{s:"L",d:"Length"},{s:"ρ",d:"Density"}]} />
+        <BuyCta requirement="SS Flat Bar"/>
+      
       </div>
 
       <AD position="Below FlatBar Calculator" size="incontent" />

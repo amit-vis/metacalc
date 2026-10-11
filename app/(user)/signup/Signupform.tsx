@@ -164,7 +164,7 @@ export default function SignUpForm() {
       // TODO: yahan apna signup API call lagao, `payload` mein saara form data hai.
    
       await createUser(payload);
-      await sendOtp({ phoneNumber: payload.userMobileNumber, turnstileToken: payload.turnstileToken });
+      await sendOtp({ phoneNumber: payload.userMobileNumber, turnstileToken: payload.turnstileToken, isResend: false });
 
       savePending({ identifier: payload.userMobileNumber, type: "phone", flow: "signup" });
       router.push("/verify-otp");

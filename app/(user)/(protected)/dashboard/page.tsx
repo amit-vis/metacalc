@@ -19,7 +19,8 @@ import { Masked } from "../../component/masked";
 import { PaymentStatusPill } from "../recharge/component/paymentstatus";
 
 export default function DashboardPage() {
-  const [freeLeadsLeft, setFreeLeadsLeft] = useState(3); // TODO: real value from backend
+  // null = backend se value abhi aayi nahi (tab tak unlock rok ke rakho)
+  const [freeLeadsLeft, setFreeLeadsLeft] = useState<number | null>(null);
 
   // modal state
   const [detailLead, setDetailLead] = useState<Lead | null>(null);
@@ -30,11 +31,11 @@ export default function DashboardPage() {
   const [user, setUser] = useState<any>(null);
 
   // data
-  const [leads, setLeads] = useState<(Lead & { raw?: any })[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(false);
   const [meta, setMeta] = useState({ total: 0, page: 1, totalPages: 1 });
 
-  // ─── single search + sort + page ───
+  // search + sort + page
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sortBy, setSortBy] = useState<"latest" | "oldest">("latest");
@@ -45,11 +46,11 @@ export default function DashboardPage() {
     setUser(getUser());
   }, []);
 
-  // debounce: typing rukne ke 400ms baad hi fetch
+  // debounce search
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(search);
-      setPage(1); // naya search => page 1
+      setPage(1);
     }, 400);
     return () => clearTimeout(t);
   }, [search]);
@@ -62,7 +63,7 @@ export default function DashboardPage() {
 
       const res = await getAllLeads(params);
       const result = res?.result;
-     
+
       if (result?.data) {
         setLeads(result.data.map(toRow));
         setMeta({
@@ -70,7 +71,7 @@ export default function DashboardPage() {
           page: result.page ?? 1,
           totalPages: result.totalPages ?? 1,
         });
-        setFreeLeadsLeft(result?.freeLeadsLeft)
+        setFreeLeadsLeft(result?.freeLeadsLeft ?? 0);
       }
     } catch (error) {
       console.error("Error fetching leads:", error);
@@ -82,40 +83,50 @@ export default function DashboardPage() {
   useEffect(() => {
     fetchLeads();
   }, [fetchLeads]);
-
-
+  // status CLOSE/SUCCESS = deal finalize ho chuki → unpaid user ko lock
+  const FROZEN_STATUSES = ["CLOSE", "SUCCESS"];
+  function isLeadFrozen(lead: Lead) {
+    return FROZEN_STATUSES.includes((lead.status ?? "").toUpperCase());
+  }
 
   function handleRowClick(lead: Lead) {
-    if (lead?.recharge?.PaymentStatus === "SUCCESS" || lead?.recharge?.PaymentStatus === "FAILED") setDetailLead(lead);
-    else startUnlock(lead);
+    if (lead.isPaid) {
+      setDetailLead(lead);
+      return;
+    }
+    // paid nahi hai + deal close/success → frozen, na unlock na payment
+    if (isLeadFrozen(lead)) return;
+    startUnlock(lead);
   }
 
- function startUnlock(lead: Lead) {
-  if (freeLeadsLeft > 0) {
-    // abhi sirf modal dikhao — unmask / count-decrement yahan NAHI
-    setFreeModal({ lead, left: freeLeadsLeft - 1 });
-  } else {
-    setPayLead(lead);
+  function startUnlock(lead: Lead) {
+    if (freeLeadsLeft === null) return; // value aayi nahi, ruk ja
+    if (freeLeadsLeft > 0) {
+      setFreeModal({ lead, left: freeLeadsLeft - 1 });
+    } else {
+      setPayLead(lead);
+    }
   }
-}
 
   async function shareOnWhatsApp(lead: Lead) {
     const text =
       `Hi, I've paid ₹${UNLOCK_AMOUNT} to unlock this lead.%0A%0A` +
       `Lead: ${lead.name}%0ALead ID: ${lead.id}%0A%0APlease verify and unlock. Thanks!`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-    
+
     await createRechaged({
-        paymentType: "RECHARGE",
-        paymentMode: "USER_RECHARGE",
-        paymentMedium: "UPI",
-        amount: "249",
-        leadLogId: lead.id
-      })
+      paymentType: "RECHARGE",
+      paymentMode: "USER_RECHARGE",
+      paymentMedium: "UPI",
+      amount: String(UNLOCK_AMOUNT),
+      leadLogId: lead.id, // 🔑 assignment id — PENDING banega, isPaid false hi rahega
+    });
     setPayLead(null);
     setPaySent(true);
     fetchLeads();
   }
+
+  const showFreeBanner = freeLeadsLeft !== null && freeLeadsLeft > 0;
 
   return (
     <div className="flex h-screen bg-slate-950 text-slate-100">
@@ -125,18 +136,17 @@ export default function DashboardPage() {
         <h1 className="text-[15px] ml-5 font-bold text-slate-100">Leads</h1>
 
         <main className="flex-1 overflow-auto p-4 sm:p-6">
-          {freeLeadsLeft > 0 && (
+          {showFreeBanner && (
             <div className="mb-4 flex items-center gap-2 rounded-lg bg-orange-500/10 border border-orange-500/20 px-3 py-2">
               <span className="text-orange-400">🎁</span>
               <p className="text-[13px] text-orange-200/90">
                 You have <strong>{freeLeadsLeft}</strong> free{" "}
-                {freeLeadsLeft === 1 ? "unlock" : "unlocks"} left. After that, each
-                lead unlocks for ₹{UNLOCK_AMOUNT}.
+                {freeLeadsLeft === 1 ? "unlock" : "unlocks"} left. After that, each lead unlocks for ₹{UNLOCK_AMOUNT}.
               </p>
             </div>
           )}
 
-          {/* ─── Search + Sort ─── */}
+          {/* Search + Sort */}
           <div className="mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div className="relative flex-1">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
@@ -172,7 +182,7 @@ export default function DashboardPage() {
             </select>
           </div>
 
-          {/* ─── Table ─── */}
+          {/* Table */}
           <div className="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-[13px]">
@@ -185,58 +195,55 @@ export default function DashboardPage() {
                     <Th>State</Th>
                     <Th>Payment Status</Th>
                     <Th className="text-right pr-4">Action</Th>
-                    
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                      <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
                         Loading leads…
                       </td>
                     </tr>
                   ) : leads.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                      <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
                         No leads found.
                       </td>
                     </tr>
                   ) : (
                     leads.map((lead) => {
-                      const open = lead?.recharge?.PaymentStatus === "SUCCESS" || 
-                      lead?.recharge?.PaymentStatus === "FAILED";
+                      const open = lead.isPaid === true;        // paid = unlocked
+                      const frozen = !open && isLeadFrozen(lead); // unpaid + closed/success = locked out
                       const isFailed = lead?.recharge?.PaymentStatus === "FAILED";
                       return (
                         <tr
-  key={lead.id}
-  onClick={() => handleRowClick(lead)}
-  className={`border-b border-slate-800/60 last:border-0 cursor-pointer transition ${
-    isFailed
-      ? "bg-red-500/5 hover:bg-red-500/10"
-      : "hover:bg-slate-800/30"
-  }`}
->
-                          <td className="px-4 py-3 font-medium text-slate-100">
-                            {lead?.name}
-                          </td>
+                          key={lead.id}
+                          onClick={() => handleRowClick(lead)}
+                          className={`border-b border-slate-800/60 last:border-0 transition ${frozen ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
+                            } ${isFailed ? "bg-red-500/5 hover:bg-red-500/10" : "hover:bg-slate-800/30"}`}
+                        >
+                          <td className="px-4 py-3 font-medium text-slate-100">{lead?.name}</td>
                           <Masked open={open}>{lead.phoneNumber}</Masked>
-                          <Masked open={open}>{lead?.raw.pinCode}</Masked>
-                          <Masked open={open}>{lead.raw.city}</Masked>
-                          <Masked open={open}>{lead.raw.state}</Masked>
+                          <Masked open={open}>{lead.pinCode}</Masked>
+                          <Masked open={open}>{lead.city}</Masked>
+                          <Masked open={open}>{lead.state}</Masked>
                           <td className="px-4 py-3">
-  <PaymentStatusPill status={lead?.recharge?.PaymentStatus} />
-</td>
+                            <PaymentStatusPill status={lead?.recharge?.PaymentStatus} />
+                          </td>
                           <td className="px-4 py-3 text-right">
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold ${
-                                open
-                                  ? "bg-emerald-500/10 text-emerald-400"
-                                  : "bg-orange-500/10 text-orange-400"
-                              }`}
-                            >
-                              {open ? <UnlockIcon /> : <LockIcon />}
-                              {open ? "View" : "Unlock"}
-                            </span>
+                            {open ? (
+                              <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold bg-emerald-500/10 text-emerald-400">
+                                <UnlockIcon /> View
+                              </span>
+                            ) : frozen ? (
+                              <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold bg-slate-500/10 text-slate-400">
+                                <LockIcon /> Closed
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-semibold bg-orange-500/10 text-orange-400">
+                                <LockIcon /> Unlock
+                              </span>
+                            )}
                           </td>
                         </tr>
                       );
@@ -247,7 +254,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* ─── Pagination ─── */}
+          {/* Pagination */}
           <div className="mt-3 flex items-center justify-between">
             <p className="text-[12px] text-slate-500">
               {meta.total} total · Page {meta.page} of {meta.totalPages}
@@ -272,41 +279,34 @@ export default function DashboardPage() {
         </main>
       </div>
 
-      {/* ─── modals ─── */}
+      {/* modals */}
       {detailLead && (
-        <LeadDetailModal lead={detailLead} fetchLeads={fetchLeads} onClose={() => setDetailLead(null)} />
+        <LeadDetailModal lead={detailLead} onClose={() => setDetailLead(null)} />
       )}
 
       {freeModal && (
-         <FreeUnlockModal
-    left={freeModal.left}
-    onClose={() => setFreeModal(null)}      // ✅ band kiya → data masked hi rahega
-    onViewLead={async () => {
-      const lead = freeModal.lead;
-      // ✅ ab unlock karo
-      await createRechaged({
-        paymentType: "FREE",
-        paymentMode: "FREE_CREDIT",
-        paymentMedium: "SYSTEM",
-        PaymentStatus: "SUCCESS",
-        amount: "0",
-        leadLogId: lead.id
-      });
-
-     // ✅ free count ab consume hua
-      setFreeModal(null);
-      setDetailLead(lead);
-      fetchLeads();
-    }}
+        <FreeUnlockModal
+          left={freeModal.left}
+          onClose={() => setFreeModal(null)}
+          onViewLead={async () => {
+            const lead = freeModal.lead;
+            await createRechaged({
+              paymentType: "FREE",
+              paymentMode: "FREE_CREDIT",
+              paymentMedium: "SYSTEM",
+              PaymentStatus: "SUCCESS", // 🔑 backend rechargeLogs isPaid=true karega
+              amount: "0",
+              leadLogId: lead.id, // assignment id
+            });
+            setFreeModal(null);
+            setDetailLead(lead);
+            fetchLeads();
+          }}
         />
       )}
 
       {payLead && (
-        <PaymentModal
-          lead={payLead}
-          onConfirm={shareOnWhatsApp}
-          onClose={() => setPayLead(null)}
-        />
+        <PaymentModal lead={payLead} onConfirm={shareOnWhatsApp} onClose={() => setPayLead(null)} />
       )}
 
       {paySent && <PaymentSentModal onClose={() => setPaySent(false)} />}

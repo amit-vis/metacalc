@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData, IS1239_PIPES, rhsAreaMm2, rhsKgPerM } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function PipeClient({ route }: { route: RouteData }) {
   const [od, setOd] = useState("60.3"); 
@@ -90,6 +91,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
         
         <Formula title="Pipe Weight Formula" formula={shape==="round"?"W = π/4 × (OD² − ID²) × L × ρ":(sharp?"W = [W×H − (W−2t)(H−2t)] × L × ρ":"W = {[W×H − (W−2t)(H−2t)] − 3(4−π)t²} × L × ρ")}
           vars={[{s:"OD",d:"Outer Diameter"},{s:"ID",d:"Inner Diameter"},{s:"L",d:"Length in meters"},{s:"ρ",d:"Material Density in kg/m³"}]} />
+           <BuyCta requirement="MS Round Pipe (IS 1239)"/>
       </div>
 
       <AD position="Below Pipe Calculator" size="incontent" />

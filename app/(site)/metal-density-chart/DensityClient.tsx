@@ -2,6 +2,7 @@
 import React from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function DensityClient({ route }: { route: RouteData }) {
   return (
@@ -35,7 +36,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
           </tbody>
         </table>
       </div>
-
+ <BuyCta requirement="Other / Custom Requirement"/>
       <AD position="Below Density Chart" size="incontent" />
 
       {/* ── SEO BLOCK 1: Understanding density ── */}

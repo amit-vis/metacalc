@@ -32,7 +32,7 @@ export const identifierBody = (p: { type: "phone" | "email"; value: string }): R
 /* ---------- API calls ---------- */
 
 // Direct to Express
-export async function sendOtp(body: Record<string, string>) {
+export async function sendOtp(body: any) {
   try {
     await axiosInstance.post("/user/send-otp", body);
   } catch (err) {

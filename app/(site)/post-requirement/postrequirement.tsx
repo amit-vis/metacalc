@@ -5,7 +5,7 @@ import { useEnquiry } from "@/components/Enquirycontext"; // path adjust
 
 const HOW_IT_WORKS = [
   { step: 1, title: "Tell us what you need", desc: "Share your requirement — material, grade, quantity and delivery location. It takes a minute and is completely free." },
-  { step: 2, title: "We verify and call you", desc: "Our team reviews your requirement and calls you, usually within 2 business hours, to confirm the details." },
+{ step: 2, title: "We verify and call you", desc: "Our team reviews your requirement and calls you — usually within 2 hours during our working hours (10 AM – 7 PM, all days) — to confirm the details." },
   { step: 3, title: "Get connected to sellers", desc: "We pass your requirement to up to 3 genuine, verified sellers. They reach out with offers, and you choose the deal that suits you best." },
 ];
 
@@ -19,10 +19,11 @@ const FAQS = [
   { q: "Do you charge buyers anything?", a: "No. Posting a requirement and getting connected to sellers is completely free for buyers, at every stage." },
   { q: "Do you sell steel or metal yourself?", a: "No. We are only a connector. We connect genuine buyers with trusted, verified sellers." },
   { q: "How many sellers will contact me?", a: "A maximum of 3 verified sellers per requirement, so you get competing offers while it stays fair for sellers." },
-  { q: "How soon will I hear from you?", a: "Our team usually calls to confirm your requirement within 2 business hours, then keeps you updated at every stage." },
+{ q: "How soon will I hear from you?", a: "We call between 10 AM and 7 PM, any day. If you post during these hours we usually call within 2 hours to confirm; if you post later in the evening or at night, you'll get a call the next morning." },
   { q: "How long does it take to find a seller?", a: "In these early days, sourcing the right seller for your exact requirement can take up to 48 hours. We prioritise the right match over a quick random one." },
   { q: "Can I fill the form just to check the price?", a: "Please don't. The form is for genuine buying requirements only. For current rates, use our calculators and reference charts." },
   { q: "Who sees my contact details?", a: "Only the verified sellers we match you to (maximum 3). We never sell your data or share it with anyone else." },
+  { q: "Which products and locations do you cover?", a: "We cover the full range — plates & sheets, beams, channels, angles, bars, TMT, pipes & tubes, hollow sections, fasteners and non-ferrous metals (aluminium, copper, brass). Delivery is available across India; your matched sellers confirm serviceability for your exact pincode." },
 ];
 
 export default function PostRequirementPage() {
@@ -50,6 +51,15 @@ export default function PostRequirementPage() {
       >
         📦 Post Your Requirement
       </button>
+      {/* coverage strip */}
+<div className="flex flex-wrap items-center gap-2 mt-4 text-[12px] text-slate-400">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111827] border border-slate-800">
+    📍 <strong className="text-slate-300">Pan-India</strong> delivery
+  </span>
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111827] border border-slate-800">
+    🏗️ Plates, Beams, Channels, Angles, Bars, TMT, Pipes, Hollow Sections, Fasteners & Non-Ferrous
+  </span>
+</div>
 
       {/* how it works */}
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 mt-8">

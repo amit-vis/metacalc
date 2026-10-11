@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { RouteData, IS1239_PIPES, IS1239_NOTE } from "@/lib/data";
 import { Breadcrumb, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 // ── Comprehensive pipe data: NB, OD, Schedules with wall thickness ──
 const PIPE_DATA = [
@@ -184,7 +185,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             : "ASME B36.10 dimensions; weight calculated at 7850 kg/m³. SCH 10 small-bore values follow B36.19 (10S)."}
         </p>
       </div>
-
+ <BuyCta requirement="Other / Custom Requirement"/>
       <AD position="Below Pipe Chart" size="incontent" />
 
       {/* ── SEO BLOCK 1: About pipe weight chart ── */}

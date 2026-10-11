@@ -24,10 +24,18 @@ export function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function Badge({ children, tone }: { children: React.ReactNode; tone: "emerald" | "amber" }) {
+export function Badge({
+  children,
+  tone,
+}: {
+  children: React.ReactNode;
+  tone: "emerald" | "amber" | "slate";
+}) {
   const cls =
     tone === "emerald"
       ? "bg-emerald-500/10 text-emerald-400"
+      : tone === "slate"
+      ? "bg-slate-500/10 text-slate-300"
       : "bg-amber-500/10 text-amber-400";
   return (
     <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold ${cls}`}>

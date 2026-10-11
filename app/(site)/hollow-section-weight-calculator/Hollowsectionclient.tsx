@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData, rhsAreaMm2, rhsKgPerM } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 type HollowShape = "rectangular" | "square" | "circular";
 
@@ -139,6 +140,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             : [{ s: "W", d: "Width" }, { s: "H", d: "Height (= Width for SHS)" }, { s: "t", d: "Wall Thickness" }, ...(sharp ? [] : [{ s: "k", d: "3 (t≤6), 4 (t≤10), 5 (t>10) — corner radius allowance" }]), { s: "L", d: "Length in meters" }, { s: "ρ", d: "Density in kg/m³" }]
           }
         />
+        <BuyCta requirement="Square Hollow (SHS)"/>
       </div>
 
       <AD position="Below Hollow Section Calculator" size="incontent" />

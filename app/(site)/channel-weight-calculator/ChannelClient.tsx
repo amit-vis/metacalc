@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { CHANNEL_SIZES, MC_CHANNEL_SIZES, CHANNEL_NOTE, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function ChannelClient({ route }: { route: RouteData }) {
   const [series, setSeries] = useState<"ISMC" | "MC">("ISMC");
@@ -62,6 +63,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           category="Structural"
           inputs={[{ label: "Size", value: size, unit: "" }, { label: "Length", value: len, unit: "mm" }]}
         />
+        <BuyCta requirement="ISMC — Medium Channel "/>
       </div>
 
       <AD position="Below Channel" size="incontent" />

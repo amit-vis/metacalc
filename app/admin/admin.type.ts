@@ -1,20 +1,27 @@
+export type Assignment = {
+  id: string;
+  userId: string;
+  user?: { id: string; userName?: string | null } | null;
+  status?: string;            // 🔑 ye add karo (DealStatus)
+  addressId: string | null;
+  useraddress?: AddressOption | null;
+  note: string | null;
+  isVerified: boolean;
+  isPaid: boolean;
+  paidAt: string | null;
+  recharge?: any;
+};
+
 export type LeadLog = {
   id: string;
-  userId: string | null;
-  isVerified: boolean;
-  note: string | null;
   requirement: string;
   status: string;
   city: string;
   state: string;
   pinCode: string;
   createdAt: string;
-  recharge?: any;
-  user?: { id: string; userName?: string } | null;
-   addressId?: string | null;                 // NEW
-  useraddress?: AddressOption | null; 
-  leadRow: LeadRow;
-  lead: any | null
+  lead: LeadRow;
+  assignments: Assignment[];   // 🔑 ye line honi chahiye
 };
 
 export type AddressOption = {

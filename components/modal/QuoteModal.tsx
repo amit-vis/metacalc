@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import SearchableSelect, { OptionGroup } from "./SearchableSelect";
 import Script from "next/script";
+import { sendOTPLead, verifyOtpLead } from "@/lib/api/lead"; // apne exact path se
 
 export type ExistingUser = { name: string; phone: string };
 export type QuoteFormData = {
@@ -159,29 +160,27 @@ export default function QuoteModal({
     const [turnstileToken, setTurnstileToken] = useState("");
     const turnstileRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<string | null>(null);
+    // ─── OTP flow ───
+const [otpSent, setOtpSent] = useState(false);
+const [otp, setOtp] = useState("");
+const [phoneVerified, setPhoneVerified] = useState(false);
+const [otpSending, setOtpSending] = useState(false);
+const [otpVerifying, setOtpVerifying] = useState(false);
+const [otpError, setOtpError] = useState("");
 
     // known existing user → prefill + lock
-    useEffect(() => {
-        if (existingUser) {
-            setName(existingUser.name);
-            setPhone(existingUser.phone);
-            setLocked(true);
-        }
-    }, [existingUser]);
+ useEffect(() => {
+  if (existingUser) {
+    setName(existingUser.name);
+    setPhone(existingUser.phone);
+    setLocked(true);
+    setPhoneVerified(true);   // 🔑 existing user ka phone already verified
+  }
+}, [existingUser]);
 
     useEffect(() => {
         if (open && defaultRequirement) setRequirement(defaultRequirement);
     }, [open, defaultRequirement]);
-
-    // phone 10 digit hote hi existing user check (dynamic case)
-    const handlePhoneBlur = useCallback(async () => {
-        if (!onCheckUser || locked) return;
-        const clean = phone.replace(/\D/g, "");
-        if (clean.length === 10) {
-            const found = await onCheckUser(clean);
-            if (found) { setName(found.name); setPhone(found.phone); setLocked(true); }
-        }
-    }, [phone, onCheckUser, locked]);
 
     useEffect(() => {
         if (!open) return;
@@ -211,6 +210,57 @@ export default function QuoteModal({
             setTurnstileToken("");
         };
     }, [open]);
+
+    function handlePhoneChange(val: string) {
+  const clean = val.replace(/\D/g, "").slice(0, 10);
+  setPhone(clean);
+  // phone badla → sab reset
+  if (phoneVerified || otpSent) {
+    setPhoneVerified(false);
+    setOtpSent(false);
+    setOtp("");
+    setOtpError("");
+  }
+}
+
+const cleanPhoneNow = phone.replace(/\D/g, "");
+
+async function handleSendOtp() {
+  if (cleanPhoneNow.length !== 10) return;
+  setOtpSending(true);
+  setOtpError("");
+  try {
+    const res = await sendOTPLead(cleanPhoneNow);
+    if (res?.data?.success ?? res?.status === 200) {
+      setOtpSent(true);
+    } else {
+      setOtpError(res?.data?.message ?? "Failed to send OTP");
+    }
+  } catch (e: any) {
+    setOtpError(e?.response?.data?.message ?? "Failed to send OTP");
+  } finally {
+    setOtpSending(false);
+  }
+}
+
+async function handleVerifyOtp() {
+  if (otp.length !== 6) return;
+  setOtpVerifying(true);
+  setOtpError("");
+  try {
+    const res = await verifyOtpLead({ phone: cleanPhoneNow, otp });
+    if (res?.data?.success ?? res?.status === 200) {
+      setPhoneVerified(true);
+      setOtpSent(false); // input hata do, ab verified
+    } else {
+      setOtpError(res?.data?.message ?? "Wrong OTP");
+    }
+  } catch (e: any) {
+    setOtpError(e?.response?.data?.message ?? "Wrong OTP");
+  } finally {
+    setOtpVerifying(false);
+  }
+}
 
     // pincode → city/state auto-fill (non-editable)
     useEffect(() => {
@@ -246,8 +296,10 @@ export default function QuoteModal({
 
     const handleSubmit = async () => {
         setTouched(true);
-        if (!isValid) return;
-        if (!turnstileToken) return;
+  if (!isValid) return;
+  if (!phoneVerified) return;      // 🔑 verified bina submit nahi
+  if (!turnstileToken) return;
+  setSubmitting(true);
         setSubmitting(true);
         try {
             await onSubmit({ name: name.trim(), phoneNumber: cleanPhone, requirement, pinCode: pincode.replace(/\D/g, ""), city, state, turnstileToken });
@@ -255,15 +307,28 @@ export default function QuoteModal({
         } finally { setSubmitting(false); }
     };
 
-    const close = () => {
-        onClose();
-        setTimeout(() => {
-            setSubmitted(false); setTouched(false);
-            if (!existingUser) { setName(""); setPhone(""); setLocked(false); }
-            setRequirement(defaultRequirement || "");
-            setPincode(""); setCity(""); setState(""); setPinError("");
-        }, 200);
-    };
+  const close = () => {
+  onClose();
+  setTimeout(() => {
+    setSubmitted(false);
+    setTouched(false);
+    if (!existingUser) {
+      setName("");
+      setPhone("");
+      setLocked(false);
+      setPhoneVerified(false);   // 🔑
+    }
+    // OTP reset
+    setOtpSent(false);
+    setOtp("");
+    setOtpError("");
+    setRequirement(defaultRequirement || "");
+    setPincode("");
+    setCity("");
+    setState("");
+    setPinError("");
+  }, 200);
+};
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -285,7 +350,7 @@ export default function QuoteModal({
                         <div className="text-4xl mb-3">✅</div>
                         <h4 className="text-slate-100 font-bold text-[16px] mb-1">Request Submitted!</h4>
                         <p className="text-slate-400 text-[13px]">
-                            Our team will call you within 2 business hours to confirm your requirement and connect you with verified sellers.
+    Our team will call you within 2 hours (we call between 10 AM and 7 PM, any day) to confirm your requirement and connect you with verified sellers.
                         </p>
                         <button onClick={close} className="mt-5 px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[13px] font-bold">Done</button>
                     </div>
@@ -296,7 +361,7 @@ export default function QuoteModal({
                             <span className="text-orange-400 text-[14px]">📋</span>
                             <div className="text-orange-200/80 text-[12px] leading-relaxed">
                                 <p className="mb-1 font-semibold text-orange-200">
-                                    ✓ Free for buyers · ✓ Up to 3 verified sellers · ✓ We call within 2 business hours
+                                    ✓ Free for buyers · ✓ Up to 3 verified sellers · ✓ We call within 2 hrs (10 AM–7 PM)
                                 </p>
                                 <p>
                                     Please submit <strong>only if you have a genuine requirement.</strong> This isn't for
@@ -313,12 +378,61 @@ export default function QuoteModal({
                             </Field>
 
                             <Field label="Phone Number" locked={locked}>
-                                <input value={phone} inputMode="numeric" readOnly={locked}
-                                    onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                                    onBlur={handlePhoneBlur} placeholder="10-digit mobile number"
-                                    className={inputCls(touched && errs.phone, locked)} />
-                                {touched && errs.phone && <Err>Enter a valid 10-digit number</Err>}
-                            </Field>
+  <div className="flex gap-2">
+    <input
+      value={phone}
+      inputMode="numeric"
+      readOnly={locked || phoneVerified}
+      onChange={(e) => handlePhoneChange(e.target.value)}
+      placeholder="10-digit mobile number"
+      className={inputCls(touched && errs.phone, locked || phoneVerified)}
+    />
+    {!locked && !phoneVerified && (
+      <button
+        type="button"
+        onClick={handleSendOtp}
+        disabled={cleanPhoneNow.length !== 10 || otpSending}
+        className="shrink-0 px-3 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
+      >
+        {otpSending ? "Sending…" : otpSent ? "Resend" : "Send OTP"}
+      </button>
+    )}
+    {phoneVerified && (
+      <span className="shrink-0 flex items-center gap-1 px-2 text-emerald-400 text-[12px] font-semibold">
+        ✓ Verified
+      </span>
+    )}
+  </div>
+  {touched && errs.phone && <Err>Enter a valid 10-digit number</Err>}
+
+  {/* OTP input — tab dikhega jab OTP bheja ho aur verified na ho */}
+  {otpSent && !phoneVerified && (
+    <div className="mt-2 flex gap-2">
+      <input
+        value={otp}
+        inputMode="numeric"
+        onChange={(e) => {
+          setOtp(e.target.value.replace(/\D/g, "").slice(0, 6));
+          setOtpError("");
+        }}
+        placeholder="Enter 6-digit OTP"
+        className={inputCls(false, false)}
+      />
+      <button
+        type="button"
+        onClick={handleVerifyOtp}
+        disabled={otp.length !== 6 || otpVerifying}
+        className="shrink-0 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
+      >
+        {otpVerifying ? "Verifying…" : "Verify"}
+      </button>
+    </div>
+  )}
+  {otpError && <Err>{otpError}</Err>}
+  {otpSent && !phoneVerified && !otpError && (
+    <p className="text-slate-500 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
+  )}
+</Field>
 
                             <SearchableSelect
                                 label="Requirement"
@@ -353,10 +467,13 @@ export default function QuoteModal({
 
                         <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
 
-                        <button onClick={handleSubmit} disabled={submitting || !turnstileToken}
-                            className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition">
-                            {submitting ? "Submitting…" : "Submit Requirement →"}
-                        </button>
+                       <button
+  onClick={handleSubmit}
+  disabled={submitting || !turnstileToken || !phoneVerified}
+  className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition"
+>
+  {submitting ? "Submitting…" : !phoneVerified ? "Verify phone to submit" : "Submit Requirement →"}
+</button>
                         <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
                     </div>
                 )}

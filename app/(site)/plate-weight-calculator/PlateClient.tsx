@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function PlateClient({ route }: { route: RouteData }) {
   // ── NEW: Shape toggle ──
@@ -110,6 +111,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
             : [{s:"L",d:"Length"},{s:"W",d:"Width"},{s:"T",d:"Thickness"},{s:"ρ",d:"Density"}]
           }
         />
+        <BuyCta requirement="MS Plate (IS 2062)"/>
       </div>
 
       <AD position="Below Plate Calculator" size="incontent" />

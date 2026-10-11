@@ -1,12 +1,33 @@
-"use client"
-import { useState } from "react";
-import { LeadLog, LeadRow, UserOption } from "../../admin.type";
+"use client";
+import { useMemo, useState } from "react";
+import { UserOption, LeadLog, Assignment } from "../../admin.type";
 import { updateLeadLog } from "@/lib/api/lead";
 import { CloseIcon } from "@/components/dashboard/Icons";
 import { fmtDate } from "../../service/adminservice";
 import { AddressSelect } from "./adminsellerAddress";
 import { Badge, Row, Section } from "./childhelpercomponent/childhelper";
 import { UserSearchSelect } from "./userselect";
+
+const MAX_SELLERS = 3;
+
+// backend se aane wali shape (admin view)
+
+
+type NewRow = {
+  key: string;
+  user: UserOption | null;
+  addressId: string | null;
+  note: string;
+  isVerified: boolean;
+};
+
+const emptyRow = (): NewRow => ({
+  key: crypto.randomUUID(),
+  user: null,
+  addressId: null,
+  note: "",
+  isVerified: false,
+});
 
 export function LeadDetailDrawer({
   lead,
@@ -17,50 +38,86 @@ export function LeadDetailDrawer({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const log = lead;
-
-  // "assign button" tabhi dikhega jab: (userId assign nahi YA verify nahi) AUR note empty
-  const needsAction =
-    !!log && (!log.userId || !log.isVerified) && !log.note?.trim();
+  const existing = lead.assignments ?? [];
+  const existingUserIds = useMemo(() => new Set(existing.map((a) => a.userId)), [existing]);
+  const remaining = Math.max(0, MAX_SELLERS - existing.length);
 
   const [editing, setEditing] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<UserOption | null>(
-    log?.user ? { id: log.user.id, userName: log.user.userName } : null
-  );
-  const [isVerified, setIsVerified] = useState<boolean>(log?.isVerified ?? false);
-  const [note, setNote] = useState<string>(log?.note ?? "");
   const [saving, setSaving] = useState(false);
-  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
-  log?.addressId ?? null
-);
+  const [error, setError] = useState<string | null>(null);
+  const [rows, setRows] = useState<NewRow[]>(remaining > 0 ? [emptyRow()] : []);
+
+  const canAdd = existing.length + rows.length < MAX_SELLERS;
+
+  function updateRow(key: string, patch: Partial<NewRow>) {
+    setRows((prev) => prev.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+  }
+  function addRow() {
+    if (!canAdd) return;
+    setRows((prev) => [...prev, emptyRow()]);
+  }
+  function removeRow(key: string) {
+    setRows((prev) => prev.filter((r) => r.key !== key));
+  }
 
   async function handleSave() {
-    if (!log) return;
-    if (selectedUser && !selectedAddressId) {
-  alert("Please select an address for this user");
-  return;
-}
+    setError(null);
+    const filled = rows.filter((r) => r.user);
+
+    if (filled.length === 0) {
+      setError("Kam se kam ek naya seller select karein");
+      return;
+    }
+    if (existing.length + filled.length > MAX_SELLERS) {
+      setError(`Max ${MAX_SELLERS} sellers (already ${existing.length} assigned)`);
+      return;
+    }
+    if (filled.some((r) => !r.addressId)) {
+      setError("Har seller ke liye address select karein");
+      return;
+    }
+    // naye rows aapas me duplicate na ho
+    const ids = filled.map((r) => r.user!.id);
+    if (new Set(ids).size !== ids.length) {
+      setError("Ek hi user do baar select nahi kar sakte");
+      return;
+    }
+    // jo pehle se assigned hai use dobara na bhejo
+    const clash = ids.find((id) => existingUserIds.has(id));
+    if (clash) {
+      setError("Ye user is lead par pehle se assigned hai");
+      return;
+    }
+
     setSaving(true);
     try {
-      const res = await updateLeadLog({
-        id: log.id,
-        userId: selectedUser?.id || null,
-          addressId: selectedUser ? selectedAddressId : null,
-        isVerified,
-        note: note.trim() || null,
-      });
-      if (res?.success ?? res?.status === 200) {
+      const res = (await updateLeadLog({
+        leadLogId: lead.id, // 🔑 ab requirement id (naye LeadLogs nahi banenge)
+        assignments: filled.map((r) => ({
+          userId: r.user!.id,
+          addressId: r.addressId,
+          note: r.note.trim() || null,
+          isVerified: r.isVerified,
+        })),
+      })) as any;
+
+      if (res?.status === 201) {
         onSaved();
+      } else {
+        setError(res?.data?.message ?? "Assign failed");
       }
-    } catch (e) {
-      console.error("Update failed:", e);
+    } catch (e: any) {
+      console.error("Assign failed:", e);
+      setError(e?.response?.data?.message ?? "Something went wrong");
     } finally {
       setSaving(false);
     }
   }
 
-  const assignedUser =
-    log?.user?.userName ?? (log?.userId ? "Assigned" : undefined);
+  const addrText = (a: Assignment) =>
+    a.useraddress
+      ? [a.useraddress.address, a.useraddress.city, a.useraddress.state, a.useraddress.pinCode].filter(Boolean).join(", ")
+      : "—";
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -83,113 +140,119 @@ export function LeadDetailDrawer({
             <Row label="Created" value={fmtDate(lead.createdAt)} />
           </Section>
 
-          {/* Lead log info */}
-          {log && (
-            <Section title="Requirement / Location">
-              <Row label="Requirement" value={log.requirement} />
-              <Row label="City" value={log.city} />
-              <Row label="State" value={log.state} />
-              <Row label="Pincode" value={log.pinCode} />
-                <Row
-      label="Address"
-      value={
-        log.useraddress
-          ? [log.useraddress.address, log.useraddress.city, log.useraddress.state, log.useraddress.pinCode]
-              .filter(Boolean)
-              .join(", ")
-          : "—"
-      }
-    />
-              <Row label="Status" value={log.status} />
-              <div className="flex items-center justify-between py-1.5">
-                <span className="text-[12px] text-slate-500">Verified</span>
-                {log.isVerified ? (
-                  <Badge tone="emerald">Yes</Badge>
-                ) : (
-                  <Badge tone="amber">No</Badge>
-                )}
-              </div>
-              <Row label="Assigned to" value={assignedUser ?? "Unassigned"} />
-              <Row label="Note" value={log.note?.trim() || "—"} />
-            </Section>
-          )}
+          {/* Requirement */}
+          <Section title="Requirement / Location">
+            <Row label="Requirement" value={lead.requirement} />
+            <Row label="City" value={lead.city} />
+            <Row label="State" value={lead.state} />
+            <Row label="Pincode" value={lead.pinCode} />
+            <Row label="Status" value={lead.status} />
+          </Section>
 
-          {/* Assign / Verify / Note */}
-          {log && (
+          {/* Existing assignments (read-only) */}
+          <Section title={`Assigned sellers (${existing.length}/${MAX_SELLERS})`}>
+            {existing.length === 0 ? (
+              <p className="text-[12px] text-slate-500 py-1">Abhi koi seller assigned nahi.</p>
+            ) : (
+              <div className="space-y-2">
+                {existing.map((a) => (
+                  <div key={a.id} className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[13px] font-medium text-slate-100">
+                        {a.user?.userName ?? "User"}
+                      </span>
+                      <div className="flex gap-1.5">
+                        {a.isPaid ? <Badge tone="emerald">Paid</Badge> : <Badge tone="amber">Unpaid</Badge>}
+                        {a.isVerified ? <Badge tone="emerald">Verified</Badge> : <Badge tone="amber">Unverified</Badge>}
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-slate-500">{addrText(a)}</p>
+                    {a.note && <p className="text-[11px] text-slate-400 mt-1">Note: {a.note}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </Section>
+
+          {/* Add new sellers */}
+          {remaining > 0 && (
             <div>
               {!editing ? (
-                needsAction ? (
-                  <button
-                    onClick={() => setEditing(true)}
-                    className="w-full text-[13px] font-semibold px-4 py-2.5 rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/30 hover:bg-orange-500/25 transition"
-                  >
-                    Assign &amp; Verify
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setEditing(true)}
-                    className="text-[12px] font-medium text-slate-400 hover:text-slate-100 underline underline-offset-2"
-                  >
-                    Edit details
-                  </button>
-                )
+                <button
+                  onClick={() => setEditing(true)}
+                  className="w-full text-[13px] font-semibold px-4 py-2.5 rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/30 hover:bg-orange-500/25 transition"
+                >
+                  {existing.length === 0 ? "Assign sellers" : `Add more (${remaining} left)`}
+                </button>
               ) : (
-                <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
-                  {/* user search-select */}
-                  <div>
-                    <label className="block text-[12px] text-slate-400 mb-1.5">
-                      Assign to user
-                    </label>
-                     <UserSearchSelect
-    value={selectedUser}
-    onChange={(u) => {
-      setSelectedUser(u);
-      setSelectedAddressId(null);   // 🔑 user change → purana address hata do
-    }}
-  />
-                  </div>
-
-                  {selectedUser && (
-  <div>
-    <label className="block text-[12px] text-slate-400 mb-1.5">
-      Select address
-    </label>
-    <AddressSelect
-      userId={selectedUser.id}
-      value={selectedAddressId}
-      onChange={setSelectedAddressId}
-    />
-  </div>
-)}
-
-                  {/* verify toggle */}
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] text-slate-400">Mark as verified</span>
+                    <span className="text-[12px] font-semibold text-slate-300">
+                      New sellers ({existing.length + rows.length}/{MAX_SELLERS})
+                    </span>
                     <button
-                      onClick={() => setIsVerified((v) => !v)}
-                      className={`relative w-11 h-6 rounded-full transition ${
-                        isVerified ? "bg-emerald-500/70" : "bg-slate-700"
-                      }`}
+                      onClick={addRow}
+                      disabled={!canAdd}
+                      className="text-[12px] font-medium text-orange-400 hover:text-orange-300 disabled:opacity-30 disabled:cursor-not-allowed"
                     >
-                      <span
-                        className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform ${
-                          isVerified ? "translate-x-5" : ""
-                        }`}
-                      />
+                      + Add seller
                     </button>
                   </div>
 
-                  {/* note textarea */}
-                  <div>
-                    <label className="block text-[12px] text-slate-400 mb-1.5">Note</label>
-                    <textarea
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      rows={3}
-                      placeholder="Add a note…"
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
-                    />
-                  </div>
+                  {rows.map((r, idx) => (
+                    <div key={r.key} className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12px] text-slate-500">New seller {idx + 1}</span>
+                        {rows.length > 1 && (
+                          <button onClick={() => removeRow(r.key)} className="text-[11px] text-rose-400 hover:text-rose-300">
+                            Remove
+                          </button>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-[12px] text-slate-400 mb-1.5">Assign to user</label>
+                        <UserSearchSelect
+                          value={r.user}
+                          onChange={(u) => updateRow(r.key, { user: u, addressId: null })}
+                        />
+                      </div>
+
+                      {r.user && (
+                        <div>
+                          <label className="block text-[12px] text-slate-400 mb-1.5">Select address</label>
+                          <AddressSelect
+                            userId={r.user.id}
+                            value={r.addressId}
+                            onChange={(addrId) => updateRow(r.key, { addressId: addrId })}
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12px] text-slate-400">Mark as verified</span>
+                        <button
+                          onClick={() => updateRow(r.key, { isVerified: !r.isVerified })}
+                          className={`relative w-11 h-6 rounded-full transition ${r.isVerified ? "bg-emerald-500/70" : "bg-slate-700"}`}
+                        >
+                          <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform ${r.isVerified ? "translate-x-5" : ""}`} />
+                        </button>
+                      </div>
+
+                      <div>
+                        <label className="block text-[12px] text-slate-400 mb-1.5">Note</label>
+                        <textarea
+                          value={r.note}
+                          onChange={(e) => updateRow(r.key, { note: e.target.value })}
+                          rows={2}
+                          placeholder="Add a note…"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
+                        />
+                      </div>
+                    </div>
+                  ))}
+
+                  {error && <p className="text-[12px] text-rose-400">{error}</p>}
 
                   <div className="flex items-center gap-2 justify-end">
                     <button
@@ -210,6 +273,10 @@ export function LeadDetailDrawer({
                 </div>
               )}
             </div>
+          )}
+
+          {remaining === 0 && (
+            <p className="text-[12px] text-slate-500 text-center">Max 3 sellers assigned. Koi slot nahi bacha.</p>
           )}
         </div>
       </div>

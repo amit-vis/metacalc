@@ -5,15 +5,8 @@ import { useEffect, useState, useCallback } from "react";
 import AdminNavbar from "../component/Adminnavbar";
 import { CloseIcon, SearchIcon } from "@/components/dashboard/Icons";
 import { Th } from "../component/childhelpercomponent/childhelper";
+import { getPaymentLog, updatePaymentStatus } from "@/lib/api/lead";
 
-// NOTE: implement these two in "@/lib/api/payment"
-//   getAllRecharges(params) -> GET  /admin/recharges   (list + pagination + filters)
-//   updatePaymentStatus(id, status) -> PATCH /admin/recharges/:id/status
-import {  getPaymentLog, updatePaymentStatus } from "@/lib/api/lead";
-
-// ─────────────────────────────────────────────
-// Types (backend shape — move to admin.type.ts if you like)
-// ─────────────────────────────────────────────
 type PaymentStatus = "PENDING" | "SUCCESS" | "FAILED";
 type PaymentType = "RECHARGE" | "REFUND" | "FREE" | "ACTIVATION_CHARGE";
 type CreditType =
@@ -28,27 +21,28 @@ type PaymentMedium = "UPI" | "CREDIT_CARD" | "DEBIT_CARD" | "SYSTEM";
 export type PaymentLog = {
   id: string;
   paymentType: PaymentType;
-  PaymentStatus: PaymentStatus; // field name matches your Prisma model
+  PaymentStatus: PaymentStatus;
   paymentMode: CreditType;
   paymentMedium: PaymentMedium;
   amount: string;
-  leadLogId: string | null;
+  leadLogId: string | null; // = assignment id
   createdAt: string;
   updatedAt: string;
-  // include leadLog -> lead on the backend so we can show name + phone
+  // recharge → assignment → leadLog(requirement) → lead
   leadLog?: {
-    id: string;
-    lead: {
-      name: string;
-      phoneNumber: string;
-      emailId?: string | null;
-    };
-  };
+    id: string; // assignment id
+    user?: { id: string; userName?: string | null } | null; // seller
+    leadLog?: {
+      id: string; // LeadLogs (requirement) id
+      lead: {
+        name: string;
+        phoneNumber: string;
+        emailId?: string | null;
+      };
+    } | null;
+  } | null;
 };
 
-// ─────────────────────────────────────────────
-// Small helpers
-// ─────────────────────────────────────────────
 const STATUS_STYLES: Record<PaymentStatus, string> = {
   PENDING: "bg-amber-500/10 text-amber-400 border-amber-500/20",
   SUCCESS: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
@@ -81,9 +75,6 @@ function fmtDate(d: string) {
   });
 }
 
-// ─────────────────────────────────────────────
-// Action cell: mark PENDING -> SUCCESS / FAILED (with inline confirm)
-// ─────────────────────────────────────────────
 function ActionCell({
   log,
   onMark,
@@ -95,7 +86,6 @@ function ActionCell({
 }) {
   const [confirm, setConfirm] = useState<PaymentStatus | null>(null);
 
-  // Already resolved -> nothing to do
   if (log.PaymentStatus !== "PENDING") {
     return <span className="text-[12px] text-slate-600">No action</span>;
   }
@@ -140,16 +130,12 @@ function ActionCell({
   );
 }
 
-// ─────────────────────────────────────────────
-// Page
-// ─────────────────────────────────────────────
 export default function PaymentLogPage() {
   const [logs, setLogs] = useState<PaymentLog[]>([]);
   const [loading, setLoading] = useState(false);
   const [rowLoadingId, setRowLoadingId] = useState<string | null>(null);
   const [meta, setMeta] = useState({ total: 0, page: 1, totalPages: 1 });
 
-  // filters
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [status, setStatus] = useState<"all" | PaymentStatus>("all");
@@ -157,7 +143,6 @@ export default function PaymentLogPage() {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  // debounce search
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(search);
@@ -166,31 +151,30 @@ export default function PaymentLogPage() {
     return () => clearTimeout(t);
   }, [search]);
 
-const fetchLogs = useCallback(async () => {
-  setLoading(true);
-  try {
-    const params: Record<string, any> = { page, limit, sortBy };
-    if (debouncedSearch.trim()) params.search = debouncedSearch.trim(); // name OR phone
-    if (status !== "all") params.paymentStatus = status;
+  const fetchLogs = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params: Record<string, any> = { page, limit, sortBy };
+      if (debouncedSearch.trim()) params.search = debouncedSearch.trim();
+      if (status !== "all") params.paymentStatus = status;
 
-    const res = await getPaymentLog(params);
-    const result = res?.data?.result;   // <-- controller: { success, result: {...} }
-    console.log("here is the result", result);
+      const res = await getPaymentLog(params);
+      const result = res?.data?.result;
+      console.log("here is the result", result);
 
-    // result = { data, total, page, totalPages, counts }
-    setLogs(Array.isArray(result?.data) ? result.data : []);
-    setMeta({
-      total: result?.total ?? 0,
-      page: result?.page ?? 1,
-      totalPages: result?.totalPages ?? 1,
-    });
-  } catch (e) {
-    console.error("Error fetching payment logs:", e);
-    setLogs([]); // error pe bhi array rakho, warna map tut jaayega
-  } finally {
-    setLoading(false);
-  }
-}, [debouncedSearch, status, sortBy, page]);
+      setLogs(Array.isArray(result?.data) ? result.data : []);
+      setMeta({
+        total: result?.total ?? 0,
+        page: result?.page ?? 1,
+        totalPages: result?.totalPages ?? 1,
+      });
+    } catch (e) {
+      console.error("Error fetching payment logs:", e);
+      setLogs([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [debouncedSearch, status, sortBy, page]);
 
   useEffect(() => {
     fetchLogs();
@@ -200,7 +184,6 @@ const fetchLogs = useCallback(async () => {
     setRowLoadingId(id);
     try {
       await updatePaymentStatus(id, newStatus);
-      // optimistic local update
       setLogs((prev) =>
         prev.map((l) => (l.id === id ? { ...l, PaymentStatus: newStatus } : l))
       );
@@ -218,7 +201,7 @@ const fetchLogs = useCallback(async () => {
       <main className="flex-1 overflow-auto p-4 sm:p-6">
         <h1 className="text-[15px] font-bold text-slate-100 mb-4">Payment Logs</h1>
 
-        {/* ─── Filters ─── */}
+        {/* Filters */}
         <div className="mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
@@ -241,7 +224,6 @@ const fetchLogs = useCallback(async () => {
             )}
           </div>
 
-          {/* Payment status filter */}
           <select
             value={status}
             onChange={(e) => {
@@ -256,7 +238,6 @@ const fetchLogs = useCallback(async () => {
             <option value="FAILED">Failed</option>
           </select>
 
-          {/* Sort */}
           <select
             value={sortBy}
             onChange={(e) => {
@@ -270,14 +251,15 @@ const fetchLogs = useCallback(async () => {
           </select>
         </div>
 
-        {/* ─── Table ─── */}
+        {/* Table */}
         <div className="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-[13px] whitespace-nowrap">
               <thead>
                 <tr className="text-slate-500 border-b border-slate-800 text-left">
-                  <Th>Name</Th>
+                  <Th>Lead</Th>
                   <Th>Phone</Th>
+                  <Th>Seller</Th>
                   <Th>Amount</Th>
                   <Th>Type</Th>
                   <Th>Mode</Th>
@@ -290,13 +272,13 @@ const fetchLogs = useCallback(async () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
                       Loading payment logs…
                     </td>
                   </tr>
                 ) : logs.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
                       No payment logs found.
                     </td>
                   </tr>
@@ -307,14 +289,15 @@ const fetchLogs = useCallback(async () => {
                       className="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 transition"
                     >
                       <td className="px-4 py-3 font-medium text-slate-100">
-                        {log.leadLog?.lead?.name ?? "—"}
+                        {log.leadLog?.leadLog?.lead?.name ?? "—"}
                       </td>
                       <td className="px-4 py-3 text-slate-300">
-                        {log.leadLog?.lead?.phoneNumber ?? "—"}
+                        {log.leadLog?.leadLog?.lead?.phoneNumber ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-slate-100 font-medium">
-                        ₹{log.amount}
+                      <td className="px-4 py-3 text-slate-300">
+                        {log.leadLog?.user?.userName ?? "—"}
                       </td>
+                      <td className="px-4 py-3 text-slate-100 font-medium">₹{log.amount}</td>
                       <td className="px-4 py-3 text-slate-300">{label(log.paymentType)}</td>
                       <td className="px-4 py-3 text-slate-300">{label(log.paymentMode)}</td>
                       <td className="px-4 py-3 text-slate-300">{label(log.paymentMedium)}</td>
@@ -337,7 +320,7 @@ const fetchLogs = useCallback(async () => {
           </div>
         </div>
 
-        {/* ─── Pagination ─── */}
+        {/* Pagination */}
         <div className="mt-3 flex items-center justify-between">
           <p className="text-[12px] text-slate-500">
             {meta.total} total · Page {meta.page} of {meta.totalPages}

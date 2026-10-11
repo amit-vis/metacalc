@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function CirclePlateClient({ route }: { route: RouteData }) {
   const [dia, setDia] = useState("300");
@@ -52,6 +53,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             { s: "ρ", d: "Material Density in kg/m³" },
           ]}
         />
+         <BuyCta requirement="Circle / Round Plate / Disc"/>
       </div>
 
       <AD position="Below Circle Plate Calculator" size="incontent" />

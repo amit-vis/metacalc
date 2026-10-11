@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function SquareBarClient({ route }: { route: RouteData }) {
   const [side, setSide] = useState("25");
@@ -56,7 +57,9 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
             { s: "ρ", d: "Material Density in kg/m³" },
           ]}
         />
+        <BuyCta requirement="MS Square Bar"/>
       </div>
+
 
       <AD position="Below SquareBar Calculator" size="incontent" />
 

@@ -4,6 +4,7 @@ import { BOLT_DATA, BOLT_DIMS, BOLT_REF_LENGTH_MM, THREAD_PITCH, MATERIALS, Rout
 
 const FASTENER_MATERIALS = ["Carbon Steel", "Stainless Steel 304", "Stainless Steel 316", "Brass"];
 import { Breadcrumb, Select, Input, Result, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function BoltClient({ route }: { route: RouteData }) {
   const [size, setSize] = useState("M16"); 
@@ -75,6 +76,7 @@ export default function BoltClient({ route }: { route: RouteData }) {
           category="Fastener"
           inputs={[{ label: "Bolt Size", value: size, unit: "" }, { label: "Material", value: mat, unit: "" }, { label: "Bolt Length", value: len, unit: "mm" }, { label: "Nut", value: incNut ? "Yes" : "No", unit: "" }, { label: "Washer", value: incWasher ? "Yes" : "No", unit: "" }]}
         />
+        <BuyCta requirement="Hex Bolt & Nut"/>
       </div>
 
       <AD position="Below Bolt Calculator" size="incontent" />

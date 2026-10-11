@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { TMT_SIZES, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function TMTBarClient({ route }: { route: RouteData }) {
   const [dia, setDia] = useState("12");
@@ -65,6 +66,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             { s: "W", d: "Weight in kg" },
           ]}
         />
+        <BuyCta requirement="TMT Bar / Rebar (Fe 500 / 550D)"/>
       </div>
 
       <AD position="Below TMT Calculator" size="incontent" />

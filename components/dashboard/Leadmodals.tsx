@@ -1,23 +1,17 @@
-// components/dashboard/LeadModals.tsx
 "use client";
 
 import Modal from "./Modal";
 import { WhatsAppIcon, QrPlaceholder } from "./Icons";
 import { Lead, UNLOCK_AMOUNT, UPI_ID } from "./types";
+// ❌ useState aur updateLeadStatus ka import hata diya — ab use nahi ho raha
 
-/* ─── Lead detail (shown after a lead is unlocked) ─── */
-import { useState } from "react"; // ⚠️ agar already import nahi hai to add kar lena
-import { updateLeadStatus } from "@/lib/api/lead";
-
-// deal status options + seller ko dikhne wali description
 const DEAL_STATUS_OPTIONS = [
-    {
+  {
     value: "PENDING",
     label: "Pending",
     desc: "Still in progress — you haven't closed the deal with this buyer yet.",
     tone: "amber",
   },
-
   {
     value: "SUCCESS",
     label: "Success",
@@ -27,15 +21,17 @@ const DEAL_STATUS_OPTIONS = [
   {
     value: "UNSUCCESS",
     label: "Unsuccess",
-     desc: "The buyer declined — the deal didn't go through.",
+    desc: "The buyer declined — the deal didn't go through.",
     tone: "red",
-  }
-
+  },
+  {
+    value: "CLOSE",
+    label: "Closed",
+    desc: "This lead is closed — another seller completed the deal, so it's no longer available.",
+    tone: "slate",
+  },
 ] as const;
 
-type DealStatusValue = (typeof DEAL_STATUS_OPTIONS)[number]["value"];
-
-// pura string hona zaroori hai warna Tailwind purge kar deta hai
 const toneMap: Record<string, string> = {
   amber: "bg-amber-500/10 border-amber-500/20 text-amber-300",
   emerald: "bg-emerald-500/10 border-emerald-500/20 text-emerald-300",
@@ -43,82 +39,54 @@ const toneMap: Record<string, string> = {
   slate: "bg-slate-500/10 border-slate-500/20 text-slate-300",
 };
 
-export function LeadDetailModal({ lead, onClose, fetchLeads }: { lead: Lead; onClose: () => void; fetchLeads:()=>void }) {
-  // agar backend se existing status aata hai to woh pre-fill ho jayega
-  const [status, setStatus] = useState<DealStatusValue | "">(
-    (lead?.raw.status as DealStatusValue) ?? ""
-  );
-  const [saving, setSaving] = useState(false);
-
-  const selected = DEAL_STATUS_OPTIONS.find((o) => o.value === status);
-
-  async function handleSave() {
-    if (!status) return;
-    setSaving(true);
-    try {
-      // TODO: apna deal-status update API yaha call karo, e.g.
-      await updateLeadStatus({ id: lead.id, status: status });
-      onClose();
-      await fetchLeads();
-    } catch (err) {
-      console.error("Failed to update deal status:", err);
-    } finally {
-      setSaving(false);
-    }
-  }
+export function LeadDetailModal({
+  lead,
+  onClose,
+}: {
+  lead: Lead;
+  onClose: () => void;
+  // ❌ fetchLeads prop hata diya — ab update nahi ho raha to refetch ki zaroorat nahi
+}) {
+  const current = DEAL_STATUS_OPTIONS.find((o) => o.value === lead?.status);
 
   return (
     <Modal title="Lead details" onClose={onClose}>
       <div className="space-y-3">
         <DetailRow label="Name" value={lead.name} />
         <DetailRow label="Phone" value={lead.phoneNumber} />
-        <DetailRow label="Requirement" value={lead.raw?.requirement} />
-        <DetailRow label="Pincode" value={lead.raw.pinCode} />
-        <DetailRow label="City" value={lead.raw.city} />
-        <DetailRow label="State" value={lead.raw.state} />
-        <DetailRow label="details" value={lead.raw.note} />
+        <DetailRow label="Requirement" value={lead.requirement} />
+        <DetailRow label="Pincode" value={lead.pinCode} />
+        <DetailRow label="City" value={lead.city} />
+        <DetailRow label="State" value={lead.state} />
+        <DetailRow label="Details" value={lead.note ?? "—"} />
       </div>
 
-      {/* ─── Deal status ─── */}
+      {/* Deal status — sirf dikhane ke liye (read-only) */}
       <div className="mt-5">
         <label className="block text-[12px] font-medium text-slate-400 mb-1.5">
           Deal status
         </label>
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value as DealStatusValue)}
-          className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 outline-none focus:border-orange-500/40 cursor-pointer"
+        <div
+          className={`rounded-lg border px-3 py-2 text-[12px] ${
+            toneMap[current?.tone ?? "slate"]
+          }`}
         >
-          <option value="" disabled>
-            Select status…
-          </option>
-          {DEAL_STATUS_OPTIONS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-
-        {/* select kiye hue status ka description */}
-        {selected && (
-          <div className={`mt-2 rounded-lg border px-3 py-2 text-[12px] ${toneMap[selected.tone]}`}>
-            {selected.desc}
-          </div>
-        )}
+          <span className="font-semibold">{current?.label ?? "No status yet"}</span>
+          {current?.desc && <> — {current.desc}</>}
+        </div>
       </div>
 
       <button
-        onClick={status ? handleSave : onClose}
-        disabled={saving}
-        className="mt-5 w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[14px] font-bold disabled:opacity-50"
+        onClick={onClose}
+        className="mt-5 w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[14px] font-bold"
       >
-        {saving ? "Saving…" : status ? "Save & Done" : "Done"}
+        Done
       </button>
     </Modal>
   );
 }
 
-/* ─── Free-unlock success (within the 3 free quota) ─── */
+/* ─── Free-unlock success (3 free quota ke andar) ─── */
 export function FreeUnlockModal({
   left,
   onViewLead,
@@ -136,7 +104,8 @@ export function FreeUnlockModal({
         <p className="text-slate-400 text-[13px]">
           {left > 0 ? (
             <>
-              You have <strong className="text-orange-400">{left}</strong> free {left === 1 ? "unlock" : "unlocks"} left.
+              You have <strong className="text-orange-400">{left}</strong> free{" "}
+              {left === 1 ? "unlock" : "unlocks"} left.
             </>
           ) : (
             <>That was your last free unlock. Next leads unlock for ₹{UNLOCK_AMOUNT} each.</>
@@ -153,7 +122,7 @@ export function FreeUnlockModal({
   );
 }
 
-/* ─── Payment (after free quota is used up) ─── */
+/* ─── Payment (free quota khatam hone ke baad) ─── */
 export function PaymentModal({
   lead,
   onConfirm,
@@ -166,12 +135,11 @@ export function PaymentModal({
   return (
     <Modal title="Unlock this lead" onClose={onClose}>
       <p className="text-slate-400 text-[13px] mb-4">
-        Scan the QR to pay <strong className="text-slate-100">₹{UNLOCK_AMOUNT}</strong>, then send us the confirmation on
-        WhatsApp. We'll verify and unlock it for you.
+        Scan the QR to pay <strong className="text-slate-100">₹{UNLOCK_AMOUNT}</strong>, then send us the
+        confirmation on WhatsApp. We'll verify and unlock it for you.
       </p>
 
       <div className="flex flex-col items-center">
-        {/* replace QrPlaceholder with <img src="/upi-qr.png" /> */}
         <div className="h-44 w-44 rounded-lg bg-white p-2">
           <QrPlaceholder />
         </div>
@@ -194,7 +162,7 @@ export function PaymentModal({
   );
 }
 
-/* ─── Payment confirmation sent (no count) ─── */
+/* ─── Payment confirmation sent ─── */
 export function PaymentSentModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal onClose={onClose}>

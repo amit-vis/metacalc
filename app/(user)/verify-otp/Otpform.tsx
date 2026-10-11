@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } 
 import { useRouter, useSearchParams } from "next/navigation";
 import { AuthShell, FormAlert, PrimaryButton, inputBase } from "../component/Authshell";
 import { clearPending, errorMessage, maskIdentifier, readPending, type PendingOtp } from "../utils/AuthUtils";
-import { verifyOtp } from "@/lib/api/auth";
+import { sendOtp, verifyOtp } from "@/lib/api/auth";
 
 const OTP_LENGTH = 6; // match your backend's sendOTP()
 const RESEND_SECONDS = 30;
@@ -122,7 +122,7 @@ export default function OtpForm() {
 
     try {
       // TODO: yahan apna "resend OTP" API call lagao (pending.identifier).
-
+      await sendOtp({phoneNumber: phoneNUmber, isResend: true})
       setDigits(emptyDigits());
       setCooldown(RESEND_SECONDS);
       setNotice(`A new OTP has been sent to ${maskIdentifier(pending)}.`);

@@ -9,9 +9,22 @@ import { CloseIcon, SearchIcon } from "@/components/dashboard/Icons";
 import { LeadLog } from "../../admin.type";
 import { LeadDetailDrawer } from "../component/admindrawer";
 import { Badge, Th } from "../component/childhelpercomponent/childhelper";
+import { StatusCell } from "../component/status";
 
 // ─── Types (backend shape) ───
-
+function AssignSummary({ assignments }: { assignments?: Array<{ isPaid: boolean; isVerified: boolean }> }) {
+  const list = assignments ?? [];
+  if (list.length === 0) return <Badge tone="amber">Unassigned</Badge>;
+  const paid = list.filter((a) => a.isPaid).length;
+  const verified = list.filter((a) => a.isVerified).length;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      <Badge tone="slate">{list.length}/3 assigned</Badge>
+      {verified > 0 && <Badge tone="emerald">{verified} verified</Badge>}
+      {paid > 0 && <Badge tone="emerald">{paid} paid</Badge>}
+    </div>
+  );
+}
 
 export default function AssignLeadsPage() {
   const [leads, setLeads] = useState<LeadLog[]>([]);
@@ -67,9 +80,6 @@ export default function AssignLeadsPage() {
     fetchLeads();
   }, [fetchLeads]);
 
-  function primaryLog(l: LeadLog): LeadLog | undefined {
-    return l;
-  }
 
   return (
     <div className="flex flex-col h-screen bg-slate-950 text-slate-100">
@@ -139,45 +149,43 @@ export default function AssignLeadsPage() {
                   <Th>City</Th>
                   <Th>State</Th>
                   <Th>Status</Th>
+                  <Th>Update Status</Th>
+            
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
                       Loading leads…
                     </td>
                   </tr>
                 ) : leads.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
                       No leads found.
                     </td>
                   </tr>
                 ) : (
-                  leads.map((lead) => {
-                    const log = primaryLog(lead);
-                    return (
-                      <tr
-                        key={lead.id}
-                        onClick={() => setActive(lead)}
-                        className="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 cursor-pointer transition"
-                      >
-                        <td className="px-4 py-3 font-medium text-slate-100">{lead.lead.name}</td>
-                        <td className="px-4 py-3 text-slate-300">{lead.lead.phoneNumber}</td>
-                        <td className="px-4 py-3 text-slate-300">{lead?.pinCode ?? "—"}</td>
-                        <td className="px-4 py-3 text-slate-300">{lead?.city ?? "—"}</td>
-                        <td className="px-4 py-3 text-slate-300">{lead?.state ?? "—"}</td>
-                        <td className="px-4 py-3">
-                          {log?.isVerified ? (
-                            <Badge tone="emerald">Verified</Badge>
-                          ) : (
-                            <Badge tone="amber">Pending</Badge>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })
+             leads.map((lead) => (
+  <tr
+    key={lead.id}
+    onClick={() => setActive(lead)}
+    className="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 cursor-pointer transition"
+  >
+    <td className="px-4 py-3 font-medium text-slate-100">{lead.lead.name}</td>
+    <td className="px-4 py-3 text-slate-300">{lead.lead.phoneNumber}</td>
+    <td className="px-4 py-3 text-slate-300">{lead?.pinCode ?? "—"}</td>
+    <td className="px-4 py-3 text-slate-300">{lead?.city ?? "—"}</td>
+    <td className="px-4 py-3 text-slate-300">{lead?.state ?? "—"}</td>
+    <td className="px-4 py-3">
+      <AssignSummary assignments={lead.assignments} />
+    </td>
+    <td className="px-4 py-3">
+  <StatusCell assignments={lead.assignments} onUpdated={fetchLeads} />
+</td>
+  </tr>
+))
                 )}
               </tbody>
             </table>

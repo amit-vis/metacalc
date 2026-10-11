@@ -60,7 +60,7 @@ export default function SignInForm() {
     try {
       // TODO: yahan apna "send OTP" API call lagao (parsed.value = phone ya email, parsed.type = "phone" | "email").
       // Fail hone pe throw new Error(message) karo, wo message input ke neeche dikhega.
-      await sendOtp({phoneNumber: parsed.value, turnstileToken: turnstileToken});
+      await sendOtp({phoneNumber: parsed.value, turnstileToken: turnstileToken, isResend: false});
       savePending({ identifier: parsed.value, type: parsed.type, flow: "signin" });
       router.push(`/verify-otp?phone=${parsed.value}`);
     } catch (err) {

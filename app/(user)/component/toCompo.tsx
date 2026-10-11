@@ -1,17 +1,24 @@
 import { Lead } from "@/components/dashboard/types";
 
-export function toRow(l: any): Lead & { emailId?: string; raw?: any } {
-  const log = l?.leadlogs?.[0];
+// Seller ko API se LeadAssignment row milti hai:
+//   a = { id, note, isVerified, isPaid, recharge, useraddress,
+//         leadLog: { requirement, city, state, pinCode, status, lead:{name,phone,email} } }
+export function toRow(a: any): Lead {
+  const ll = a?.leadLog;   // LeadLogs (requirement)
+  const lead = ll?.lead;   // actual lead (name/phone/email)
   return {
-    id: l.id,
-    name: l?.lead?.name,
-    phoneNumber: l.lead.phoneNumber,
-    emailId: l.lead.emailId,
-    requirement: log?.requirement ?? "—",
-    pinCode: log?.pinCode ?? "—",
-    city: log?.city ?? "—",
-    state: log?.state ?? "—",
-    raw: l,
-    recharge: l?.recharge ?? null,
+    id: a.id,              // 🔑 assignment id
+    name: lead?.name ?? "—",
+    phoneNumber: lead?.phoneNumber ?? "—",
+    emailId: lead?.emailId ?? null,
+    requirement: ll?.requirement ?? "—",
+    pinCode: ll?.pinCode ?? "—",
+    city: ll?.city ?? "—",
+    state: ll?.state ?? "—",
+    status: ll?.status,
+    note: a?.note ?? null,
+    isPaid: a?.isPaid ?? false,
+    recharge: a?.recharge ?? null,
+    raw: a,
   };
 }

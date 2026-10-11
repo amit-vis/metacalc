@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
 import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { BuyCta } from "@/components/buyctx";
 
 export default function BarClient({ route }: { route: RouteData }) {
   const [dia, setDia] = useState("25"); 
@@ -68,6 +69,7 @@ export default function BarClient({ route }: { route: RouteData }) {
           inputs={[{ label: "Diameter", value: dia, unit: "mm" }, { label: "Length", value: len, unit: "mm" }]}
         />
         <Formula title="Round Bar Formula" formula="W = π/4 × D² × L × ρ" vars={[{s:"D",d:"Diameter"},{s:"L",d:"Length"},{s:"ρ",d:"Density"}]} />
+        <BuyCta requirement="Circle / Round Plate / Disc"/>
       </div>
 
       <AD position="Below Bar Calculator" size="incontent" />
