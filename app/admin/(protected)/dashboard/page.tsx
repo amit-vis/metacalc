@@ -12,15 +12,21 @@ import { Badge, Th } from "../component/childhelpercomponent/childhelper";
 import { StatusCell } from "../component/status";
 
 // ─── Types (backend shape) ───
-function AssignSummary({ assignments }: { assignments?: Array<{ isPaid: boolean; isVerified: boolean }> }) {
-  const list = assignments ?? [];
-  if (list.length === 0) return <Badge tone="amber">Unassigned</Badge>;
+function AssignSummary({ lead }: { lead: LeadLog }) {
+  const list = lead.assignments ?? [];
   const paid = list.filter((a) => a.isPaid).length;
-  const verified = list.filter((a) => a.isVerified).length;
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Badge tone="slate">{list.length}/3 assigned</Badge>
-      {verified > 0 && <Badge tone="emerald">{verified} verified</Badge>}
+      {lead.isVerified ? (
+        <Badge tone="emerald">Buyer verified</Badge>
+      ) : (
+        <Badge tone="amber">Not verified</Badge>
+      )}
+      {list.length === 0 ? (
+        <Badge tone="slate">Unassigned</Badge>
+      ) : (
+        <Badge tone="slate">{list.length}/3 assigned</Badge>
+      )}
       {paid > 0 && <Badge tone="emerald">{paid} paid</Badge>}
     </div>
   );
@@ -179,7 +185,7 @@ export default function AssignLeadsPage() {
     <td className="px-4 py-3 text-slate-300">{lead?.city ?? "—"}</td>
     <td className="px-4 py-3 text-slate-300">{lead?.state ?? "—"}</td>
     <td className="px-4 py-3">
-      <AssignSummary assignments={lead.assignments} />
+      <AssignSummary lead={lead} />
     </td>
     <td className="px-4 py-3">
   <StatusCell assignments={lead.assignments} onUpdated={fetchLeads} />
@@ -225,6 +231,10 @@ export default function AssignLeadsPage() {
             setActive(null);
             fetchLeads();
           }}
+            onVerified={() => {
+  fetchLeads();
+  setActive((prev) => (prev ? { ...prev, isVerified: true } : prev));
+}}
         />
       )}
     </div>

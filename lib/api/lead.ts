@@ -47,12 +47,10 @@ export const getPaymentLog = async (query: any)=>{
     return resp
 }
 
-export const updatePaymentStatus = async (rechargeId: string, status: string)=>{
+export const updatePaymentStatus = async (rechargeId: string, status: string, utr: string)=>{
     const token = getAccessToken();
-    const resp = await axiosInstance.patch("/leads/updateRechargeStatus", {
-        rechargeId: rechargeId, 
-        status: status
-    },{
+    const resp = await axiosInstance.patch("/leads/updateRechargeStatus",  
+        { rechargeId, status, ...(utr ? { utr } : {}) },{
         headers: token ? {Authorization: `Bearer ${token}`}:{}
     });
     return resp
@@ -79,3 +77,22 @@ export const verifyOtpLead = async (data: any)=>{
     });
     return resp
 }
+
+export const verifyLead = async (leadLogId: string, note?: string | null) => {
+  const token = getAccessToken();
+  const resp = await axiosInstance.post(
+    "/leads/verifyLeadLogController",
+    { leadLogId, note },                                // 👈 note add
+    { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  );
+  return resp;
+};
+
+export const downloadRechargeReceipt = async (rechargeId: string): Promise<Blob> => {
+  const token = getAccessToken();
+  const resp = await axiosInstance.get(`/leads/recharge/${rechargeId}/receipt`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    responseType: "blob", // 🔑 YE missing tha — isi wajah se blank
+  });
+  return resp.data as Blob;
+};

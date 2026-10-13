@@ -40,6 +40,7 @@ export default function DashboardPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sortBy, setSortBy] = useState<"latest" | "oldest">("latest");
   const [page, setPage] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
   const limit = 10;
 
   useEffect(() => {
@@ -107,24 +108,41 @@ export default function DashboardPage() {
       setPayLead(lead);
     }
   }
+async function shareOnWhatsApp(lead: Lead) {
+  if (submitting) return; // double-click guard
+  setSubmitting(true);
 
-  async function shareOnWhatsApp(lead: Lead) {
-    const text =
-      `Hi, I've paid ₹${UNLOCK_AMOUNT} to unlock this lead.%0A%0A` +
-      `Lead: ${lead.name}%0ALead ID: ${lead.id}%0A%0APlease verify and unlock. Thanks!`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-
+  try {
     await createRechaged({
       paymentType: "RECHARGE",
       paymentMode: "USER_RECHARGE",
       paymentMedium: "UPI",
       amount: String(UNLOCK_AMOUNT),
-      leadLogId: lead.id, // 🔑 assignment id — PENDING banega, isPaid false hi rahega
+      leadLogId: lead.id,
+      // UTR nahi bhej rahe — admin verify karte waqt bharega
     });
+
+    // ✅ sirf success par hi yeh chalega
     setPayLead(null);
     setPaySent(true);
     fetchLeads();
+
+    // WhatsApp khol do taaki user screenshot bhej sake
+    const msg =
+      `Hi, I've paid ₹${UNLOCK_AMOUNT} to unlock this lead.\n\n` +
+      `Lead: ${lead.name}\nLead ID: ${lead.id}\n\n` +
+      `Attaching my payment screenshot for verification. Please verify and unlock. Thanks!`;
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+      "_blank"
+    );
+  } catch (e) {
+    console.error("recharge create error:", e);
+    // ❌ fail hua — modal khula rehne do, "sent" mat dikhao, user retry kar sake
+  } finally {
+    setSubmitting(false);
   }
+}
 
   const showFreeBanner = freeLeadsLeft !== null && freeLeadsLeft > 0;
 

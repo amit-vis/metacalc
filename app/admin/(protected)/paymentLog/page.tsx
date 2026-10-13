@@ -28,6 +28,7 @@ export type PaymentLog = {
   leadLogId: string | null; // = assignment id
   createdAt: string;
   updatedAt: string;
+  utr?: string | null;
   // recharge → assignment → leadLog(requirement) → lead
   leadLog?: {
     id: string; // assignment id
@@ -76,36 +77,58 @@ function fmtDate(d: string) {
 }
 
 function ActionCell({
-  log,
-  onMark,
-  isLoading,
+  log, onMark, isLoading,
 }: {
   log: PaymentLog;
-  onMark: (id: string, status: PaymentStatus) => void;
+  onMark: (id: string, status: PaymentStatus, utr?: string) => void;
   isLoading: boolean;
 }) {
   const [confirm, setConfirm] = useState<PaymentStatus | null>(null);
+  const [utr, setUtr] = useState("");
 
   if (log.PaymentStatus !== "PENDING") {
     return <span className="text-[12px] text-slate-600">No action</span>;
   }
 
-  if (confirm) {
+  // SUCCESS → UTR zaroori
+  if (confirm === "SUCCESS") {
     return (
       <div className="flex items-center gap-1.5">
-        <span className="text-[11px] text-slate-400">Mark {confirm}?</span>
+        <input
+          value={utr}
+          onChange={(e) => setUtr(e.target.value)}
+          placeholder="Enter UTR"
+          className="h-7 w-28 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[11px] text-slate-100 outline-none focus:border-emerald-500/40"
+        />
         <button
-          disabled={isLoading}
-          onClick={() => onMark(log.id, confirm)}
-          className="text-[11px] font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-white disabled:opacity-40 transition"
+          disabled={isLoading || !utr.trim()}
+          onClick={() => onMark(log.id, "SUCCESS", utr.trim())}
+          className="text-[11px] font-medium px-2 py-1 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 transition"
         >
-          {isLoading ? "…" : "Yes"}
+          {isLoading ? "…" : "Verify"}
         </button>
         <button
           disabled={isLoading}
-          onClick={() => setConfirm(null)}
+          onClick={() => { setConfirm(null); setUtr(""); }}
           className="text-[11px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition"
         >
+          Cancel
+        </button>
+      </div>
+    );
+  }
+
+  // FAILED → simple confirm
+  if (confirm === "FAILED") {
+    return (
+      <div className="flex items-center gap-1.5">
+        <span className="text-[11px] text-slate-400">Mark FAILED?</span>
+        <button disabled={isLoading} onClick={() => onMark(log.id, "FAILED")}
+          className="text-[11px] font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-white disabled:opacity-40 transition">
+          {isLoading ? "…" : "Yes"}
+        </button>
+        <button disabled={isLoading} onClick={() => setConfirm(null)}
+          className="text-[11px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">
           No
         </button>
       </div>
@@ -114,16 +137,12 @@ function ActionCell({
 
   return (
     <div className="flex items-center gap-1.5">
-      <button
-        onClick={() => setConfirm("SUCCESS")}
-        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition"
-      >
+      <button onClick={() => setConfirm("SUCCESS")}
+        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition">
         Success
       </button>
-      <button
-        onClick={() => setConfirm("FAILED")}
-        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition"
-      >
+      <button onClick={() => setConfirm("FAILED")}
+        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition">
         Failed
       </button>
     </div>
@@ -180,19 +199,26 @@ export default function PaymentLogPage() {
     fetchLogs();
   }, [fetchLogs]);
 
-  const handleMark = async (id: string, newStatus: PaymentStatus) => {
-    setRowLoadingId(id);
-    try {
-      await updatePaymentStatus(id, newStatus);
-      setLogs((prev) =>
-        prev.map((l) => (l.id === id ? { ...l, PaymentStatus: newStatus } : l))
-      );
-    } catch (e) {
-      console.error("Failed to update payment status:", e);
-    } finally {
-      setRowLoadingId(null);
+const handleMark = async (id: string, newStatus: PaymentStatus, utr?: string) => {
+  setRowLoadingId(id);
+  try {
+    const res: any = await updatePaymentStatus(id, newStatus, utr!);
+    const paidAfterClose = res?.data?.updatedRecharge?.paidAfterClose;
+
+    setLogs((prev) =>
+      prev.map((l) => (l.id === id ? { ...l, PaymentStatus: newStatus, utr: utr ?? l.utr } : l))
+    );
+
+    if (paidAfterClose) {
+      alert("⚠️ Ye lead already CLOSED thi — payment unlock nahi hua. Refund/credit due hai.");
     }
-  };
+  } catch (e: any) {
+    // 409 = duplicate UTR, 400 = UTR missing, etc.
+    alert(e?.response?.data?.message ?? "Payment update failed");
+  } finally {
+    setRowLoadingId(null);
+  }
+};
 
   return (
     <div className="flex flex-col h-screen bg-slate-950 text-slate-100">
@@ -267,6 +293,7 @@ export default function PaymentLogPage() {
                   <Th>Status</Th>
                   <Th>Date</Th>
                   <Th>Action</Th>
+                  <Th>UTR</Th>
                 </tr>
               </thead>
               <tbody>
@@ -312,6 +339,7 @@ export default function PaymentLogPage() {
                           isLoading={rowLoadingId === log.id}
                         />
                       </td>
+                      <td className="px-4 py-3 text-slate-400 font-mono text-[11px]">{log.utr ?? "—"}</td>
                     </tr>
                   ))
                 )}

@@ -5,8 +5,7 @@ export type Assignment = {
   status?: string;            // 🔑 ye add karo (DealStatus)
   addressId: string | null;
   useraddress?: AddressOption | null;
-  note: string | null;
-  isVerified: boolean;
+  note: string | null,
   isPaid: boolean;
   paidAt: string | null;
   recharge?: any;
@@ -20,6 +19,12 @@ export type LeadLog = {
   state: string;
   pinCode: string;
   createdAt: string;
+   isVerified?: boolean;
+  verifiedAt?: string | null;
+  lastVerifiedAt?: string | null;
+  verifiedBy?: string | null;
+  closedAt?: string | null;
+    note: string | null;
   lead: LeadRow;
   assignments: Assignment[];   // 🔑 ye line honi chahiye
 };

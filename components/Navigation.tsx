@@ -148,6 +148,7 @@ export function Footer() {
             <Link href="/post-requirement" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Post a Requirement</Link>
             <Link href="/privacy-policy" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Privacy Policy</Link>
             <Link href="/disclaimer" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Disclaimer</Link>
+             <Link href="/refund-policy" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Return & Refund policy</Link>
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">For Sellers</p>

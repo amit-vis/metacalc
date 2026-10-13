@@ -9,6 +9,7 @@ import { SummaryCard } from "./component/summaryCard";
 import { BackButton } from "../../component/backbutton";
 import { HeaderDefault } from "../../component/headers";
 import { getUser } from "@/lib/auth/store";
+import { ReceiptButton } from "./component/receitbtn";
 
 export default function RechargeLogs() {
   const [logs, setLogs] = useState<any[]>([]);
@@ -104,6 +105,7 @@ export default function RechargeLogs() {
                     <th className="px-5 py-4 font-medium">Medium</th>
                     <th className="px-5 py-4 font-medium">Lead</th>
                     <th className="px-5 py-4 font-medium text-right">Status</th>
+                    <th className="px-5 py-4 font-medium text-right">Receipt</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -145,6 +147,13 @@ export default function RechargeLogs() {
                         <td className="px-5 py-4 text-right">
                           <StatusBadge status={r?.PaymentStatus} />
                         </td>
+                        <td className="px-5 py-4 text-right">
+  {r?.PaymentStatus === "SUCCESS" ? (
+    <ReceiptButton rechargeId={r.id} />
+  ) : (
+    <span className="text-slate-600 text-xs">—</span>
+  )}
+</td>
                       </tr>
                     ))
                   )}

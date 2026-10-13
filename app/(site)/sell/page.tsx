@@ -1,6 +1,7 @@
 // app/sell/page.tsx
 import type { Metadata } from "next";
-import SellOnPage, { FAQS, PLATFORM_NAME } from "./sellon";
+import SellOnPage from "./sellon";
+import {FAQS, PLATFORM_NAME} from "./service"
 
 const SITE_URL = "https://www.metacalc.in"; // ⚠️ CONFIRM your real domain
 const PAGE_PATH = "sell";                    // this page's route (matches the buyer page's "/sell" link)

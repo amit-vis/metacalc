@@ -3,14 +3,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import {FAQS, PLATFORM_NAME, FREE_LEADS, UNLOCK_AMOUNT, MAX_SELLERS} from "./service"
 
-/* ──────────────────────────────────────────────────────────
-   Change these in one place to match your platform.
-   ────────────────────────────────────────────────────────── */
-export const PLATFORM_NAME = "metacalc";      // 👈 replace with your platform name
-const FREE_LEADS = 3;                   // free unlocks for every new seller
-const UNLOCK_AMOUNT = 250;              // ₹ per lead (testing phase)
-const MAX_SELLERS = 3;                  // max sellers assigned to one lead
 
 export default function SellOnPage() {
   const router = useRouter();
@@ -173,6 +167,17 @@ export default function SellOnPage() {
               body="Our team verifies the payment and unlocks the lead on your dashboard. The full contact details become visible to you right away."
             />
           </div>
+                      <p className="mt-4 rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3 text-[12px] leading-relaxed text-slate-400">
+              <span className="font-semibold text-slate-300">Please note:</span> Unlock fees are
+              non-refundable once a lead is unlocked, except in the limited cases described in our{" "}
+              <a
+                href="/refund-policy"
+                className="font-medium text-orange-300 underline-offset-2 hover:underline"
+              >
+                Return &amp; Refund Policy
+              </a>
+              . You always see the exact unlock price before you pay — there are never any surprises.
+            </p>
         </Section>
 
         {/* ── Privacy ── */}
@@ -214,8 +219,13 @@ export default function SellOnPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-800/60 py-8">
+            <footer className="border-t border-slate-800/60 py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-[12px] text-slate-600 sm:px-6">
+          <div className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <a href="/refund-policy" className="transition hover:text-slate-400">
+              Return &amp; Refund Policy
+            </a>
+          </div>
           © {new Date().getFullYear()} {PLATFORM_NAME}. All rights reserved.
         </div>
       </footer>
@@ -249,52 +259,6 @@ const STEPS = [
   },
 ];
 
-export const FAQS = [
-  {
-    q: "How do I get started as a seller?",
-    a: `Register your business on ${PLATFORM_NAME} — it only takes a few minutes and there's no upfront cost. Once you're in, verified leads matched to your business start appearing on your dashboard.`,
-  },
-  {
-    q: "Are the leads verified?",
-    a: "Yes. We never assign unverified leads. Before a lead is shared, our team personally contacts the buyer to confirm they have a genuine, active requirement. Only buyers with real intent are passed on to sellers.",
-  },
-  {
-    q: "How many leads are free?",
-    a: `Every new seller gets their first ${FREE_LEADS} leads completely free. You can unlock and view full details at no cost.`,
-  },
-  {
-    q: "What does a lead cost after the free ones?",
-    a: `During our testing phase, each lead unlocks for a flat ₹${UNLOCK_AMOUNT}. Going forward, the price may vary from lead to lead depending on the buyer's requirement. In every case, the exact amount is shown on the lead before you unlock it.`,
-  },
-  {
-    q: "Are there any commissions or hidden charges?",
-    a: "No. We don't take any commission on your sales, and there are no hidden charges. You only pay the unlock price shown on each lead — nothing more.",
-  },
-  {
-    q: "How do I pay to unlock a lead?",
-    a: `After your free unlocks are used, you pay the shown amount (₹${UNLOCK_AMOUNT} during testing) via UPI, then confirm it with our team on WhatsApp — the message is prefilled for one-tap sending. Once we verify the payment, the lead is unlocked on your dashboard.`,
-  },
-  {
-    q: "How many sellers get the same lead?",
-    a: `A single lead is assigned to a maximum of ${MAX_SELLERS} sellers — never more. This keeps competition healthy for sellers and gives the buyer a fair choice among a few strong offers.`,
-  },
-  {
-    q: "What happens if a lead is marked closed?",
-    a: "When a buyer's requirement is fulfilled, the lead is marked closed and frozen, which means it can no longer be unlocked. If you had already unlocked it, your access remains.",
-  },
-  {
-    q: "Who is responsible for converting a lead into a sale?",
-    a: "Once a lead is assigned, converting it is up to you. We connect you to verified buyer intent; how you pitch and close is your expertise. We don't guarantee that a lead will convert into a sale.",
-  },
-  {
-    q: "What if an unlocked lead turns out to be invalid?",
-    a: "Because every buyer is contacted and verified first, unlocked leads are real and reachable. If you do find the details are invalid or the buyer is genuinely uncontactable, reach out to our team and we'll review it.",
-  },
-  {
-    q: "Is my personal data safe?",
-    a: "Yes. The details you share are used only to run this platform and provide our service to you. We never sell your information or share it with any third party.",
-  },
-];
 
 /* ──────────────────────────────────────────────────────────
    Small building blocks

@@ -4,7 +4,7 @@ import SignInForm from "./Signinform";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
 export default function SignInPage() {

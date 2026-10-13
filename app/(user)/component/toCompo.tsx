@@ -5,7 +5,8 @@ import { Lead } from "@/components/dashboard/types";
 //         leadLog: { requirement, city, state, pinCode, status, lead:{name,phone,email} } }
 export function toRow(a: any): Lead {
   const ll = a?.leadLog;   // LeadLogs (requirement)
-  const lead = ll?.lead;   // actual lead (name/phone/email)
+  const lead = ll?.lead; 
+  console.log("here is lead", lead, ll)  // actual lead (name/phone/email)
   return {
     id: a.id,              // 🔑 assignment id
     name: lead?.name ?? "—",
@@ -16,7 +17,7 @@ export function toRow(a: any): Lead {
     city: ll?.city ?? "—",
     state: ll?.state ?? "—",
     status: ll?.status,
-    note: a?.note ?? null,
+    note: ll?.note ?? null,
     isPaid: a?.isPaid ?? false,
     recharge: a?.recharge ?? null,
     raw: a,

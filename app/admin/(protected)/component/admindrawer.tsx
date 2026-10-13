@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { UserOption, LeadLog, Assignment } from "../../admin.type";
-import { updateLeadLog } from "@/lib/api/lead";
+import { updateLeadLog, verifyLead } from "@/lib/api/lead";
 import { CloseIcon } from "@/components/dashboard/Icons";
 import { fmtDate } from "../../service/adminservice";
 import { AddressSelect } from "./adminsellerAddress";
@@ -17,35 +17,66 @@ type NewRow = {
   key: string;
   user: UserOption | null;
   addressId: string | null;
-  note: string;
-  isVerified: boolean;
+
 };
 
 const emptyRow = (): NewRow => ({
   key: crypto.randomUUID(),
   user: null,
   addressId: null,
-  note: "",
-  isVerified: false,
+
 });
+
+
 
 export function LeadDetailDrawer({
   lead,
   onClose,
   onSaved,
+  onVerified,  
 }: {
   lead: LeadLog;
   onClose: () => void;
   onSaved: () => void;
+   onVerified?: () => void; 
 }) {
   const existing = lead.assignments ?? [];
   const existingUserIds = useMemo(() => new Set(existing.map((a) => a.userId)), [existing]);
   const remaining = Math.max(0, MAX_SELLERS - existing.length);
+  console.log("here lead", lead)
+
+// 🔒 Agar kisi bhi seller ka status SUCCESS → deal done, no more assigning
+const isDealDone = existing.some(
+  (a) => (a.status ?? "").toUpperCase() === "SUCCESS"
+);
 
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rows, setRows] = useState<NewRow[]>(remaining > 0 ? [emptyRow()] : []);
+  const [verified, setVerified] = useState<boolean>(!!lead.isVerified);
+const [verifiedAt, setVerifiedAt] = useState<string | null>(lead.verifiedAt ?? null);
+const [verifyingBuyer, setVerifyingBuyer] = useState(false);
+const [verifyErr, setVerifyErr] = useState<string | null>(null);
+const [note, setNote] = useState<string>(lead.note ?? "");
+
+async function handleVerifyBuyer() {
+  if (verifyingBuyer || verified) return;
+  if (!note.trim()) { setVerifyErr("Please add the buyer's note first"); return; }  // note zaroori
+  setVerifyingBuyer(true);
+  setVerifyErr(null);
+  try {
+    const res: any = await verifyLead(lead.id, note.trim());   // 👈 note bheja
+    const data = res?.data?.data;
+    setVerified(true);
+    setVerifiedAt(data?.verifiedAt ?? new Date().toISOString());
+    onVerified?.();
+  } catch (e: any) {
+    setVerifyErr(e?.response?.data?.message ?? "Verify failed");
+  } finally {
+    setVerifyingBuyer(false);
+  }
+}
 
   const canAdd = existing.length + rows.length < MAX_SELLERS;
 
@@ -65,27 +96,27 @@ export function LeadDetailDrawer({
     const filled = rows.filter((r) => r.user);
 
     if (filled.length === 0) {
-      setError("Kam se kam ek naya seller select karein");
+      setError("Please select at least one new seller");
       return;
     }
     if (existing.length + filled.length > MAX_SELLERS) {
-      setError(`Max ${MAX_SELLERS} sellers (already ${existing.length} assigned)`);
+      setError(`Maximum ${MAX_SELLERS} sellers allowed (${existing.length} already assigned)`);
       return;
     }
     if (filled.some((r) => !r.addressId)) {
-      setError("Har seller ke liye address select karein");
+      setError("Please select an address for each seller");
       return;
     }
     // naye rows aapas me duplicate na ho
     const ids = filled.map((r) => r.user!.id);
     if (new Set(ids).size !== ids.length) {
-      setError("Ek hi user do baar select nahi kar sakte");
+      setError("You can't select the same user twice");
       return;
     }
     // jo pehle se assigned hai use dobara na bhejo
     const clash = ids.find((id) => existingUserIds.has(id));
     if (clash) {
-      setError("Ye user is lead par pehle se assigned hai");
+      setError("This user is already assigned to this lead");
       return;
     }
 
@@ -93,11 +124,11 @@ export function LeadDetailDrawer({
     try {
       const res = (await updateLeadLog({
         leadLogId: lead.id, // 🔑 ab requirement id (naye LeadLogs nahi banenge)
+    
         assignments: filled.map((r) => ({
           userId: r.user!.id,
           addressId: r.addressId,
-          note: r.note.trim() || null,
-          isVerified: r.isVerified,
+     
         })),
       })) as any;
 
@@ -138,6 +169,7 @@ export function LeadDetailDrawer({
             <Row label="Email" value={lead.lead.emailId ?? "—"} />
             <Row label="Rating" value={lead.lead.rating != null ? String(lead.lead.rating) : "—"} />
             <Row label="Created" value={fmtDate(lead.createdAt)} />
+            <Row label="Note" value={lead.note ?? "—"} />
           </Section>
 
           {/* Requirement */}
@@ -146,13 +178,52 @@ export function LeadDetailDrawer({
             <Row label="City" value={lead.city} />
             <Row label="State" value={lead.state} />
             <Row label="Pincode" value={lead.pinCode} />
-            <Row label="Status" value={lead.status} />
+          </Section>
+                    {/* Buyer verification (assign se pehle zaroori) */}
+                  <Section title="Buyer verification">
+            {verified ? (
+              <div className="space-y-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5">
+                  <p className="text-[12px] font-semibold text-emerald-300">✓ Buyer verified</p>
+                  {verifiedAt && (
+                    <p className="text-[11px] text-slate-400 mt-0.5">on {fmtDate(verifiedAt)}</p>
+                  )}
+                </div>
+                {note && (
+                  <div className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
+                    <p className="text-[11px] text-slate-500 mb-1">Note (sellers ko dikhega)</p>
+                    <p className="text-[13px] text-slate-200 whitespace-pre-wrap">{note}</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-[12px] text-slate-400">
+                  Confirm the buyer over call/WhatsApp, write their statement in the note, then verify. Sellers can only be assigned after verification.
+                </p>
+                <textarea
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  rows={3}
+                  placeholder="What the buyer told you (requirement / statement)…"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
+                />
+                <button
+                  onClick={handleVerifyBuyer}
+                  disabled={verifyingBuyer}
+                  className="w-full text-[13px] font-semibold px-4 py-2.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition disabled:opacity-40"
+                >
+                  {verifyingBuyer ? "Verifying…" : "Verify buyer"}
+                </button>
+                {verifyErr && <p className="text-[12px] text-rose-400">{verifyErr}</p>}
+              </div>
+            )}
           </Section>
 
           {/* Existing assignments (read-only) */}
           <Section title={`Assigned sellers (${existing.length}/${MAX_SELLERS})`}>
             {existing.length === 0 ? (
-              <p className="text-[12px] text-slate-500 py-1">Abhi koi seller assigned nahi.</p>
+              <p className="text-[12px] text-slate-500 py-1">No sellers assigned yet.</p>
             ) : (
               <div className="space-y-2">
                 {existing.map((a) => (
@@ -163,11 +234,10 @@ export function LeadDetailDrawer({
                       </span>
                       <div className="flex gap-1.5">
                         {a.isPaid ? <Badge tone="emerald">Paid</Badge> : <Badge tone="amber">Unpaid</Badge>}
-                        {a.isVerified ? <Badge tone="emerald">Verified</Badge> : <Badge tone="amber">Unverified</Badge>}
                       </div>
                     </div>
                     <p className="text-[11px] text-slate-500">{addrText(a)}</p>
-                    {a.note && <p className="text-[11px] text-slate-400 mt-1">Note: {a.note}</p>}
+                    {lead.note && <p className="text-[11px] text-slate-400 mt-1">Note: {lead.note}</p>}
                   </div>
                 ))}
               </div>
@@ -175,7 +245,23 @@ export function LeadDetailDrawer({
           </Section>
 
           {/* Add new sellers */}
-          {remaining > 0 && (
+         {isDealDone ? (
+  <div className="rounded-lg border border-slate-700 bg-slate-800/40 px-3 py-2.5">
+    <p className="text-[12px] font-semibold text-slate-300">
+      🔒 Deal closed — seller assignment is frozen
+    </p>
+    <p className="text-[11px] text-slate-400 mt-0.5">
+      {(() => {
+        const winner = existing.find(
+          (a) => (a.status ?? "").toUpperCase() === "SUCCESS"
+        );
+        return winner?.user?.userName
+          ? `${winner.user.userName} closed this deal successfully, so no more sellers can be assigned.`
+          : "A seller has closed this deal successfully, so no more sellers can be assigned.";
+      })()}
+    </p>
+  </div>
+) :remaining > 0 && verified && (
             <div>
               {!editing ? (
                 <button
@@ -229,7 +315,7 @@ export function LeadDetailDrawer({
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between">
+                      {/* <div className="flex items-center justify-between">
                         <span className="text-[12px] text-slate-400">Mark as verified</span>
                         <button
                           onClick={() => updateRow(r.key, { isVerified: !r.isVerified })}
@@ -237,9 +323,9 @@ export function LeadDetailDrawer({
                         >
                           <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform ${r.isVerified ? "translate-x-5" : ""}`} />
                         </button>
-                      </div>
+                      </div> */}
 
-                      <div>
+                      {/* <div>
                         <label className="block text-[12px] text-slate-400 mb-1.5">Note</label>
                         <textarea
                           value={r.note}
@@ -248,7 +334,7 @@ export function LeadDetailDrawer({
                           placeholder="Add a note…"
                           className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
                         />
-                      </div>
+                      </div> */}
                     </div>
                   ))}
 
@@ -274,10 +360,11 @@ export function LeadDetailDrawer({
               )}
             </div>
           )}
-
-          {remaining === 0 && (
-            <p className="text-[12px] text-slate-500 text-center">Max 3 sellers assigned. Koi slot nahi bacha.</p>
-          )}
+{remaining === 0 && !isDealDone && (
+  <p className="text-[12px] text-slate-500 text-center">
+    Max 3 sellers assigned. No slots left.
+  </p>
+)}
         </div>
       </div>
     </div>
