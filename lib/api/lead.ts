@@ -47,14 +47,24 @@ export const getPaymentLog = async (query: any)=>{
     return resp
 }
 
-export const updatePaymentStatus = async (rechargeId: string, status: string, utr: string)=>{
-    const token = getAccessToken();
-    const resp = await axiosInstance.patch("/leads/updateRechargeStatus",  
-        { rechargeId, status, ...(utr ? { utr } : {}) },{
-        headers: token ? {Authorization: `Bearer ${token}`}:{}
-    });
-    return resp
-}
+export const updatePaymentStatus = async (
+  rechargeId: string,
+  status: string,
+  utr: string,
+  payerVpa?: string          // ← naya optional param
+) => {
+  const token = getAccessToken();
+  const resp = await axiosInstance.patch("/leads/updateRechargeStatus",
+    {
+      rechargeId,
+      status,
+      ...(utr ? { utr } : {}),
+      ...(payerVpa ? { payerVpa } : {}),   // ← body mein add
+    },
+    { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  );
+  return resp;
+};
 
 export const sendOTPLead = async (phone: string)=>{
     const token = getAccessToken();

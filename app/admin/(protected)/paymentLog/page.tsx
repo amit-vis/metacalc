@@ -80,17 +80,21 @@ function ActionCell({
   log, onMark, isLoading,
 }: {
   log: PaymentLog;
-  onMark: (id: string, status: PaymentStatus, utr?: string) => void;
+  onMark: (id: string, status: PaymentStatus, utr?: string, payerVpa?: string) => void;  // ← payerVpa add
   isLoading: boolean;
 }) {
   const [confirm, setConfirm] = useState<PaymentStatus | null>(null);
   const [utr, setUtr] = useState("");
+   const [payerVpa, setPayerVpa] = useState("");
 
   if (log.PaymentStatus !== "PENDING") {
     return <span className="text-[12px] text-slate-600">No action</span>;
   }
 
   // SUCCESS → UTR zaroori
+  // SUCCESS → UTR zaroori, payerVpa optional
+  const vpaValid = !payerVpa.trim() || /^[\w.\-]+@[\w\-]+$/.test(payerVpa.trim());
+// disabled={isLoading || !utr.trim() || !vpaValid}
   if (confirm === "SUCCESS") {
     return (
       <div className="flex items-center gap-1.5">
@@ -100,16 +104,22 @@ function ActionCell({
           placeholder="Enter UTR"
           className="h-7 w-28 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[11px] text-slate-100 outline-none focus:border-emerald-500/40"
         />
+        <input
+          value={payerVpa}
+          onChange={(e) => setPayerVpa(e.target.value)}
+          placeholder="Payer UPI (optional)"
+          className="h-7 w-32 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[11px] text-slate-100 outline-none focus:border-emerald-500/40"
+        />
         <button
-          disabled={isLoading || !utr.trim()}
-          onClick={() => onMark(log.id, "SUCCESS", utr.trim())}
+          disabled={isLoading || !utr.trim() || !vpaValid}
+          onClick={() => onMark(log.id, "SUCCESS", utr.trim(), payerVpa.trim() || undefined)}
           className="text-[11px] font-medium px-2 py-1 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 transition"
         >
           {isLoading ? "…" : "Verify"}
         </button>
         <button
           disabled={isLoading}
-          onClick={() => { setConfirm(null); setUtr(""); }}
+          onClick={() => { setConfirm(null); setUtr(""); setPayerVpa(""); }}  // ← reset bhi
           className="text-[11px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition"
         >
           Cancel
@@ -199,21 +209,27 @@ export default function PaymentLogPage() {
     fetchLogs();
   }, [fetchLogs]);
 
-const handleMark = async (id: string, newStatus: PaymentStatus, utr?: string) => {
+const handleMark = async (
+  id: string,
+  newStatus: PaymentStatus,
+  utr?: string,
+  payerVpa?: string            // ← naya
+) => {
   setRowLoadingId(id);
   try {
-    const res: any = await updatePaymentStatus(id, newStatus, utr!);
+    const res: any = await updatePaymentStatus(id, newStatus, utr!, payerVpa);  // ← pass
     const paidAfterClose = res?.data?.updatedRecharge?.paidAfterClose;
 
     setLogs((prev) =>
-      prev.map((l) => (l.id === id ? { ...l, PaymentStatus: newStatus, utr: utr ?? l.utr } : l))
+      prev.map((l) =>
+        l.id === id ? { ...l, PaymentStatus: newStatus, utr: utr ?? l.utr } : l
+      )
     );
 
     if (paidAfterClose) {
       alert("⚠️ Ye lead already CLOSED thi — payment unlock nahi hua. Refund/credit due hai.");
     }
   } catch (e: any) {
-    // 409 = duplicate UTR, 400 = UTR missing, etc.
     alert(e?.response?.data?.message ?? "Payment update failed");
   } finally {
     setRowLoadingId(null);

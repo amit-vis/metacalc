@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Contact Us | MetaCalc.in',
-  description: 'Get in touch with the MetaCalc.in team for feedback, suggestions, bug reports, or advertising inquiries. We usually respond within 24-48 hours.',
+  description: 'Get in touch with the MetaCalc.in team for feedback, suggestions, bug reports, buyer/seller queries, or advertising inquiries. We usually respond within 24-48 hours.',
   alternates: {canonical: "https://www.metacalc.in/contact"}
 };
 
@@ -21,7 +21,7 @@ export default function Contact() {
       <div className="bg-[#111827] border border-slate-800 rounded-xl p-6 text-slate-300 text-sm">
         <p className="mb-6">
           Have a question, a feature request, or found a bug? We would love to hear from you! 
-          MetaCalc.in is built and maintained by a small team of engineers passionate about making 
+          MetaCalc.in is built and maintained by a small team passionate about making 
           steel weight calculations fast, accurate, and accessible to everyone in the Indian steel industry.
         </p>
 
@@ -33,6 +33,21 @@ export default function Contact() {
           <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline text-lg">
             support@metacalc.in
           </a>
+        </div>
+
+        {/* ── Registered Business / Office ── */}
+        <h2 className="text-lg font-bold text-slate-100 mt-10 mb-4">Registered Business</h2>
+        <div className="bg-gray-900 border border-slate-700 rounded-lg p-5 max-w-sm mx-auto text-center">
+          <p className="text-slate-100 font-bold text-base">METACALC</p>
+          <p className="text-slate-500 text-[12px] mb-3">Proprietorship · Micro Enterprise (Udyam Registered)</p>
+          <p className="text-slate-400 text-[13px] leading-relaxed">
+            Gram Khurahuriya, Post Devkhaira,<br />
+            Rohtas, Bihar – 821115, India
+          </p>
+          <p className="text-slate-500 text-[12px] mt-3">
+            Udyam Reg. No:{' '}
+            <span className="text-slate-300 font-mono">UDYAM-BR-28-0058765</span>
+          </p>
         </div>
 
         {/* ── What You Can Contact Us About ── */}
@@ -51,9 +66,14 @@ export default function Contact() {
               desc: "Want a new calculator (hex bar, I-beam custom, wire weight) or a new material added? Tell us what you need and we will prioritize it."
             },
             {
+              icon: "🤝",
+              title: "Buyer & Seller Queries",
+              desc: "Questions about posting a requirement, getting seller quotes, or using MetaCalc.in as a seller? Reach out and we will help you get set up."
+            },
+            {
               icon: "📢",
               title: "Advertising & Partnerships",
-              desc: "If you are a steel manufacturer, dealer, or industry tool provider interested in advertising on MetaCalc.in, reach out with your requirements."
+              desc: "If you are a steel manufacturer, dealer, or industry tool provider interested in advertising or partnering with MetaCalc.in, reach out with your requirements."
             },
             {
               icon: "📊",
@@ -84,8 +104,8 @@ export default function Contact() {
           manufacturer catalogs.
         </p>
         <p className="mb-4 leading-relaxed">
-          This tool is used by structural engineers, civil contractors, steel traders, fabricators, and 
-          architecture students across India. We are committed to keeping MetaCalc.in free, fast, and 
+          Alongside the calculators, MetaCalc.in connects genuine buyers with verified sellers — we are a
+          connector, not a steel seller. We are committed to keeping our calculators free, fast, and
           ad-supported — so you never have to pay for accurate weight calculations.
         </p>
 
@@ -96,7 +116,7 @@ export default function Contact() {
           {[
             {
               q: "Do you sell steel or metal products?",
-              a: "No. MetaCalc.in is a free utility tool for weight calculations only. We do not sell, supply, or deal in any metals, pipes, plates, or raw materials. For purchasing steel, please contact your local steel dealer or authorized distributor."
+              a: "No. MetaCalc.in does not sell, supply, or deal in any metals, pipes, plates, or raw materials. Our calculators are a free utility, and our buyer–seller feature only connects you with verified sellers. For purchasing steel, you deal directly with the seller."
             },
             {
               q: "Are your calculations accurate?",
@@ -119,7 +139,7 @@ export default function Contact() {
         </div>
         
         <p className="mt-8 text-center text-xs text-slate-500">
-          * MetaCalc.in is a free utility tool for weight estimation. We do not sell metals or raw materials.
+          * Our calculators are a free utility tool for weight estimation. We do not sell metals or raw materials.
         </p>
       </div>
     </div>

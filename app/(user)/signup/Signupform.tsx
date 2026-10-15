@@ -36,6 +36,10 @@ export default function SignUpForm() {
       const turnstileRef = useRef<HTMLDivElement>(null);
       const widgetIdRef = useRef<string | null>(null);
 
+  // ─── NEW: terms consent (mandatory) ───
+  const [termsChecked, setTermsChecked] = useState(false);
+  const [termsError, setTermsError] = useState<string | null>(null);
+
   function update(key: keyof FormState, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
@@ -143,6 +147,13 @@ export default function SignUpForm() {
       return;
     }
 
+    // ─── NEW: block submit until terms accepted ───
+    if (!termsChecked) {
+      setTermsError("Please accept the Terms, Privacy Policy and Refund Policy to continue.");
+      document.getElementById("terms")?.focus();
+      return;
+    }
+
     const payload = {
       userName: form.name.trim(),
       userMobileNumber: normalizePhone(form.phone)!,
@@ -156,6 +167,7 @@ export default function SignUpForm() {
         }
       ],
       isMetcalc: true,
+      isTermChecked: termsChecked, // ─── NEW ─── (always true here, since submit is blocked otherwise)
       turnstileToken: turnstileToken,
     };
 
@@ -167,7 +179,7 @@ export default function SignUpForm() {
       await sendOtp({ phoneNumber: payload.userMobileNumber, turnstileToken: payload.turnstileToken, isResend: false });
 
       savePending({ identifier: payload.userMobileNumber, type: "phone", flow: "signup" });
-      router.push("/verify-otp");
+      router.push(`/verify-otp?phone=${payload.userMobileNumber}`);
     } catch (err) {
       setSubmitError(errorMessage(err, "Couldn't create your account. Try again in a moment."));
       setLoading(false);
@@ -282,10 +294,40 @@ export default function SignUpForm() {
         </Field>
       </div>
 
+      {/* ─── NEW: mandatory terms consent ─── */}
+      <div>
+        <label htmlFor="terms" className="flex items-start gap-2.5 text-[12px] leading-relaxed text-slate-400 cursor-pointer">
+          <input
+            id="terms"
+            name="terms"
+            type="checkbox"
+            checked={termsChecked}
+            onChange={(e) => { setTermsChecked(e.target.checked); setTermsError(null); }}
+            aria-invalid={!!termsError}
+            aria-describedby={termsError ? "terms-error" : undefined}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-orange-500"
+          />
+          <span>
+            I agree to the{" "}
+            <a href="/disclaimer" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">Terms of Use</a>,{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">Privacy Policy</a>, and{" "}
+            <a href="/refund-policy" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">Return &amp; Refund Policy</a>.
+          </span>
+        </label>
+        {termsError && (
+          <p id="terms-error" className="mt-1.5 text-[12px] text-rose-400">{termsError}</p>
+        )}
+      </div>
+
       {submitError && <FormAlert tone="error">{submitError}</FormAlert>}
       <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
 
-      <PrimaryButton type="submit" loading={loading} loadingText="Creating account…" disabled={pinStatus === "loading" || !turnstileToken}>
+      <PrimaryButton
+        type="submit"
+        loading={loading}
+        loadingText="Creating account…"
+        disabled={pinStatus === "loading" || !turnstileToken || !termsChecked}
+      >
         Sign up
       </PrimaryButton>
     </form>

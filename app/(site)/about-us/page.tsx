@@ -157,8 +157,21 @@ export default function AboutUs() {
           <p className="text-slate-500 text-xs mt-2">We usually respond within 24–48 hours.</p>
         </div>
 
+        {/* ── Business identity ── */}
+        <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-4 text-center max-w-sm mx-auto">
+          <p className="text-slate-100 font-bold">METACALC</p>
+          <p className="text-slate-500 text-[11px] mb-2">Proprietorship · Micro Enterprise (Udyam Registered)</p>
+          <p className="text-slate-400 text-[12px] leading-relaxed">
+            Gram Khurahuriya, Post Devkhaira,<br />
+            Rohtas, Bihar – 821115, India
+          </p>
+          <p className="text-slate-500 text-[11px] mt-2">
+            Udyam Reg. No: <span className="text-slate-300 font-mono">UDYAM-BR-28-0058765</span>
+          </p>
+        </div>
+
         <p className="mt-8 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} MetaCalc.in — Free Online Metal Weight Calculator for India
+          © {new Date().getFullYear()} MetaCalc.in — Operated by METACALC · Free Online Metal Weight Calculator for India
         </p>
       </div>
     </div>
