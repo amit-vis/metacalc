@@ -217,8 +217,8 @@ export default function SignUpForm() {
         />
       </Field>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="phone" label="Mobile number" error={errors.phone} hint="OTP will be sent here.">
+         <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="phone" label="Mobile number" error={errors.phone} hint="Enter your WhatsApp number — OTP comes on WhatsApp (may be from a +1 number during testing).">
           <input
             id="phone"
             name="phone"
@@ -248,6 +248,23 @@ export default function SignUpForm() {
             className={inputClass}
           />
         </Field>
+      </div>
+
+      {/* +1 international number notice — grid ke bahar, full width */}
+      <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+        <span className="text-amber-400 text-[13px] mt-0.5">ℹ️</span>
+        <div className="text-amber-200/90 text-[11px] leading-relaxed">
+          <p>
+            Your OTP arrives on WhatsApp, and may come from an{" "}
+            <strong>international (+1) number</strong>. Don&apos;t worry — this is{" "}
+            <strong>Metacalc&apos;s official testing number</strong>, not a scam.
+          </p>
+          <p className="mt-1">
+            Aapka OTP WhatsApp par aayega, aur ek <strong>international (+1) number</strong>{" "}
+            se aa sakta hai. Ghabraayein nahi — yeh{" "}
+            <strong>Metacalc ka official testing number</strong> hai, koi scam nahi.
+          </p>
+        </div>
       </div>
 
       <Field id="organization" label="Organization name" optional>

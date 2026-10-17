@@ -18,5 +18,5 @@ export type Lead = {
 
 /* ─── config — apni real values daal ─── */
 export const UNLOCK_AMOUNT = 249;
-export const UPI_ID = "metacalc@upi";            // TODO
-export const WHATSAPP_NUMBER = "919999999999";   // TODO (country code + number, no "+")
+export const UPI_ID = "917580946569@waicici";            // TODO
+export const WHATSAPP_NUMBER = "9174128063";   // TODO (country code + number, no "+")

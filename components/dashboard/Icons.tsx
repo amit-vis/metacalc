@@ -1,4 +1,9 @@
 // components/dashboard/icons.tsx
+"use client";
+import { QRCodeSVG } from "qrcode.react";
+
+// component ke andar, return se pehle:
+
 
 const sw = {
   strokeWidth: 2,
@@ -112,27 +117,7 @@ export function CloseIcon() {
   );
 }
 
-export function QrPlaceholder() {
-  // decorative QR-looking grid — replace with your real UPI QR <img/>
-  const cells = 11;
-  const rand = (i: number) => (Math.sin(i * 12.9898) * 43758.5453) % 1 > 0.5;
-  return (
-    <svg viewBox={`0 0 ${cells} ${cells}`} className="h-full w-full" shapeRendering="crispEdges">
-      <rect width={cells} height={cells} fill="#fff" />
-      {Array.from({ length: cells * cells }).map((_, i) => {
-        const x = i % cells;
-        const y = Math.floor(i / cells);
-        return rand(i) ? <rect key={i} x={x} y={y} width="1" height="1" fill="#0f172a" /> : null;
-      })}
-      {[[0, 0], [cells - 3, 0], [0, cells - 3]].map(([fx, fy], k) => (
-        <g key={k}>
-          <rect x={fx} y={fy} width="3" height="3" fill="#0f172a" />
-          <rect x={fx + 1} y={fy + 1} width="1" height="1" fill="#fff" />
-        </g>
-      ))}
-    </svg>
-  );
-}
+
 
 export function WalletIcon() {
   return (

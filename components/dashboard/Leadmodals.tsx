@@ -1,8 +1,9 @@
 "use client";
 
 import Modal from "./Modal";
-import { WhatsAppIcon, QrPlaceholder } from "./Icons";
+import { WhatsAppIcon } from "./Icons";
 import { Lead, UNLOCK_AMOUNT, UPI_ID } from "./types";
+import { QRCodeSVG } from "qrcode.react";
 // ❌ useState aur updateLeadStatus ka import hata diya — ab use nahi ho raha
 
 const DEAL_STATUS_OPTIONS = [
@@ -132,6 +133,9 @@ export function PaymentModal({
   onConfirm: (lead: Lead) => void;
   onClose: () => void;
 }) {
+    const upiString = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(
+  "Metacalc"
+)}&am=${UNLOCK_AMOUNT}&cu=INR&tn=${encodeURIComponent(`Unlock lead ${lead.id}`)}`;
   return (
     <Modal title="Unlock this lead" onClose={onClose}>
       <p className="text-slate-400 text-[13px] mb-4">
@@ -141,7 +145,12 @@ export function PaymentModal({
 
       <div className="flex flex-col items-center">
         <div className="h-44 w-44 rounded-lg bg-white p-2">
-          <QrPlaceholder />
+            <QRCodeSVG
+    value={upiString}
+    size={160}
+    level="M"
+    className="h-full w-full"
+  />
         </div>
         <p className="mt-3 text-[13px] text-slate-300">
           UPI: <span className="font-mono text-slate-100">{UPI_ID}</span>

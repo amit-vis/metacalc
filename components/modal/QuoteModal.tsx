@@ -161,22 +161,22 @@ export default function QuoteModal({
     const turnstileRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<string | null>(null);
     // ─── OTP flow ───
-const [otpSent, setOtpSent] = useState(false);
-const [otp, setOtp] = useState("");
-const [phoneVerified, setPhoneVerified] = useState(false);
-const [otpSending, setOtpSending] = useState(false);
-const [otpVerifying, setOtpVerifying] = useState(false);
-const [otpError, setOtpError] = useState("");
+    const [otpSent, setOtpSent] = useState(false);
+    const [otp, setOtp] = useState("");
+    const [phoneVerified, setPhoneVerified] = useState(false);
+    const [otpSending, setOtpSending] = useState(false);
+    const [otpVerifying, setOtpVerifying] = useState(false);
+    const [otpError, setOtpError] = useState("");
 
     // known existing user → prefill + lock
- useEffect(() => {
-  if (existingUser) {
-    setName(existingUser.name);
-    setPhone(existingUser.phone);
-    setLocked(true);
-    setPhoneVerified(true);   // 🔑 existing user ka phone already verified
-  }
-}, [existingUser]);
+    useEffect(() => {
+        if (existingUser) {
+            setName(existingUser.name);
+            setPhone(existingUser.phone);
+            setLocked(true);
+            setPhoneVerified(true);   // 🔑 existing user ka phone already verified
+        }
+    }, [existingUser]);
 
     useEffect(() => {
         if (open && defaultRequirement) setRequirement(defaultRequirement);
@@ -212,55 +212,55 @@ const [otpError, setOtpError] = useState("");
     }, [open]);
 
     function handlePhoneChange(val: string) {
-  const clean = val.replace(/\D/g, "").slice(0, 10);
-  setPhone(clean);
-  // phone badla → sab reset
-  if (phoneVerified || otpSent) {
-    setPhoneVerified(false);
-    setOtpSent(false);
-    setOtp("");
-    setOtpError("");
-  }
-}
-
-const cleanPhoneNow = phone.replace(/\D/g, "");
-
-async function handleSendOtp() {
-  if (cleanPhoneNow.length !== 10) return;
-  setOtpSending(true);
-  setOtpError("");
-  try {
-    const res = await sendOTPLead(cleanPhoneNow);
-    if (res?.data?.success ?? res?.status === 200) {
-      setOtpSent(true);
-    } else {
-      setOtpError(res?.data?.message ?? "Failed to send OTP");
+        const clean = val.replace(/\D/g, "").slice(0, 10);
+        setPhone(clean);
+        // phone badla → sab reset
+        if (phoneVerified || otpSent) {
+            setPhoneVerified(false);
+            setOtpSent(false);
+            setOtp("");
+            setOtpError("");
+        }
     }
-  } catch (e: any) {
-    setOtpError(e?.response?.data?.message ?? "Failed to send OTP");
-  } finally {
-    setOtpSending(false);
-  }
-}
 
-async function handleVerifyOtp() {
-  if (otp.length !== 6) return;
-  setOtpVerifying(true);
-  setOtpError("");
-  try {
-    const res = await verifyOtpLead({ phone: cleanPhoneNow, otp });
-    if (res?.data?.success ?? res?.status === 200) {
-      setPhoneVerified(true);
-      setOtpSent(false); // input hata do, ab verified
-    } else {
-      setOtpError(res?.data?.message ?? "Wrong OTP");
+    const cleanPhoneNow = phone.replace(/\D/g, "");
+
+    async function handleSendOtp() {
+        if (cleanPhoneNow.length !== 10) return;
+        setOtpSending(true);
+        setOtpError("");
+        try {
+            const res = await sendOTPLead(cleanPhoneNow);
+            if (res?.data?.success ?? res?.status === 200) {
+                setOtpSent(true);
+            } else {
+                setOtpError(res?.data?.message ?? "Failed to send OTP");
+            }
+        } catch (e: any) {
+            setOtpError(e?.response?.data?.message ?? "Failed to send OTP");
+        } finally {
+            setOtpSending(false);
+        }
     }
-  } catch (e: any) {
-    setOtpError(e?.response?.data?.message ?? "Wrong OTP");
-  } finally {
-    setOtpVerifying(false);
-  }
-}
+
+    async function handleVerifyOtp() {
+        if (otp.length !== 6) return;
+        setOtpVerifying(true);
+        setOtpError("");
+        try {
+            const res = await verifyOtpLead({ phone: cleanPhoneNow, otp });
+            if (res?.data?.success ?? res?.status === 200) {
+                setPhoneVerified(true);
+                setOtpSent(false); // input hata do, ab verified
+            } else {
+                setOtpError(res?.data?.message ?? "Wrong OTP");
+            }
+        } catch (e: any) {
+            setOtpError(e?.response?.data?.message ?? "Wrong OTP");
+        } finally {
+            setOtpVerifying(false);
+        }
+    }
 
     // pincode → city/state auto-fill (non-editable)
     useEffect(() => {
@@ -296,10 +296,10 @@ async function handleVerifyOtp() {
 
     const handleSubmit = async () => {
         setTouched(true);
-  if (!isValid) return;
-  if (!phoneVerified) return;      // 🔑 verified bina submit nahi
-  if (!turnstileToken) return;
-  setSubmitting(true);
+        if (!isValid) return;
+        if (!phoneVerified) return;      // 🔑 verified bina submit nahi
+        if (!turnstileToken) return;
+        setSubmitting(true);
         setSubmitting(true);
         try {
             await onSubmit({ name: name.trim(), phoneNumber: cleanPhone, requirement, pinCode: pincode.replace(/\D/g, ""), city, state, turnstileToken });
@@ -307,28 +307,28 @@ async function handleVerifyOtp() {
         } finally { setSubmitting(false); }
     };
 
-  const close = () => {
-  onClose();
-  setTimeout(() => {
-    setSubmitted(false);
-    setTouched(false);
-    if (!existingUser) {
-      setName("");
-      setPhone("");
-      setLocked(false);
-      setPhoneVerified(false);   // 🔑
-    }
-    // OTP reset
-    setOtpSent(false);
-    setOtp("");
-    setOtpError("");
-    setRequirement(defaultRequirement || "");
-    setPincode("");
-    setCity("");
-    setState("");
-    setPinError("");
-  }, 200);
-};
+    const close = () => {
+        onClose();
+        setTimeout(() => {
+            setSubmitted(false);
+            setTouched(false);
+            if (!existingUser) {
+                setName("");
+                setPhone("");
+                setLocked(false);
+                setPhoneVerified(false);   // 🔑
+            }
+            // OTP reset
+            setOtpSent(false);
+            setOtp("");
+            setOtpError("");
+            setRequirement(defaultRequirement || "");
+            setPincode("");
+            setCity("");
+            setState("");
+            setPinError("");
+        }, 200);
+    };
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -350,8 +350,20 @@ async function handleVerifyOtp() {
                         <div className="text-4xl mb-3">✅</div>
                         <h4 className="text-slate-100 font-bold text-[16px] mb-1">Request Submitted!</h4>
                         <p className="text-slate-400 text-[13px]">
-    Our team will call you within 2 hours (we call between 10 AM and 7 PM, any day) to confirm your requirement and connect you with verified sellers.
+                            Our team will call you within 2 hours (we call between 10 AM and 7 PM, any day) to confirm your requirement and connect you with verified sellers.
                         </p>
+                        <div className="mt-4 mx-auto max-w-[320px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left">
+    <p className="text-amber-200/90 text-[11px] leading-relaxed">
+        📩 A confirmation is being sent on WhatsApp from an{" "}
+        <strong>international (+1) number</strong> — it&apos;s{" "}
+        <strong>Metacalc&apos;s official testing number</strong>, not a scam.
+    </p>
+    <p className="text-amber-200/90 text-[11px] leading-relaxed mt-1">
+        📩 WhatsApp par confirmation ek <strong>international (+1) number</strong> se
+        bheja ja raha hai — yeh <strong>Metacalc ka official testing number</strong>{" "}
+        hai, koi scam nahi.
+    </p>
+</div>
                         <button onClick={close} className="mt-5 px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-[13px] font-bold">Done</button>
                     </div>
                 ) : (
@@ -378,61 +390,85 @@ async function handleVerifyOtp() {
                             </Field>
 
                             <Field label="Phone Number" locked={locked}>
-  <div className="flex gap-2">
-    <input
-      value={phone}
-      inputMode="numeric"
-      readOnly={locked || phoneVerified}
-      onChange={(e) => handlePhoneChange(e.target.value)}
-      placeholder="10-digit mobile number"
-      className={inputCls(touched && errs.phone, locked || phoneVerified)}
-    />
-    {!locked && !phoneVerified && (
-      <button
-        type="button"
-        onClick={handleSendOtp}
-        disabled={cleanPhoneNow.length !== 10 || otpSending}
-        className="shrink-0 px-3 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
-      >
-        {otpSending ? "Sending…" : otpSent ? "Resend" : "Send OTP"}
-      </button>
+                                <div className="flex gap-2">
+                                    <input
+                                        value={phone}
+                                        inputMode="numeric"
+                                        readOnly={locked || phoneVerified}
+                                        onChange={(e) => handlePhoneChange(e.target.value)}
+                                        placeholder="WhatsApp number (10-digit)"
+                                        className={inputCls(touched && errs.phone, locked || phoneVerified)}
+                                    />
+                                    {!locked && !phoneVerified && (
+                                        <button
+                                            type="button"
+                                            onClick={handleSendOtp}
+                                            disabled={cleanPhoneNow.length !== 10 || otpSending}
+                                            className="shrink-0 px-3 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
+                                        >
+                                            {otpSending ? "Sending…" : otpSent ? "Resend" : "Send OTP"}
+                                        </button>
+                                    )}
+                                    {phoneVerified && (
+                                        <span className="shrink-0 flex items-center gap-1 px-2 text-emerald-400 text-[12px] font-semibold">
+                                            ✓ Verified
+                                        </span>
+                                    )}
+                                </div>
+                                   {!phoneVerified && (
+        <p className="mt-1 flex items-center gap-1 text-emerald-400 text-[11px]">
+            <span>💬</span> Enter your WhatsApp number — OTP will be sent on WhatsApp only.
+        </p>
     )}
-    {phoneVerified && (
-      <span className="shrink-0 flex items-center gap-1 px-2 text-emerald-400 text-[12px] font-semibold">
-        ✓ Verified
-      </span>
-    )}
-  </div>
-  {touched && errs.phone && <Err>Enter a valid 10-digit number</Err>}
+                                {touched && errs.phone && <Err>Enter a valid 10-digit number</Err>}
 
-  {/* OTP input — tab dikhega jab OTP bheja ho aur verified na ho */}
-  {otpSent && !phoneVerified && (
-    <div className="mt-2 flex gap-2">
-      <input
-        value={otp}
-        inputMode="numeric"
-        onChange={(e) => {
-          setOtp(e.target.value.replace(/\D/g, "").slice(0, 6));
-          setOtpError("");
-        }}
-        placeholder="Enter 6-digit OTP"
-        className={inputCls(false, false)}
-      />
-      <button
-        type="button"
-        onClick={handleVerifyOtp}
-        disabled={otp.length !== 6 || otpVerifying}
-        className="shrink-0 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
-      >
-        {otpVerifying ? "Verifying…" : "Verify"}
-      </button>
+                                {/* OTP input — tab dikhega jab OTP bheja ho aur verified na ho */}
+                                {otpSent && !phoneVerified && (
+                                    <div className="mt-2 flex gap-2">
+                                        <input
+                                            value={otp}
+                                            inputMode="numeric"
+                                            onChange={(e) => {
+                                                setOtp(e.target.value.replace(/\D/g, "").slice(0, 6));
+                                                setOtpError("");
+                                            }}
+                                            placeholder="Enter 6-digit OTP"
+                                            className={inputCls(false, false)}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={handleVerifyOtp}
+                                            disabled={otp.length !== 6 || otpVerifying}
+                                            className="shrink-0 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition whitespace-nowrap"
+                                        >
+                                            {otpVerifying ? "Verifying…" : "Verify"}
+                                        </button>
+                                    </div>
+                                )}
+                                
+                                {otpError && <Err>{otpError}</Err>}
+                                {otpSent && !phoneVerified && !otpError && (
+                                    <p className="text-slate-500 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
+                                )}
+                                {/* +1 international number notice — OTP bhejne ke baad dikhega */}
+{otpSent && !phoneVerified && (
+    <div className="mt-2 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+        <span className="text-amber-400 text-[13px] mt-0.5">ℹ️</span>
+        <div className="text-amber-200/90 text-[11px] leading-relaxed">
+            <p>
+                Your OTP may arrive from an <strong>international (+1) number</strong> on
+                WhatsApp. Don&apos;t worry — this is <strong>Metacalc&apos;s official
+                testing number</strong>, not a scam.
+            </p>
+            <p className="mt-1">
+                Aapka OTP WhatsApp par ek <strong>international (+1) number</strong> se aa
+                sakta hai. Ghabraayein nahi — yeh <strong>Metacalc ka official testing
+                number</strong> hai, koi scam nahi.
+            </p>
+        </div>
     </div>
-  )}
-  {otpError && <Err>{otpError}</Err>}
-  {otpSent && !phoneVerified && !otpError && (
-    <p className="text-slate-500 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
-  )}
-</Field>
+)}
+                            </Field>
 
                             <SearchableSelect
                                 label="Requirement"
@@ -467,13 +503,13 @@ async function handleVerifyOtp() {
 
                         <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
 
-                       <button
-  onClick={handleSubmit}
-  disabled={submitting || !turnstileToken || !phoneVerified}
-  className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition"
->
-  {submitting ? "Submitting…" : !phoneVerified ? "Verify phone to submit" : "Submit Requirement →"}
-</button>
+                        <button
+                            onClick={handleSubmit}
+                            disabled={submitting || !turnstileToken || !phoneVerified}
+                            className="w-full mt-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white text-[14px] font-bold transition"
+                        >
+                            {submitting ? "Submitting…" : !phoneVerified ? "Verify phone to submit" : "Submit Requirement →"}
+                        </button>
                         <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
                     </div>
                 )}

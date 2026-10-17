@@ -96,8 +96,25 @@ export default function SignInForm() {
           aria-describedby={error ? "identifier-error" : "identifier-hint"}
           className={inputClass}
         />
+        
       </Field>
        <div ref={turnstileRef} className="mt-4 flex justify-center min-h-[65px]" />
+       {/* +1 international number notice */}
+<div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+  <span className="text-amber-400 text-[13px] mt-0.5">ℹ️</span>
+  <div className="text-amber-200/90 text-[11px] leading-relaxed">
+    <p>
+      Your OTP arrives on WhatsApp and may come from an{" "}
+      <strong>international (+1) number</strong> — it&apos;s{" "}
+      <strong>Metacalc&apos;s official testing number</strong>, not a scam.
+    </p>
+    <p className="mt-1">
+      Aapka OTP WhatsApp par aayega aur ek <strong>international (+1) number</strong>{" "}
+      se aa sakta hai — yeh <strong>Metacalc ka official testing number</strong> hai,
+      koi scam nahi.
+    </p>
+  </div>
+</div>
 
       <PrimaryButton type="submit" loading={loading} loadingText="Sending OTP…" disabled={!turnstileToken}>
         Send OTP
