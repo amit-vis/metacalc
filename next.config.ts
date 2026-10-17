@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
 
   allowedDevOrigins: [
     "http://localhost:5500",
-    "http://localhost:3000"
+    "http://localhost:3000",
+    "https://app.metacalc.in"
   ],
 };
 
