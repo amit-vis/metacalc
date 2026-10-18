@@ -11,33 +11,30 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
-    try {
-      const res = await adminloggedin({email, password})
-      if (res.status === 200) {
-        setEmail("")
-        setPassword("")
-        if(res.data.user.isAdmin){
-          router.push("/admin/dashboard");
-        }else{
-          router.push("/dashboard")
-        }
-      
-      }
-      setError(res.data.error || "Login failed");
-        return;
+  try {
+    // adminloggedin ab backend ki JSON body (data) return karta hai
+    const data = await adminloggedin({ email, password });
 
-      
-    } catch {
-      setError("Something went wrong");
-    } finally {
-      setLoading(false);
+    setEmail("");
+    setPassword("");
+
+    if (data?.user?.isAdmin) {
+      router.push("/admin/dashboard");
+    } else {
+      router.push("/dashboard");
     }
-  };
+  } catch (err) {
+    // asli backend message dikhao: "Admin not found" / "Invalid credentials"
+    setError(err instanceof Error ? err.message : "Login failed");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div style={styles.wrapper}>

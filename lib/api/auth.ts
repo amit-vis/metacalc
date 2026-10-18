@@ -11,7 +11,7 @@ const CODE_MESSAGES: Record<string, string> = {
   BACKEND_UNREACHABLE: "Server is not reachable. Try again in a moment.",
 };
 
-function toError(err: unknown, fallback: string): Error {
+export function toError(err: unknown, fallback: string): Error {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as Record<string, unknown> | undefined;
     if (!err.response) return new Error("Network error. Check your connection and try again.");
