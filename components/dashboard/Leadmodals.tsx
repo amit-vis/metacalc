@@ -1,9 +1,13 @@
 "use client";
-
+import dynamic from "next/dynamic";
 import Modal from "./Modal";
 import { WhatsAppIcon } from "./Icons";
 import { Lead, UNLOCK_AMOUNT, UPI_ID } from "./types";
-import { QRCodeSVG } from "qrcode.react";
+
+const QRCodeSVG = dynamic(
+  () => import("qrcode.react").then((m) => m.QRCodeSVG),
+  { ssr: false }
+);
 // ❌ useState aur updateLeadStatus ka import hata diya — ab use nahi ho raha
 
 const DEAL_STATUS_OPTIONS = [

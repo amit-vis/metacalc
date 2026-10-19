@@ -1,6 +1,5 @@
 // components/dashboard/icons.tsx
 "use client";
-import { QRCodeSVG } from "qrcode.react";
 
 // component ke andar, return se pehle:
 
