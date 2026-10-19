@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Header, Sidebar, Footer } from '@/components/Navigation';
-import { AD } from '@/components/ui';
+// import { AD } from '@/components/ui';
 import { PWAInstallBanner, PWARegister } from '@/components/component/PWAComponents';
 import './globals.css';
 
