@@ -55,7 +55,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       {/* ── Standard Selector ── */}
       <div className="flex gap-2 mb-3 flex-wrap">
@@ -131,7 +131,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["NB", "NB (mm)", "OD (mm)", "WT (mm)", "Wt/m (kg)", `${lengthM}m Wt (kg)`].map(h => (
-                  <th key={h} className="px-3 py-3 text-left text-slate-500 font-semibold border-b border-slate-800 whitespace-nowrap">
+                  <th key={h} className="px-3 py-3 text-left text-slate-400 font-semibold border-b border-slate-800 whitespace-nowrap">
                     {h}
                   </th>
                 ))}
@@ -150,7 +150,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
                       <td className="px-3 py-2.5 text-slate-200 font-mono font-semibold">{c.kgPerM.toFixed(2)}</td>
                       <td className="px-3 py-2.5 text-green-400 font-mono font-bold">{(c.kgPerM * lengthM).toFixed(2)}</td>
                     </>) : (
-                      <td colSpan={3} className="px-3 py-2.5 text-slate-600 text-center text-[11px]">Not listed for this class</td>
+                      <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[11px]">Not listed for this class</td>
                     )}
                   </tr>
                 );
@@ -161,7 +161,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
                     <td className="px-3 py-2.5 text-orange-500 font-mono font-bold">{pipe.nb}</td>
                     <td className="px-3 py-2.5 text-slate-400 font-mono">{pipe.nbMM}</td>
                     <td className="px-3 py-2.5 text-slate-400 font-mono">{pipe.od}</td>
-                    <td colSpan={3} className="px-3 py-2.5 text-slate-600 text-center text-[11px]">Not available in {schedule}</td>
+                    <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[11px]">Not available in {schedule}</td>
                   </tr>
                 );
                 const weightPerM = calcWeight(pipe.od, wt);
@@ -179,7 +179,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="text-slate-600 text-[11px] px-3 py-2 border-t border-slate-800">
+        <p className="text-slate-400 text-[11px] px-3 py-2 border-t border-slate-800">
           {standard === "IS"
             ? `IS 1239 (Part 1):2004 nominal weights. ${IS1239_NOTE}`
             : "ASME B36.10 dimensions; weight calculated at 7850 kg/m³. SCH 10 small-bore values follow B36.19 (10S)."}
@@ -259,7 +259,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
           <thead>
             <tr className="bg-slate-900">
               {["Size", "Common Application", "Typical Class / Schedule"].map(h => (
-                <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
@@ -279,7 +279,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             ))}
           </tbody>
         </table>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Typical guidance only — the project specification decides. Standard supply length for IS 1239 pipes 
           is 6 metres; seamless pipes are often supplied in random lengths, and 12-metre lengths are available on order.
         </p>

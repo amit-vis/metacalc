@@ -109,7 +109,7 @@ export default function AccountSettingsPage() {
                   <h2 className="text-[14px] font-semibold text-slate-100">
                     Manage Your Account
                   </h2>
-                  <p className="text-[12px] text-slate-500 mt-0.5">
+                  <p className="text-[12px] text-slate-400 mt-0.5">
                     These actions affect your entire account. Please read
                     carefully before proceeding.
                   </p>
@@ -123,7 +123,7 @@ export default function AccountSettingsPage() {
                     <p className="text-[13px] font-medium text-slate-100">
                       Deactivate Account
                     </p>
-                    <p className="text-[12px] text-slate-500 mt-1 max-w-sm">
+                    <p className="text-[12px] text-slate-400 mt-1 max-w-sm">
                       Temporarily pause your account. All activity stops but your
                       data is preserved. Contact support anytime to reactivate.
                     </p>
@@ -142,7 +142,7 @@ export default function AccountSettingsPage() {
                     <p className="text-[13px] font-medium text-red-400">
                       Delete Account
                     </p>
-                    <p className="text-[12px] text-slate-500 mt-1 max-w-sm">
+                    <p className="text-[12px] text-slate-400 mt-1 max-w-sm">
                       Permanently delete your account and all data. You have 15
                       days to contact support to recover it — after that,
                       deletion is irreversible.
@@ -220,7 +220,7 @@ export default function AccountSettingsPage() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                   <ChevronDownIcon />
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function AccountSettingsPage() {
                   value={otherReason}
                   onChange={(e) => setOtherReason(e.target.value)}
                   placeholder="Tell us what went wrong..."
-                  className="w-full h-11 bg-slate-950 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-amber-500/50 transition"
+                  className="w-full h-11 bg-slate-950 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-amber-500/50 transition"
                 />
               </div>
             )}

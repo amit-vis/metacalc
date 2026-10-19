@@ -340,9 +340,9 @@ export default function QuoteModal({
                 <div className="flex items-start justify-between px-5 pt-5 pb-3 border-b border-slate-800">
                     <div>
                         <h3 className="text-slate-100 text-[17px] font-extrabold">Get Seller Quotes</h3>
-                        <p className="text-slate-500 text-[12px] mt-0.5">Tell us what you need — verified sellers will send you quotes.</p>
+                        <p className="text-slate-400 text-[12px] mt-0.5">Tell us what you need — verified sellers will send you quotes.</p>
                     </div>
-                    <button onClick={close} className="text-slate-500 hover:text-slate-300 text-xl leading-none p-1">✕</button>
+                    <button onClick={close} className="text-slate-400 hover:text-slate-300 text-xl leading-none p-1">✕</button>
                 </div>
 
                 {submitted ? (
@@ -448,7 +448,7 @@ export default function QuoteModal({
                                 
                                 {otpError && <Err>{otpError}</Err>}
                                 {otpSent && !phoneVerified && !otpError && (
-                                    <p className="text-slate-500 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
+                                    <p className="text-slate-400 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
                                 )}
                                 {/* +1 international number notice — OTP bhejne ke baad dikhega */}
 {otpSent && !phoneVerified && (
@@ -485,7 +485,7 @@ export default function QuoteModal({
                                     <input value={pincode} inputMode="numeric"
                                         onChange={e => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                                         placeholder="6-digit area pincode" className={inputCls(touched && errs.pincode, false)} />
-                                    {pinLoading && <span className="absolute right-3 top-2.5 text-[11px] text-slate-500">loading…</span>}
+                                    {pinLoading && <span className="absolute right-3 top-2.5 text-[11px] text-slate-400">loading…</span>}
                                 </div>
                                 {pinError && <Err>{pinError}</Err>}
                                 {touched && errs.pincode && !pinError && <Err>Enter a valid pincode</Err>}
@@ -510,7 +510,7 @@ export default function QuoteModal({
                         >
                             {submitting ? "Submitting…" : !phoneVerified ? "Verify phone to submit" : "Submit Requirement →"}
                         </button>
-                        <p className="text-center text-slate-600 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
+                        <p className="text-center text-slate-400 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
                     </div>
                 )}
             </div>
@@ -523,7 +523,7 @@ function Field({ label, locked, children }: { label: string; locked?: boolean; c
     return (
         <div>
             <label className="block text-slate-400 text-[12px] mb-1">
-                {label}{locked && <span className="ml-1 text-[10px] text-slate-600">(locked)</span>}
+                {label}{locked && <span className="ml-1 text-[10px] text-slate-400">(locked)</span>}
             </label>
             {children}
         </div>
@@ -536,5 +536,5 @@ function inputCls(error?: boolean, locked?: boolean) {
     const base = "w-full px-3 py-2 rounded-lg text-[13px] outline-none transition border";
     if (locked) return `${base} bg-slate-900/60 text-slate-400 cursor-not-allowed border-slate-800`;
     const border = error ? "border-red-500/60" : "border-slate-700 focus:border-orange-500/60";
-    return `${base} bg-gray-900 text-slate-100 placeholder:text-slate-600 ${border}`;
+    return `${base} bg-gray-900 text-slate-100 placeholder:text-slate-400 ${border}`;
 }

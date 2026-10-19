@@ -52,7 +52,7 @@ export default function AdminNavbar({ active }: { active: "assign" | "payments" 
           </svg>
         </div>
         <span className="text-[14px] font-bold text-slate-100">
-          YourApp <span className="text-slate-500 font-medium">Admin</span>
+          YourApp <span className="text-slate-400 font-medium">Admin</span>
         </span>
       </Link>
 
@@ -94,7 +94,7 @@ export default function AdminNavbar({ active }: { active: "assign" | "payments" 
                   {user.userName}
                 </p>
                 {user?.phoneNumber && (
-                  <p className="text-[11px] text-slate-500 truncate">
+                  <p className="text-[11px] text-slate-400 truncate">
                     {user.phoneNumber}
                   </p>
                 )}

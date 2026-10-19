@@ -43,7 +43,7 @@ export function AddressSelect({
 
   if (loading) {
     return (
-      <div className="h-10 flex items-center px-3 text-[12px] text-slate-500 bg-slate-900 border border-slate-800 rounded-lg">
+      <div className="h-10 flex items-center px-3 text-[12px] text-slate-400 bg-slate-900 border border-slate-800 rounded-lg">
         Loading addresses…
       </div>
     );

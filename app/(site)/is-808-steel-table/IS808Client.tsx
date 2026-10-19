@@ -22,7 +22,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       {/* ── Filters ── */}
       <div className="rounded-xl p-4 bg-gray-900 border border-slate-800 mb-4">
@@ -53,7 +53,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
           placeholder="Search section… e.g. ISMB 200, ISA 100"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[13px] placeholder:text-slate-600 focus:outline-none focus:border-orange-500"
+          className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[13px] placeholder:text-slate-400 focus:outline-none focus:border-orange-500"
         />
       </div>
 
@@ -63,7 +63,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
           <thead>
             <tr className="bg-slate-900/80">
               {["Section", "Type", "Depth", "Flange W", "Web t", "Flange t", "Wt/m (kg)", "Area (cm²)", "Ixx (cm⁴)", "Iyy (cm⁴)", "Zxx (cm³)", "Zyy (cm³)", "rxx (cm)", "ryy (cm)", "r min (cm)", "Cz (cm)"].map(h => (
-                <th key={h} className="px-2 py-2 text-left text-slate-500 border-b border-slate-800 whitespace-nowrap">{h}</th>
+                <th key={h} className="px-2 py-2 text-left text-slate-400 border-b border-slate-800 whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
@@ -74,7 +74,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
                   {s.designation}
                   {s.note && <span title={s.note} className="ml-1 cursor-help text-yellow-400">⚠</span>}
                 </td>
-                <td className="px-2 py-1.5 text-slate-500">{CATEGORY_INFO[s.category].shape}</td>
+                <td className="px-2 py-1.5 text-slate-400">{CATEGORY_INFO[s.category].shape}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.depth}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.flangeWidth}</td>
                 <td className="px-2 py-1.5 text-slate-300 font-mono">{s.webThickness}</td>
@@ -94,9 +94,9 @@ export default function IS808Client({ route }: { route: RouteData }) {
           </tbody>
         </table>
         {filtered.length === 0 && (
-          <p className="text-center text-slate-600 py-8 text-[13px]">No sections found. Try a different search term.</p>
+          <p className="text-center text-slate-400 py-8 text-[13px]">No sections found. Try a different search term.</p>
         )}
-        <p className="text-slate-600 text-[11px] px-3 py-2 border-t border-slate-800">
+        <p className="text-slate-400 text-[11px] px-3 py-2 border-t border-slate-800">
           Showing {filtered.length} of {ALL_SECTIONS.length} sections • Source: IS 808:1989 / SP 6(1) section tables (BIS); IS 808:2021 (fourth revision) is the current edition. Angle properties (I, Z, r, r min, Cz) are calculated from leg size and thickness (±3%). ⚠ = value corrected or still to be verified — hover for details. Always confirm design values from the printed standard.
         </p>
       </div>
@@ -221,7 +221,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
           <thead>
             <tr className="bg-slate-900">
               {["Section", "Weight (kg/m)", "6m Piece (kg)", "12m Piece (kg)"].map(h => (
-                <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
@@ -241,7 +241,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
             ))}
           </tbody>
         </table>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           ISMC values are IS 808 nominal weights; channels rolled today by SAIL/JSPL (MC series) can be slightly heavier — see the Channel calculator.
         </p>
       </SEOBlock>

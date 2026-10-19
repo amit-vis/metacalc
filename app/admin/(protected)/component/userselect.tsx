@@ -60,7 +60,7 @@ export function UserSearchSelect({
             setQuery("");
             setResults([]);
           }}
-          className="text-slate-500 hover:text-red-400 shrink-0"
+          className="text-slate-400 hover:text-red-400 shrink-0"
           aria-label="Unselect user"
         >
           <CloseIcon />
@@ -79,7 +79,7 @@ export function UserSearchSelect({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search user by name, phone, city, pincode…"
-        className="w-full h-10 bg-slate-900 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition"
+        className="w-full h-10 bg-slate-900 border border-slate-800 rounded-lg px-3 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-orange-500/40 transition"
       />
 
       {showCards && (
@@ -98,7 +98,7 @@ export function UserSearchSelect({
               <p className="text-[13px] font-medium text-slate-100 truncate">
                 {u.userName ?? "—"}
               </p>
-              <p className="text-[11px] text-slate-500 truncate">
+              <p className="text-[11px] text-slate-400 truncate">
                 {[u.phoneNumber, u.city, u.pinCode].filter(Boolean).join(" · ") || "—"}
               </p>
             </button>

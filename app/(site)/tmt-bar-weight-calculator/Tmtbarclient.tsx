@@ -34,7 +34,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select
@@ -82,7 +82,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
           <thead>
             <tr className="bg-slate-900">
               {["Dia (mm)", "kg/m", "Per 12m Bar (kg)", "Bars per Ton"].map(h => (
-                <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
@@ -117,7 +117,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Grade", "Yield Strength", "Elongation", "Best For"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -158,7 +158,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Structural Element", "Main Bar", "Stirrup / Ring", "Notes"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -182,7 +182,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           These are general guidelines for typical Indian residential and commercial construction. Actual bar sizes, spacing, and quantities must be determined by a structural engineer based on design loads, soil conditions, and applicable building codes (IS 456 for RCC design).
         </p>
       </SEOBlock>
@@ -218,7 +218,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Diameter", "Wt per 12m bar", "Bars in 1 Ton", "Total Length (m)"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -238,7 +238,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           These numbers assume standard 12-meter bar length. If your supplier provides cut lengths (6m, 9m), divide accordingly. Always add extra for lapping (overlap at joints) and cutting wastage — typically 5–8% on site.
         </p>
       </SEOBlock>

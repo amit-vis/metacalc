@@ -157,7 +157,7 @@ async function handleVerifyBuyer() {
         {/* header */}
         <div className="sticky top-0 bg-slate-900 border-b border-slate-800 px-5 py-4 flex items-center justify-between">
           <h3 className="text-[15px] font-semibold text-slate-100">{lead.lead.name}</h3>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-200">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-200">
             <CloseIcon />
           </button>
         </div>
@@ -191,7 +191,7 @@ async function handleVerifyBuyer() {
                 </div>
                 {note && (
                   <div className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
-                    <p className="text-[11px] text-slate-500 mb-1">Note (sellers ko dikhega)</p>
+                    <p className="text-[11px] text-slate-400 mb-1">Note (sellers ko dikhega)</p>
                     <p className="text-[13px] text-slate-200 whitespace-pre-wrap">{note}</p>
                   </div>
                 )}
@@ -206,7 +206,7 @@ async function handleVerifyBuyer() {
                   onChange={(e) => setNote(e.target.value)}
                   rows={3}
                   placeholder="What the buyer told you (requirement / statement)…"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-orange-500/40 transition resize-none"
                 />
                 <button
                   onClick={handleVerifyBuyer}
@@ -223,7 +223,7 @@ async function handleVerifyBuyer() {
           {/* Existing assignments (read-only) */}
           <Section title={`Assigned sellers (${existing.length}/${MAX_SELLERS})`}>
             {existing.length === 0 ? (
-              <p className="text-[12px] text-slate-500 py-1">No sellers assigned yet.</p>
+              <p className="text-[12px] text-slate-400 py-1">No sellers assigned yet.</p>
             ) : (
               <div className="space-y-2">
                 {existing.map((a) => (
@@ -236,7 +236,7 @@ async function handleVerifyBuyer() {
                         {a.isPaid ? <Badge tone="emerald">Paid</Badge> : <Badge tone="amber">Unpaid</Badge>}
                       </div>
                     </div>
-                    <p className="text-[11px] text-slate-500">{addrText(a)}</p>
+                    <p className="text-[11px] text-slate-400">{addrText(a)}</p>
                     {lead.note && <p className="text-[11px] text-slate-400 mt-1">Note: {lead.note}</p>}
                   </div>
                 ))}
@@ -288,7 +288,7 @@ async function handleVerifyBuyer() {
                   {rows.map((r, idx) => (
                     <div key={r.key} className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-[12px] text-slate-500">New seller {idx + 1}</span>
+                        <span className="text-[12px] text-slate-400">New seller {idx + 1}</span>
                         {rows.length > 1 && (
                           <button onClick={() => removeRow(r.key)} className="text-[11px] text-rose-400 hover:text-rose-300">
                             Remove
@@ -332,7 +332,7 @@ async function handleVerifyBuyer() {
                           onChange={(e) => updateRow(r.key, { note: e.target.value })}
                           rows={2}
                           placeholder="Add a note…"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition resize-none"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-orange-500/40 transition resize-none"
                         />
                       </div> */}
                     </div>
@@ -361,7 +361,7 @@ async function handleVerifyBuyer() {
             </div>
           )}
 {remaining === 0 && !isDealDone && (
-  <p className="text-[12px] text-slate-500 text-center">
+  <p className="text-[12px] text-slate-400 text-center">
     Max 3 sellers assigned. No slots left.
   </p>
 )}

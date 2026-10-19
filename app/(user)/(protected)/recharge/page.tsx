@@ -113,7 +113,7 @@ export default function RechargeLogs() {
                     <SkeletonRows />
                   ) : logs.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-5 py-16 text-center text-slate-500">
+                      <td colSpan={7} className="px-5 py-16 text-center text-slate-400">
                         <WalletIcon />
                         <p className="mt-3">No recharge logs yet.</p>
                       </td>
@@ -151,7 +151,7 @@ export default function RechargeLogs() {
   {r?.PaymentStatus === "SUCCESS" ? (
     <ReceiptButton rechargeId={r.id} />
   ) : (
-    <span className="text-slate-600 text-xs">—</span>
+    <span className="text-slate-400 text-xs">—</span>
   )}
 </td>
                       </tr>
@@ -164,7 +164,7 @@ export default function RechargeLogs() {
             {/* Pagination */}
             {!loading && logs.length > 0 && (
               <div className="flex items-center justify-between px-5 py-4 border-t border-slate-800">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   {meta.total} total · Page {meta.page} of {meta.totalPages}
                 </p>
                 <div className="flex items-center gap-2">

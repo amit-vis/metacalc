@@ -15,7 +15,7 @@ export default function Modal({ children, onClose, title }: ModalProps) {
         {title && (
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-slate-100 text-[16px] font-extrabold">{title}</h3>
-            <button onClick={onClose} className="text-slate-500 hover:text-slate-300 text-xl leading-none">
+            <button onClick={onClose} className="text-slate-400 hover:text-slate-300 text-xl leading-none">
               ✕
             </button>
           </div>

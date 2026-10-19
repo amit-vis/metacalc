@@ -6,7 +6,7 @@ const PAYMENT_STATUS_STYLES: Record<string, string> = {
 };
 
 export function PaymentStatusPill({ status }: { status?: string }) {
-  if (!status) return <span className="text-slate-600">—</span>;
+  if (!status) return <span className="text-slate-400">—</span>;
   const cls =
     PAYMENT_STATUS_STYLES[status] ??
     "bg-slate-500/10 text-slate-400 border-slate-500/20";

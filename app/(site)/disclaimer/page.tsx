@@ -12,7 +12,7 @@ export default function Disclaimer() {
     <div className="max-w-4xl mx-auto py-8">
       <div className="flex items-center gap-2 mb-6 text-xs">
         <Link href="/" className="text-orange-500 hover:underline">Home</Link>
-        <span className="text-slate-600">›</span>
+        <span className="text-slate-400">›</span>
         <span className="text-slate-400">Disclaimer & Terms</span>
       </div>
 
@@ -167,11 +167,11 @@ export default function Disclaimer() {
         </p>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-3 text-center max-w-sm mx-auto">
           <p className="text-slate-100 font-bold">METACALC</p>
-          <p className="text-slate-500 text-[11px] mb-2">Proprietorship · Udyam Reg. No: UDYAM-BR-28-0058765</p>
+          <p className="text-slate-400 text-[11px] mb-2">Proprietorship · Udyam Reg. No: UDYAM-BR-28-0058765</p>
           <p className="text-slate-400 text-[12px]">Gram Khurahuriya, Post Devkhaira,<br />Rohtas, Bihar – 821115, India</p>
         </div>
 
-        <p className="mt-8 text-center text-xs text-slate-500">
+        <p className="mt-8 text-center text-xs text-slate-400">
           © {new Date().getFullYear()} MetaCalc.in — Operated by METACALC (Udyam: UDYAM-BR-28-0058765)
         </p>
       </div>

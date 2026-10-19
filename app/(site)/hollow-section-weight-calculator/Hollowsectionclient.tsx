@@ -74,7 +74,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <div className="flex gap-2 mb-4 flex-wrap">
@@ -169,7 +169,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Size (mm)", "WT (mm)", "kg/m", "6m Weight (kg)"].map(hd => (
-                  <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -205,7 +205,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Size (mm)", "WT (mm)", "kg/m", "6m Weight (kg)", "Common Use"].map(hd => (
-                  <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -231,7 +231,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           RHS and SHS values above are calculated for MS with rounded corners (outer radius ≈ 2t). Manufacturer
           catalogues (APL Apollo, Tata Structura, Jindal) may differ by 1–3% because of their actual corner radius — use the mill chart for billing.
         </p>
@@ -248,7 +248,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Property", "RHS (Rectangular)", "SHS (Square)", "CHS (Circular)"].map(hd => (
-                  <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -272,7 +272,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           For most gate and grill fabrication in India, RHS (60×40, 80×40) is the standard choice. For columns and vertical posts, SHS (50×50, 75×75) is preferred. CHS is used when a tubular aesthetic is desired (handrails, furniture, scaffolding) or for fluid-carrying applications.
         </p>
       </SEOBlock>

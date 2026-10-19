@@ -53,7 +53,7 @@ export default function RefundPolicyPage() {
           <h1 className="text-[30px] font-bold leading-tight tracking-tight text-slate-50 sm:text-[38px]">
             Return &amp; Refund Policy
           </h1>
-          <p className="mt-3 text-[13px] text-slate-500">
+          <p className="mt-3 text-[13px] text-slate-400">
             Last updated: {EFFECTIVE_DATE}
           </p>
         </section>
@@ -113,7 +113,7 @@ export default function RefundPolicyPage() {
             raises a dispute, which is why decisions under Section&nbsp;4 are based on evidence rather
             than guesswork.
           </p>
-          <p className="text-[12px] leading-relaxed text-slate-500">
+          <p className="text-[12px] leading-relaxed text-slate-400">
             Verification confirms real intent at the time it is done. It cannot guarantee that the
             buyer will still be buying at the exact moment you, specifically, reach them.
           </p>
@@ -164,7 +164,7 @@ export default function RefundPolicyPage() {
             verification record, we will issue a replacement lead or an equivalent wallet credit.
           </SubCard>
 
-          <p className="mt-4 text-[12px] leading-relaxed text-slate-500">
+          <p className="mt-4 text-[12px] leading-relaxed text-slate-400">
             &ldquo;Buyer did not buy from me&rdquo; and &ldquo;buyer is uncontactable&rdquo; are
             different things. A buyer who picks up your call but has already purchased elsewhere is a
             <em> valid, reachable</em> lead &mdash; that is covered by Section&nbsp;3, not this section.
@@ -267,7 +267,7 @@ export default function RefundPolicyPage() {
       </main>
 
          <footer className="border-t border-slate-800/60 py-8">
-        <div className="mx-auto max-w-5xl px-4 text-center text-[12px] text-slate-600 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 text-center text-[12px] text-slate-400 sm:px-6">
           © {new Date().getFullYear()} {PLATFORM_NAME}. All rights reserved.
         </div>
       </footer>

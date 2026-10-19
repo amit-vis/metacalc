@@ -52,7 +52,7 @@ export default function SellOnPage() {
             >
               Start selling for free
             </button>
-            <span className="text-[13px] text-slate-500">
+            <span className="text-[13px] text-slate-400">
               Takes a few minutes · No upfront payment
             </span>
           </div>
@@ -105,7 +105,7 @@ export default function SellOnPage() {
               note="We take no cut of your sales. The price you see is the only price — nothing else."
             />
           </div>
-          <p className="mt-4 text-[12px] leading-relaxed text-slate-500">
+          <p className="mt-4 text-[12px] leading-relaxed text-slate-400">
             Pricing note: ₹{UNLOCK_AMOUNT} is our current testing-phase rate. Going forward, the
             unlock price may vary from lead to lead based on the buyer&apos;s requirement — the
             exact amount is always shown on the lead before you unlock it, so there are never
@@ -137,7 +137,7 @@ export default function SellOnPage() {
               body="Because every buyer is contacted and verified first, the leads you unlock are real and reachable. If you unlock a lead and the details turn out to be invalid or the buyer is genuinely uncontactable, reach out to our team and we'll review it."
             />
           </div>
-          <p className="mt-3 text-[12px] text-slate-600">
+          <p className="mt-3 text-[12px] text-slate-400">
             {/* ⚠️ CONFIRM: the "we'll review it" line above is a support commitment.
                 If you don't offer any review/credit for bad leads, remove that sentence. */}
           </p>
@@ -220,7 +220,7 @@ export default function SellOnPage() {
       </main>
 
             <footer className="border-t border-slate-800/60 py-8">
-        <div className="mx-auto max-w-5xl px-4 text-center text-[12px] text-slate-600 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 text-center text-[12px] text-slate-400 sm:px-6">
           <div className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
             <a href="/refund-policy" className="transition hover:text-slate-400">
               Return &amp; Refund Policy
@@ -278,7 +278,7 @@ function Section({
         <h2 className="text-[22px] font-bold tracking-tight text-slate-50 sm:text-[26px]">
           {title}
         </h2>
-        {subtitle && <p className="mt-1.5 text-[13px] text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-1.5 text-[13px] text-slate-400">{subtitle}</p>}
       </div>
       {children}
     </section>
@@ -304,7 +304,7 @@ function PriceCard({
           : "border-slate-800 bg-slate-900/40"
       }`}
     >
-      <p className="text-[12px] font-medium text-slate-500">{label}</p>
+      <p className="text-[12px] font-medium text-slate-400">{label}</p>
       <p
         className={`mt-1 text-[26px] font-bold tracking-tight ${
           highlight ? "text-orange-400" : "text-slate-50"
@@ -434,7 +434,7 @@ function ChevronIcon({ open }: { open: boolean }) {
   return (
     <svg
       width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-      className={`shrink-0 text-slate-500 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      className={`shrink-0 text-slate-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
     >
       <polyline points="6 9 12 15 18 9" />
     </svg>

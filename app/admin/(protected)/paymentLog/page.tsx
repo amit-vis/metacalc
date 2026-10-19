@@ -88,7 +88,7 @@ function ActionCell({
    const [payerVpa, setPayerVpa] = useState("");
 
   if (log.PaymentStatus !== "PENDING") {
-    return <span className="text-[12px] text-slate-600">No action</span>;
+    return <span className="text-[12px] text-slate-400">No action</span>;
   }
 
   // SUCCESS → UTR zaroori
@@ -246,7 +246,7 @@ const handleMark = async (
         {/* Filters */}
         <div className="mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
               <SearchIcon />
             </span>
             <input
@@ -254,12 +254,12 @@ const handleMark = async (
               placeholder="Search by lead name or phone number…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg pl-9 pr-9 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition"
+              className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg pl-9 pr-9 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-orange-500/40 transition"
             />
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
               >
                 <CloseIcon />
               </button>
@@ -298,7 +298,7 @@ const handleMark = async (
           <div className="overflow-x-auto">
             <table className="w-full text-[13px] whitespace-nowrap">
               <thead>
-                <tr className="text-slate-500 border-b border-slate-800 text-left">
+                <tr className="text-slate-400 border-b border-slate-800 text-left">
                   <Th>Lead</Th>
                   <Th>Phone</Th>
                   <Th>Seller</Th>
@@ -315,13 +315,13 @@ const handleMark = async (
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-10 text-center text-slate-400">
                       Loading payment logs…
                     </td>
                   </tr>
                 ) : logs.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="px-4 py-10 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-10 text-center text-slate-400">
                       No payment logs found.
                     </td>
                   </tr>
@@ -366,7 +366,7 @@ const handleMark = async (
 
         {/* Pagination */}
         <div className="mt-3 flex items-center justify-between">
-          <p className="text-[12px] text-slate-500">
+          <p className="text-[12px] text-slate-400">
             {meta.total} total · Page {meta.page} of {meta.totalPages}
           </p>
           <div className="flex items-center gap-2">

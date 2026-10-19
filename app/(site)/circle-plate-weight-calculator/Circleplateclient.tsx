@@ -29,7 +29,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select label="Material" value={mat} onChange={setMat} options={Object.keys(MATERIALS)} />
@@ -111,7 +111,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Pipe Size", "Flange OD (mm)", "Bolt Circle / PCD (mm)", "Typical Blank Thickness"].map(hd => (
-                  <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -135,7 +135,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Blank thickness is indicative (finished flange thickness plus machining allowance) — check the flange type and drawing. For a PN16 flange (EN 1092-1 / IS 6392), a 50 NB flange has 165mm OD and 125mm PCD.
         </p>
       </SEOBlock>
@@ -151,7 +151,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Application", "Typical Material", "Typical Size Range", "Thickness"].map(hd => (
-                  <th key={hd} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -189,7 +189,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Diameter", "6mm", "10mm", "12mm", "16mm", "20mm", "25mm"].map(hd => (
-                  <th key={hd} className="px-2 py-2 text-left text-slate-500 border-b border-slate-800">{hd}</th>
+                  <th key={hd} className="px-2 py-2 text-left text-slate-400 border-b border-slate-800">{hd}</th>
                 ))}
               </tr>
             </thead>
@@ -215,7 +215,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           For SS 304, add approximately 1% to these values. For Aluminium, multiply by 0.344 (density ratio 2700/7850). For Copper, multiply by 1.139 (density ratio 8940/7850).
         </p>
       </SEOBlock>
