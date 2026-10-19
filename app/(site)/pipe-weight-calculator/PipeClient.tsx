@@ -110,7 +110,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["NB", "OD (mm)", "Light (A) t / kg/m", "Medium (B) t / kg/m", "Heavy (C) t / kg/m"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -126,7 +126,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-slate-500 text-[12px]">Source: IS 1239 (Part 1):2004 nominal weights (mill charts of Jindal, Tata, Apollo use the same values). Standard length 6 m. Weight tolerance: Light −8%, Medium/Heavy −10%.</p>
+        <p className="mt-2 text-slate-400 text-[12px]">Source: IS 1239 (Part 1):2004 nominal weights (mill charts of Jindal, Tata, Apollo use the same values). Standard length 6 m. Weight tolerance: Light −8%, Medium/Heavy −10%.</p>
 
         <h3 className="text-slate-200 text-[14px] font-bold mt-5 mb-2">ASME B36.10 SCH 40 Weights (export / oil &amp; gas drawings)</h3>
         <div className="overflow-x-auto">
@@ -134,7 +134,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["NB (inch)", "OD (mm)", "WT (mm)", "Wt/m (kg)", "6m Wt (kg)"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -223,7 +223,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Size (mm)", "Thickness (mm)", "Wt/m (kg)", "Common Use"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -246,7 +246,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Weights are for MS with rounded corners (outer radius ≈ 2t), which is how cold-formed tubes are actually made; the sharp-corner textbook formula gives 2–4% more. Box pipes in India are commonly available in 6-meter lengths (longer on order). Thickness below 2mm is considered light duty and is used for furniture and decorative work. For structural load-bearing applications, 3mm and above is recommended.
         </p>
       </SEOBlock>

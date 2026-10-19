@@ -12,7 +12,7 @@ export default function AboutUs() {
     <div className="max-w-4xl mx-auto py-8">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-6 text-xs">
         <Link href="/" className="text-orange-500 hover:underline">Home</Link>
-        <span className="text-slate-600" aria-hidden>›</span>
+        <span className="text-slate-400" aria-hidden>›</span>
         <span className="text-slate-400" aria-current="page">About Us</span>
       </nav>
 
@@ -92,7 +92,7 @@ export default function AboutUs() {
             <thead>
               <tr className="bg-gray-900">
                 {["Standard", "Covers", "Used In"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -115,7 +115,7 @@ export default function AboutUs() {
             </tbody>
           </table>
         </div>
-        <p className="text-slate-500 text-[12px] mt-2">
+        <p className="text-slate-400 text-[12px] mt-2">
           MetaCalc.in is an independent website and is not affiliated with or endorsed by the Bureau of Indian Standards (BIS) or any steel producer.
         </p>
 
@@ -154,23 +154,23 @@ export default function AboutUs() {
           <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline text-lg break-all">
             support@metacalc.in
           </a>
-          <p className="text-slate-500 text-xs mt-2">We usually respond within 24–48 hours.</p>
+          <p className="text-slate-400 text-xs mt-2">We usually respond within 24–48 hours.</p>
         </div>
 
         {/* ── Business identity ── */}
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-4 text-center max-w-sm mx-auto">
           <p className="text-slate-100 font-bold">METACALC</p>
-          <p className="text-slate-500 text-[11px] mb-2">Proprietorship · Micro Enterprise (Udyam Registered)</p>
+          <p className="text-slate-400 text-[11px] mb-2">Proprietorship · Micro Enterprise (Udyam Registered)</p>
           <p className="text-slate-400 text-[12px] leading-relaxed">
             Gram Khurahuriya, Post Devkhaira,<br />
             Rohtas, Bihar – 821115, India
           </p>
-          <p className="text-slate-500 text-[11px] mt-2">
+          <p className="text-slate-400 text-[11px] mt-2">
             Udyam Reg. No: <span className="text-slate-300 font-mono">UDYAM-BR-28-0058765</span>
           </p>
         </div>
 
-        <p className="mt-8 text-center text-xs text-slate-500">
+        <p className="mt-8 text-center text-xs text-slate-400">
           © {new Date().getFullYear()} MetaCalc.in — Operated by METACALC · Free Online Metal Weight Calculator for India
         </p>
       </div>

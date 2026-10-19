@@ -20,7 +20,7 @@ export function StatusCell({
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   if (list.length === 0) {
-    return <span className="text-[12px] text-slate-600">No sellers</span>;
+    return <span className="text-[12px] text-slate-400">No sellers</span>;
   }
 
   const handleChange = async (id: string, status: string) => {

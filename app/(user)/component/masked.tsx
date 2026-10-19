@@ -12,7 +12,7 @@ export function Masked({
       {open ? (
         <span className="text-slate-300">{children}</span>
       ) : (
-        <span className="inline-flex items-center gap-1 text-slate-600">
+        <span className="inline-flex items-center gap-1 text-slate-400">
           <LockIcon /> <span className="tracking-widest">••••••</span>
         </span>
       )}

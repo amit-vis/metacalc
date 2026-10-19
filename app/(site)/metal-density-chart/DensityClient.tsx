@@ -9,14 +9,14 @@ export default function DensityClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl overflow-x-auto border border-slate-800">
         <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="bg-slate-900">
               {["Material","Density (kg/m³)","Density (g/cm³)","Relative to MS","Note"].map(h =>
-                <th key={h} className="px-4 py-3 text-left text-slate-500 font-semibold border-b border-slate-800">{h}</th>
+                <th key={h} className="px-4 py-3 text-left text-slate-400 font-semibold border-b border-slate-800">{h}</th>
               )}
             </tr>
           </thead>
@@ -30,7 +30,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
                 <td className="px-4 py-3 text-orange-500 font-mono font-bold">{data.density.toLocaleString()}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/1000).toFixed(2)}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/7850).toFixed(2)}×</td>
-                <td className="px-4 py-3 text-slate-500 text-[11px]">{data.note || "—"}</td>
+                <td className="px-4 py-3 text-slate-400 text-[11px]">{data.note || "—"}</td>
               </tr>
             ))}
           </tbody>

@@ -167,7 +167,7 @@ async function shareOnWhatsApp(lead: Lead) {
           {/* Search + Sort */}
           <div className="mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div className="relative flex-1">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                 <SearchIcon />
               </span>
               <input
@@ -175,12 +175,12 @@ async function shareOnWhatsApp(lead: Lead) {
                 placeholder="Search by name, phone, email, city, state or pincode…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg pl-9 pr-9 text-[13px] text-slate-100 placeholder:text-slate-600 outline-none focus:border-orange-500/40 transition"
+                className="w-full h-10 bg-slate-900/40 border border-slate-800 rounded-lg pl-9 pr-9 text-[13px] text-slate-100 placeholder:text-slate-400 outline-none focus:border-orange-500/40 transition"
               />
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 transition"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition"
                 >
                   <CloseIcon />
                 </button>
@@ -205,7 +205,7 @@ async function shareOnWhatsApp(lead: Lead) {
             <div className="overflow-x-auto">
               <table className="w-full text-[13px]">
                 <thead>
-                  <tr className="text-slate-500 border-b border-slate-800 text-left">
+                  <tr className="text-slate-400 border-b border-slate-800 text-left">
                     <Th>Name</Th>
                     <Th>Phone</Th>
                     <Th>Pincode</Th>
@@ -218,13 +218,13 @@ async function shareOnWhatsApp(lead: Lead) {
                 <tbody>
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
+                      <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
                         Loading leads…
                       </td>
                     </tr>
                   ) : leads.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-4 py-10 text-center text-slate-500">
+                      <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
                         No leads found.
                       </td>
                     </tr>
@@ -274,7 +274,7 @@ async function shareOnWhatsApp(lead: Lead) {
 
           {/* Pagination */}
           <div className="mt-3 flex items-center justify-between">
-            <p className="text-[12px] text-slate-500">
+            <p className="text-[12px] text-slate-400">
               {meta.total} total · Page {meta.page} of {meta.totalPages}
             </p>
             <div className="flex items-center gap-2">

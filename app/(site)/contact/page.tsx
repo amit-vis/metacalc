@@ -12,7 +12,7 @@ export default function Contact() {
     <div className="max-w-4xl mx-auto py-8">
       <div className="flex items-center gap-2 mb-6 text-xs">
         <Link href="/" className="text-orange-500 hover:underline">Home</Link>
-        <span className="text-slate-600">›</span>
+        <span className="text-slate-400">›</span>
         <span className="text-slate-400">Contact Us</span>
       </div>
       
@@ -39,12 +39,12 @@ export default function Contact() {
         <h2 className="text-lg font-bold text-slate-100 mt-10 mb-4">Registered Business</h2>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-5 max-w-sm mx-auto text-center">
           <p className="text-slate-100 font-bold text-base">METACALC</p>
-          <p className="text-slate-500 text-[12px] mb-3">Proprietorship · Micro Enterprise (Udyam Registered)</p>
+          <p className="text-slate-400 text-[12px] mb-3">Proprietorship · Micro Enterprise (Udyam Registered)</p>
           <p className="text-slate-400 text-[13px] leading-relaxed">
             Gram Khurahuriya, Post Devkhaira,<br />
             Rohtas, Bihar – 821115, India
           </p>
-          <p className="text-slate-500 text-[12px] mt-3">
+          <p className="text-slate-400 text-[12px] mt-3">
             Udyam Reg. No:{' '}
             <span className="text-slate-300 font-mono">UDYAM-BR-28-0058765</span>
           </p>
@@ -138,7 +138,7 @@ export default function Contact() {
           ))}
         </div>
         
-        <p className="mt-8 text-center text-xs text-slate-500">
+        <p className="mt-8 text-center text-xs text-slate-400">
           * Our calculators are a free utility tool for weight estimation. We do not sell metals or raw materials.
         </p>
       </div>

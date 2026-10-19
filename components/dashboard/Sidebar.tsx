@@ -42,7 +42,7 @@ export default function Sidebar({ open, onToggle, active = "leads", onSelect }: 
       {/* collapse toggle */}
       <button
         onClick={onToggle}
-        className="h-11 flex items-center gap-2 px-4 text-slate-500 hover:text-slate-300 border-t border-slate-800 text-[13px]"
+        className="h-11 flex items-center gap-2 px-4 text-slate-400 hover:text-slate-300 border-t border-slate-800 text-[13px]"
       >
         <ChevronIcon dir={open ? "left" : "right"} />
         {open && <span>Collapse</span>}

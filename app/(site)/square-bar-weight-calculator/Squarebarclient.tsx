@@ -31,7 +31,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
 
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select label="Material" value={mat} onChange={setMat} options={Object.keys(MATERIALS)} />
@@ -141,7 +141,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Size (mm)", "Wt/m (kg)", "6m Wt (kg)", "Common Application"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -166,7 +166,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Standard supply length for MS square bars in India is 5.5 to 6 meters. Sizes up to 25mm are readily available at local steel shops. Larger sizes (32mm and above) may need to be ordered from stockyards or rolling mills. Bright (cold-drawn) square bars are available in sizes up to 50mm for precision machining applications.
         </p>
       </SEOBlock>
@@ -182,7 +182,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Material", "Density (kg/m³)", "25mm × 1m Weight", "Multiplier"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -205,7 +205,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           The multiplier column shows the value to use in the shortcut formula: Side² × Multiplier = kg/m. For MS, the well-known 0.00785 multiplier is simply the density (7850) divided by 1,000,000.
         </p>
       </SEOBlock>

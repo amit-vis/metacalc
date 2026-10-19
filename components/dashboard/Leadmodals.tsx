@@ -183,7 +183,7 @@ export function PaymentModal({
       >
         <WhatsAppIcon /> Send payment confirmation
       </button>
-      <p className="text-center text-slate-600 text-[11px] mt-2">
+      <p className="text-center text-slate-400 text-[11px] mt-2">
         Share the screenshot so we can verify your payment.
       </p>
     </Modal>
@@ -215,7 +215,7 @@ export function PaymentSentModal({ onClose }: { onClose: () => void }) {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-4 border-b border-slate-800/60 pb-2">
-      <span className="text-slate-500 text-[12px]">{label}</span>
+      <span className="text-slate-400 text-[12px]">{label}</span>
       <span className="text-slate-100 text-[13px] font-medium text-right">{value}</span>
     </div>
   );

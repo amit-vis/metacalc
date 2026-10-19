@@ -28,7 +28,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <div className="flex gap-2 mb-3 flex-wrap">
@@ -44,7 +44,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           options={series === "ISMC"
             ? Object.keys(CHANNEL_SIZES).map(k => ({ value: k, label: `${k} — ${CHANNEL_SIZES[k]} kg/m` }))
             : Object.entries(MC_CHANNEL_SIZES).map(([k, v]) => ({ value: k, label: `${k} (${v.dims}) — ${v.kgPerM} kg/m` }))} />
-        <p className="text-slate-500 text-[11px] mt-2">{CHANNEL_NOTE}</p>
+        <p className="text-slate-400 text-[11px] mt-2">{CHANNEL_NOTE}</p>
         
         <div className="grid grid-cols-2 gap-3 mt-3">
           <Input 
@@ -117,7 +117,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           <thead>
             <tr className="bg-slate-900">
               {["Size", "Depth (mm)", "Flange (mm)", "kg/m", "6m (kg)", "12m (kg)", "Pcs/Tonne (6m)"].map(h => (
-                <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>
+                <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>
               ))}
             </tr>
           </thead>
@@ -147,7 +147,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
             })}
           </tbody>
         </table>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Source: IS 808 / SP 6(1) nominal ISMC table (each value cross-checked as sectional area × 0.785). 
           Mill-rolled MC series (SAIL/JSPL) weights: MC 75 = 7.14, MC 100 = 9.56, MC 125 = 13.1, MC 150 = 16.8, 
           MC 175 = 19.6, MC 200 = 22.3, MC 250 = 30.6, MC 300 = 36.3, MC 400 = 50.1 kg/m.

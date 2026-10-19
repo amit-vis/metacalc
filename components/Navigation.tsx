@@ -112,7 +112,7 @@ export function Sidebar() {
               ["ISMC 150 Weight", "/channel-weight-calculator"],
               ["M16 Bolt", "/bolt-weight-calculator"],
             ] as const).map(([t, href]) => (
-              <Link key={t} href={href} className="px-2 py-1 rounded-full bg-slate-900 text-slate-500 text-[10px] border border-slate-800 hover:text-orange-400 hover:border-orange-500">{t}</Link>
+              <Link key={t} href={href} className="px-2 py-1 rounded-full bg-slate-900 text-slate-400 text-[10px] border border-slate-800 hover:text-orange-400 hover:border-orange-500">{t}</Link>
             ))}
           </div>
         </div>
@@ -130,37 +130,37 @@ export function Footer() {
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Calculators</p>
             {ROUTES.filter(r => !["home", "density", "is808", "pipechart"].includes(r.id)).map(r => (
-              <Link key={r.id} href={`/${r.path}`} className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">{r.label}</Link>
+              <Link key={r.id} href={`/${r.path}`} className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">{r.label}</Link>
             ))}
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Resources</p>
-            <Link href="/metal-density-chart" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Metal Density Chart</Link>
-            <Link href="/ms-pipe-weight-chart" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">MS Pipe Weight Chart (IS 1239)</Link>
-            <Link href="/is-808-steel-table" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">IS 808 Section Table</Link>
-            <Link href="/bolt-weight-calculator" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Bolt Weight Table</Link>
-            <Link href="/saved" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Saved Calculations</Link>
+            <Link href="/metal-density-chart" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Metal Density Chart</Link>
+            <Link href="/ms-pipe-weight-chart" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">MS Pipe Weight Chart (IS 1239)</Link>
+            <Link href="/is-808-steel-table" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">IS 808 Section Table</Link>
+            <Link href="/bolt-weight-calculator" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Bolt Weight Table</Link>
+            <Link href="/saved" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Saved Calculations</Link>
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">Company</p>
-            <Link href="/about-us" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">About Us</Link>
-            <Link href="/contact" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Contact</Link>
-            <Link href="/post-requirement" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Post a Requirement</Link>
-            <Link href="/privacy-policy" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Privacy Policy</Link>
-            <Link href="/disclaimer" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Disclaimer</Link>
-             <Link href="/refund-policy" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Return & Refund policy</Link>
+            <Link href="/about-us" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">About Us</Link>
+            <Link href="/contact" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Contact</Link>
+            <Link href="/post-requirement" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Post a Requirement</Link>
+            <Link href="/privacy-policy" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Privacy Policy</Link>
+            <Link href="/disclaimer" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Disclaimer</Link>
+             <Link href="/refund-policy" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Return & Refund policy</Link>
           </div>
           <div>
             <p className="text-orange-500 font-bold text-[11px] uppercase mb-2">For Sellers</p>
-            <Link href="/sell" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Sell on MetaCalc</Link>
-            <Link href="/signup" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Register as Seller</Link>
-            <Link href="/signin" className="block text-slate-500 text-[11px] mb-1.5 hover:text-slate-300">Seller Login</Link>
+            <Link href="/sell" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Sell on MetaCalc</Link>
+            <Link href="/signup" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Register as Seller</Link>
+            <Link href="/signin" className="block text-slate-400 text-[11px] mb-1.5 hover:text-slate-300">Seller Login</Link>
           </div>
         </div>
 
         <div className="border-t border-slate-800 pt-4 text-center">
-          <p className="text-slate-500 text-[11px]">© {new Date().getFullYear()} MetaCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
-          <p className="text-slate-600 text-[10px] mt-1">Weights are theoretical (nominal dimensions × density) and prices are indicative. For estimation only — verify critical values against the applicable standard or mill certificate.</p>
+          <p className="text-slate-400 text-[11px]">© {new Date().getFullYear()} MetaCalc.in — Free Online Metal Weight Calculator for Engineers & Fabricators</p>
+          <p className="text-slate-400 text-[10px] mt-1">Weights are theoretical (nominal dimensions × density) and prices are indicative. For estimation only — verify critical values against the applicable standard or mill certificate.</p>
         </div>
       </div>
     </footer>

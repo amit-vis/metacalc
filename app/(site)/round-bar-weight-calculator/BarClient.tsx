@@ -31,7 +31,7 @@ export default function BarClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         <Select label="Material" value={mat} onChange={setMat} options={Object.keys(MATERIALS)} />
@@ -134,7 +134,7 @@ export default function BarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Diameter", "Wt/m (kg)", "6m Wt (kg)", "Common Application"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -160,7 +160,7 @@ export default function BarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Standard supply length for round bars in India is 6 meters for sizes up to 25mm and 6 or 12 meters for larger sizes. TMT bars are typically supplied in 12-meter lengths and can be cut to size on request. Bright (cold-drawn) bars are available in 3-meter and 6-meter lengths.
         </p>
       </SEOBlock>
@@ -176,7 +176,7 @@ export default function BarClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Material", "Density (kg/m³)", "25mm × 1m Weight", "Relative to MS"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -200,7 +200,7 @@ export default function BarClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Aluminium is about one-third the weight of steel, making it ideal for aerospace and lightweight applications. Copper and brass are heavier than steel and are used for electrical conductors, plumbing fittings, and decorative work. Select any material in the calculator above to get instant results.
         </p>
       </SEOBlock>

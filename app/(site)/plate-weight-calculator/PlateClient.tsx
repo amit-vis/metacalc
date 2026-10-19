@@ -57,7 +57,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
     <div>
       <Breadcrumb page={route} />
       <h1 className="text-[22px] font-extrabold text-slate-100 mb-1">{route.h1}</h1>
-      <p className="text-slate-500 text-[13px] mb-4">{route.subtitle}</p>
+      <p className="text-slate-400 text-[13px] mb-4">{route.subtitle}</p>
       
       <div className="rounded-xl p-5 bg-gray-900 border border-slate-800">
         {/* ── Shape Toggle ── */}
@@ -148,7 +148,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Size (mm)", "Size (feet)", "Thickness Range", "Typical Use"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -169,7 +169,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-slate-500 text-[12px]">
+        <p className="mt-3 text-slate-400 text-[12px]">
           Thickness ranges above are typical stockist ranges and vary by mill. Plates up to about 5–6mm are often called "sheets" in the Indian market. Above 6mm, they are referred to as "plates." The 1250×2500mm (4×8 feet) size is the most commonly stocked and readily available at local steel shops.
         </p>
       </SEOBlock>
@@ -208,7 +208,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
             <thead>
               <tr className="bg-slate-900">
                 {["Base Thickness", "Plain Wt/m² (kg)", "Chequered Wt/m² (approx)"].map(h =>
-                  <th key={h} className="px-3 py-2 text-left text-slate-500 border-b border-slate-800">{h}</th>)}
+                  <th key={h} className="px-3 py-2 text-left text-slate-400 border-b border-slate-800">{h}</th>)}
               </tr>
             </thead>
             <tbody>
