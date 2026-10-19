@@ -26,5 +26,11 @@
     "postcss": "^8.5.26",
     "tailwindcss": "^3.4.19",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+  "last 2 versions",
+  "not dead",
+  "not ie 11",
+  "not op_mini all"
+]
 }

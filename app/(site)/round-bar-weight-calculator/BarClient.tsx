@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function BarClient({ route }: { route: RouteData }) {
@@ -72,7 +72,7 @@ export default function BarClient({ route }: { route: RouteData }) {
         <BuyCta requirement="Circle / Round Plate / Disc"/>
       </div>
 
-      <AD position="Below Bar Calculator" size="incontent" />
+      {/* <AD position="Below Bar Calculator" size="incontent" /> */}
       
       {/* ── SEO BLOCK 1: Weight Chart + D²/162 (existing, improved) ── */}
       <SEOBlock>
@@ -205,7 +205,7 @@ export default function BarClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below Bar Content" size="incontent" />
+      {/* <AD position="Below Bar Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 4 to 10) ── */}
       <FAQ items={[

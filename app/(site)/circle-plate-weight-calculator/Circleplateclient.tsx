@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function CirclePlateClient({ route }: { route: RouteData }) {
@@ -56,7 +56,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
          <BuyCta requirement="Circle / Round Plate / Disc"/>
       </div>
 
-      <AD position="Below Circle Plate Calculator" size="incontent" />
+      {/* <AD position="Below Circle Plate Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: Formula + Weight Chart (improved) ── */}
       <SEOBlock>
@@ -220,7 +220,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below Circle Plate Content" size="incontent" />
+      {/* <AD position="Below Circle Plate Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 5 to 10) ── */}
       <FAQ

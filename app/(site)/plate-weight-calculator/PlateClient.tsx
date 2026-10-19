@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function PlateClient({ route }: { route: RouteData }) {
@@ -114,7 +114,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
         <BuyCta requirement="MS Plate (IS 2062)"/>
       </div>
 
-      <AD position="Below Plate Calculator" size="incontent" />
+      {/* <AD position="Below Plate Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: How to Calculate (existing, improved) ── */}
       <SEOBlock>
@@ -247,8 +247,8 @@ export default function PlateClient({ route }: { route: RouteData }) {
           Switch to the Circle Plate tab in the calculator above and enter the diameter and thickness to get instant results. For ring flanges, calculate outer and inner separately and subtract manually.
         </p>
       </SEOBlock>
-
-      <AD position="Below Plate Content" size="incontent" />
+{/* 
+      <AD position="Below Plate Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 6 to 12) ── */}
       <FAQ items={[

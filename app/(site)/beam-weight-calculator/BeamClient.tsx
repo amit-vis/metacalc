@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { BEAM_SIZES, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function BeamClient({ route }: { route: RouteData }) {
@@ -48,7 +48,7 @@ export default function BeamClient({ route }: { route: RouteData }) {
         <BuyCta requirement="ISMB — Medium Beam "/>
       </div>
 
-      <AD position="Below Beam" size="incontent" />
+      {/* <AD position="Below Beam" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: How beam weight works ── */}
       <SEOBlock>

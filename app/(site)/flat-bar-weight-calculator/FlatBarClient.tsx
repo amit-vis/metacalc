@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function FlatBarClient({ route }: { route: RouteData }) {
@@ -55,7 +55,7 @@ export default function FlatBarClient({ route }: { route: RouteData }) {
       
       </div>
 
-      <AD position="Below FlatBar Calculator" size="incontent" />
+      {/* <AD position="Below FlatBar Calculator" size="incontent" /> */}
       
       {/* ── SEO BLOCK 1: Formula explanation ── */}
       <SEOBlock>

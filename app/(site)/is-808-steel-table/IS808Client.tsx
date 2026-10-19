@@ -2,7 +2,7 @@
 import React, { useState, useMemo } from "react";
 import { RouteData } from "@/lib/data";
 import { ALL_SECTIONS, ALL_CATEGORIES, CATEGORY_INFO, SectionCategory, SteelSection } from "@/lib/Is808data";
-import { Breadcrumb, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
+import { Breadcrumb,  SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function IS808Client({ route }: { route: RouteData }) {
@@ -102,7 +102,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
       </div>
         <BuyCta requirement="Other / Custom Requirement"/>
 
-      <AD position="Below IS808 Table" size="incontent" />
+      {/* <AD position="Below IS808 Table" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: What is IS 808 ── */}
       <SEOBlock>

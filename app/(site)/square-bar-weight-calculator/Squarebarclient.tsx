@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function SquareBarClient({ route }: { route: RouteData }) {
@@ -61,7 +61,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
       </div>
 
 
-      <AD position="Below SquareBar Calculator" size="incontent" />
+      {/* <AD position="Below SquareBar Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: Weight Chart + Shortcut (existing, improved) ── */}
       <SEOBlock>
@@ -210,7 +210,7 @@ export default function SquareBarClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below SquareBar Content" size="incontent" />
+      {/* <AD position="Below SquareBar Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 4 to 10) ── */}
       <FAQ
