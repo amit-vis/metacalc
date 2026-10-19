@@ -31,8 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact',                        priority: 0.3 },
     { path: '/privacy-policy',                 priority: 0.2 },
     { path: '/disclaimer',                     priority: 0.2 },
-     { path: '/privacy-policy',                 priority: 0.2 },
-    { path: '/disclaimer',                     priority: 0.2 },
     { path: '/post-requirement',               priority: 0.2 },
     { path: '/refund-policy',                  priority: 0.2 },
     { path: '/sell',                     priority: 0.2 },
