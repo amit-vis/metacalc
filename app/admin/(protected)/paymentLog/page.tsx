@@ -53,7 +53,7 @@ const STATUS_STYLES: Record<PaymentStatus, string> = {
 function StatusPill({ status }: { status: PaymentStatus }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLES[status]}`}
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[13px] font-medium ${STATUS_STYLES[status]}`}
     >
       {status}
     </span>
@@ -102,25 +102,25 @@ function ActionCell({
           value={utr}
           onChange={(e) => setUtr(e.target.value)}
           placeholder="Enter UTR"
-          className="h-7 w-28 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[11px] text-slate-100 outline-none focus:border-emerald-500/40"
+          className="h-7 w-28 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[13px] text-slate-100 outline-none focus:border-emerald-500/40"
         />
         <input
           value={payerVpa}
           onChange={(e) => setPayerVpa(e.target.value)}
           placeholder="Payer UPI (optional)"
-          className="h-7 w-32 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[11px] text-slate-100 outline-none focus:border-emerald-500/40"
+          className="h-7 w-32 rounded-md border border-slate-700 bg-slate-900/40 px-2 text-[13px] text-slate-100 outline-none focus:border-emerald-500/40"
         />
         <button
           disabled={isLoading || !utr.trim() || !vpaValid}
           onClick={() => onMark(log.id, "SUCCESS", utr.trim(), payerVpa.trim() || undefined)}
-          className="text-[11px] font-medium px-2 py-1 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 transition"
+          className="text-[13px] font-medium px-2 py-1 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 transition"
         >
           {isLoading ? "…" : "Verify"}
         </button>
         <button
           disabled={isLoading}
           onClick={() => { setConfirm(null); setUtr(""); setPayerVpa(""); }}  // ← reset bhi
-          className="text-[11px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition"
+          className="text-[13px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition"
         >
           Cancel
         </button>
@@ -132,13 +132,13 @@ function ActionCell({
   if (confirm === "FAILED") {
     return (
       <div className="flex items-center gap-1.5">
-        <span className="text-[11px] text-slate-400">Mark FAILED?</span>
+        <span className="text-[13px] text-slate-400">Mark FAILED?</span>
         <button disabled={isLoading} onClick={() => onMark(log.id, "FAILED")}
-          className="text-[11px] font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-white disabled:opacity-40 transition">
+          className="text-[13px] font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-900 hover:bg-white disabled:opacity-40 transition">
           {isLoading ? "…" : "Yes"}
         </button>
         <button disabled={isLoading} onClick={() => setConfirm(null)}
-          className="text-[11px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">
+          className="text-[13px] font-medium px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">
           No
         </button>
       </div>
@@ -148,11 +148,11 @@ function ActionCell({
   return (
     <div className="flex items-center gap-1.5">
       <button onClick={() => setConfirm("SUCCESS")}
-        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition">
+        className="text-[13px] font-medium px-2.5 py-1 rounded-md border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition">
         Success
       </button>
       <button onClick={() => setConfirm("FAILED")}
-        className="text-[11px] font-medium px-2.5 py-1 rounded-md border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition">
+        className="text-[13px] font-medium px-2.5 py-1 rounded-md border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition">
         Failed
       </button>
     </div>
@@ -355,7 +355,7 @@ const handleMark = async (
                           isLoading={rowLoadingId === log.id}
                         />
                       </td>
-                      <td className="px-4 py-3 text-slate-400 font-mono text-[11px]">{log.utr ?? "—"}</td>
+                      <td className="px-4 py-3 text-slate-400 font-mono text-[13px]">{log.utr ?? "—"}</td>
                     </tr>
                   ))
                 )}

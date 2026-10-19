@@ -131,7 +131,7 @@ export default function PlateClient({ route }: { route: RouteData }) {
           {[["3mm","23.55 kg"],["5mm","39.25 kg"],["6mm","47.10 kg"],["8mm","62.80 kg"],["10mm","78.50 kg"],["12mm","94.20 kg"],["16mm","125.60 kg"],["20mm","157.00 kg"],["25mm","196.25 kg"]].map(([th,wt]) => (
             <div key={th} className="p-2 rounded bg-gray-900 border border-slate-800">
               <span className="text-orange-500 font-mono text-[13px] font-bold">{th}</span>
-              <span className="text-slate-400 text-[11px] ml-2">{wt}</span>
+              <span className="text-slate-400 text-[13px] ml-2">{wt}</span>
             </div>
           ))}
         </div>

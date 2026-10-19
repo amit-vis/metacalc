@@ -162,7 +162,7 @@ export function PaymentModal({
         <p className="text-[22px] font-extrabold text-slate-100 mt-1">₹{UNLOCK_AMOUNT}</p>
       </div>
       <div className="mt-4 rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2.5">
-        <p className="text-[11px] leading-relaxed text-slate-400">
+        <p className="text-[13px] leading-relaxed text-slate-400">
           By paying, you unlock this lead&apos;s full details. Unlock fees are{" "}
           <span className="font-semibold text-slate-300">non-refundable</span> once unlocked, except
           in the limited cases in our{" "}
@@ -183,7 +183,7 @@ export function PaymentModal({
       >
         <WhatsAppIcon /> Send payment confirmation
       </button>
-      <p className="text-center text-slate-400 text-[11px] mt-2">
+      <p className="text-center text-slate-400 text-[13px] mt-2">
         Share the screenshot so we can verify your payment.
       </p>
     </Modal>

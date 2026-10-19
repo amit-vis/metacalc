@@ -103,7 +103,7 @@ export default function SearchableSelect({
         </div>
       )}
 
-      {error && errorMessage && <p className="text-red-400 text-[11px] mt-1">{errorMessage}</p>}
+      {error && errorMessage && <p className="text-red-400 text-[13px] mt-1">{errorMessage}</p>}
     </div>
   );
 }

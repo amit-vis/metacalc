@@ -186,12 +186,12 @@ async function handleVerifyBuyer() {
                 <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2.5">
                   <p className="text-[12px] font-semibold text-emerald-300">✓ Buyer verified</p>
                   {verifiedAt && (
-                    <p className="text-[11px] text-slate-400 mt-0.5">on {fmtDate(verifiedAt)}</p>
+                    <p className="text-[13px] text-slate-400 mt-0.5">on {fmtDate(verifiedAt)}</p>
                   )}
                 </div>
                 {note && (
                   <div className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
-                    <p className="text-[11px] text-slate-400 mb-1">Note (sellers ko dikhega)</p>
+                    <p className="text-[13px] text-slate-400 mb-1">Note (sellers ko dikhega)</p>
                     <p className="text-[13px] text-slate-200 whitespace-pre-wrap">{note}</p>
                   </div>
                 )}
@@ -236,8 +236,8 @@ async function handleVerifyBuyer() {
                         {a.isPaid ? <Badge tone="emerald">Paid</Badge> : <Badge tone="amber">Unpaid</Badge>}
                       </div>
                     </div>
-                    <p className="text-[11px] text-slate-400">{addrText(a)}</p>
-                    {lead.note && <p className="text-[11px] text-slate-400 mt-1">Note: {lead.note}</p>}
+                    <p className="text-[13px] text-slate-400">{addrText(a)}</p>
+                    {lead.note && <p className="text-[13px] text-slate-400 mt-1">Note: {lead.note}</p>}
                   </div>
                 ))}
               </div>
@@ -250,7 +250,7 @@ async function handleVerifyBuyer() {
     <p className="text-[12px] font-semibold text-slate-300">
       🔒 Deal closed — seller assignment is frozen
     </p>
-    <p className="text-[11px] text-slate-400 mt-0.5">
+    <p className="text-[13px] text-slate-400 mt-0.5">
       {(() => {
         const winner = existing.find(
           (a) => (a.status ?? "").toUpperCase() === "SUCCESS"
@@ -290,7 +290,7 @@ async function handleVerifyBuyer() {
                       <div className="flex items-center justify-between">
                         <span className="text-[12px] text-slate-400">New seller {idx + 1}</span>
                         {rows.length > 1 && (
-                          <button onClick={() => removeRow(r.key)} className="text-[11px] text-rose-400 hover:text-rose-300">
+                          <button onClick={() => removeRow(r.key)} className="text-[13px] text-rose-400 hover:text-rose-300">
                             Remove
                           </button>
                         )}

@@ -25,7 +25,7 @@ export default function MainHomePage (){
             style={{ background: "#111827", border: "1px solid #1e293b" }}>
             <span style={{ fontSize: 28, display: "block", marginBottom: 8 }} aria-hidden>{r.icon}</span>
             <p style={{ color: "#e2e8f0", fontSize: 14, fontWeight: 700 }}>{r.label}</p>
-            <p style={{ color: "#475569", fontSize: 10, marginTop: 4, lineHeight: 1.5 }}>/{r.path}</p>
+            <p style={{ color: "#94a3b8", fontSize: 10, marginTop: 4, lineHeight: 1.5 }}>/{r.path}</p>
           </Link>
         ))}
       </div>

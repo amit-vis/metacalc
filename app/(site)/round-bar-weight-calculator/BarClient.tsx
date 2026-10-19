@@ -81,7 +81,7 @@ export default function BarClient({ route }: { route: RouteData }) {
           {[["8mm","0.395 kg"],["10mm","0.617 kg"],["12mm","0.888 kg"],["16mm","1.578 kg"],["20mm","2.466 kg"],["25mm","3.853 kg"],["32mm","6.313 kg"],["40mm","9.865 kg"],["50mm","15.413 kg"]].map(([d,w]) => (
             <div key={d} className="p-2 rounded bg-gray-900 border border-slate-800">
               <span className="text-orange-500 font-mono text-[13px] font-bold">{d}</span>
-              <span className="text-slate-400 text-[11px] ml-2">{w}</span>
+              <span className="text-slate-400 text-[13px] ml-2">{w}</span>
             </div>
           ))}
         </div>

@@ -177,27 +177,27 @@ export const Result = ({ weight, pieces, material, calcType, category, inputs }:
 
           <div className="mt-4 pt-4 grid grid-cols-3 gap-3" style={{ borderTop: "1px solid #1e293b" }}>
             <div>
-              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Material</p>
+              <p style={{ color: "#94a3b8", fontSize: 9, textTransform: "uppercase" }}>Material</p>
               <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>{material.split(" (")[0]}</p>
             </div>
             <div>
-              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
+              <p style={{ color: "#94a3b8", fontSize: 9, textTransform: "uppercase" }}>Est. Cost</p>
               {totalCost != null ? (
                 <>
                   <p style={{ color: "#4ade80", fontSize: 14, fontFamily: "monospace", fontWeight: 600 }}>₹{fmtINR(totalCost)}</p>
-                  <p style={{ color: "#475569", fontSize: 9 }}>@ ₹{ppkg}/kg</p>
+                  <p style={{ color: "#94a3b8", fontSize: 9 }}>@ ₹{ppkg}/kg</p>
                 </>
               ) : (
                 <p style={{ color: "#64748b", fontSize: 11 }}>Rate not available</p>
               )}
             </div>
             <div>
-              <p style={{ color: "#475569", fontSize: 9, textTransform: "uppercase" }}>Density</p>
+              <p style={{ color: "#94a3b8", fontSize: 9, textTransform: "uppercase" }}>Density</p>
               <p style={{ color: "#94a3b8", fontSize: 12, fontFamily: "monospace", fontWeight: 600 }}>{density.toLocaleString("en-IN")} kg/m³</p>
             </div>
           </div>
           {totalCost != null && (
-            <p style={{ color: "#475569", fontSize: 10, marginTop: 10, lineHeight: 1.5 }}>
+            <p style={{ color: "#94a3b8", fontSize: 10, marginTop: 10, lineHeight: 1.5 }}>
               Indicative market rate as of {fmtDate(metalRates.lastUpdated)}, excluding {metalRates.gstPercent}% GST and freight. Actual prices vary by city, brand and quantity.
             </p>
           )}
@@ -226,7 +226,7 @@ export const Formula = ({ title, formula, vars }: { title: string; formula: stri
   <div className="mt-4 rounded-lg p-4" style={{ background: "#0c1222", border: "1px solid #1e293b" }}>
     <p style={{ color: "#64748b", fontSize: 10, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>📐 {title}</p>
     <p style={{ color: "#38bdf8", fontFamily: "monospace", fontSize: 14, fontWeight: 600, overflowWrap: "anywhere" }}>{formula}</p>
-    {vars && <p style={{ color: "#475569", fontSize: 10, lineHeight: 1.8, marginTop: 6 }}>{vars.map((v, i) => <span key={i}><span style={{ color: "#94a3b8" }}>{v.s}</span> = {v.d}{i < vars.length - 1 ? "  ·  " : ""}</span>)}</p>}
+    {vars && <p style={{ color: "#94a3b8", fontSize: 10, lineHeight: 1.8, marginTop: 6 }}>{vars.map((v, i) => <span key={i}><span style={{ color: "#94a3b8" }}>{v.s}</span> = {v.d}{i < vars.length - 1 ? "  ·  " : ""}</span>)}</p>}
   </div>
 );
 
@@ -289,7 +289,7 @@ export const RelatedCalcs = ({ currentId }: { currentId: string }) => {
           <Link href={`/${r.path}`} key={r.id} className="p-3 rounded-lg transition-all hover:border-orange-500" style={{ background: "#0a0f1a", border: "1px solid #1e293b" }}>
             <span style={{ fontSize: 18 }} aria-hidden>{r.icon}</span>
             <p style={{ color: "#e2e8f0", fontSize: 13, fontWeight: 600, marginTop: 4 }}>{r.label}</p>
-            <p style={{ color: "#475569", fontSize: 10, marginTop: 2 }}>/{r.path}</p>
+            <p style={{ color: "#94a3b8", fontSize: 10, marginTop: 2 }}>/{r.path}</p>
           </Link>
         ))}
       </div>

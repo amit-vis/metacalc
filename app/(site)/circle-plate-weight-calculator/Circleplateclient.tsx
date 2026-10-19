@@ -80,7 +80,7 @@ export default function CirclePlateClient({ route }: { route: RouteData }) {
           ].map(([d, w]) => (
             <div key={d} className="p-2 rounded bg-gray-900 border border-slate-800">
               <span className="text-orange-500 font-mono text-[13px] font-bold">{d}</span>
-              <span className="text-slate-400 text-[11px] ml-2">{w}</span>
+              <span className="text-slate-400 text-[13px] ml-2">{w}</span>
             </div>
           ))}
         </div>
