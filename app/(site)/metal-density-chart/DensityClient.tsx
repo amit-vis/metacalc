@@ -30,7 +30,7 @@ export default function DensityClient({ route }: { route: RouteData }) {
                 <td className="px-4 py-3 text-orange-500 font-mono font-bold">{data.density.toLocaleString()}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/1000).toFixed(2)}</td>
                 <td className="px-4 py-3 text-slate-400 font-mono">{(data.density/7850).toFixed(2)}×</td>
-                <td className="px-4 py-3 text-slate-400 text-[11px]">{data.note || "—"}</td>
+                <td className="px-4 py-3 text-slate-400 text-[13px]">{data.note || "—"}</td>
               </tr>
             ))}
           </tbody>

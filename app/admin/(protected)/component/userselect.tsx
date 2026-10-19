@@ -98,7 +98,7 @@ export function UserSearchSelect({
               <p className="text-[13px] font-medium text-slate-100 truncate">
                 {u.userName ?? "—"}
               </p>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[13px] text-slate-400 truncate">
                 {[u.phoneNumber, u.city, u.pinCode].filter(Boolean).join(" · ") || "—"}
               </p>
             </button>

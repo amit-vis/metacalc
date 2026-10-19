@@ -150,7 +150,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
                       <td className="px-3 py-2.5 text-slate-200 font-mono font-semibold">{c.kgPerM.toFixed(2)}</td>
                       <td className="px-3 py-2.5 text-green-400 font-mono font-bold">{(c.kgPerM * lengthM).toFixed(2)}</td>
                     </>) : (
-                      <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[11px]">Not listed for this class</td>
+                      <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[13px]">Not listed for this class</td>
                     )}
                   </tr>
                 );
@@ -161,7 +161,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
                     <td className="px-3 py-2.5 text-orange-500 font-mono font-bold">{pipe.nb}</td>
                     <td className="px-3 py-2.5 text-slate-400 font-mono">{pipe.nbMM}</td>
                     <td className="px-3 py-2.5 text-slate-400 font-mono">{pipe.od}</td>
-                    <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[11px]">Not available in {schedule}</td>
+                    <td colSpan={3} className="px-3 py-2.5 text-slate-400 text-center text-[13px]">Not available in {schedule}</td>
                   </tr>
                 );
                 const weightPerM = calcWeight(pipe.od, wt);
@@ -179,7 +179,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
             </tbody>
           </table>
         </div>
-        <p className="text-slate-400 text-[11px] px-3 py-2 border-t border-slate-800">
+        <p className="text-slate-400 text-[13px] px-3 py-2 border-t border-slate-800">
           {standard === "IS"
             ? `IS 1239 (Part 1):2004 nominal weights. ${IS1239_NOTE}`
             : "ASME B36.10 dimensions; weight calculated at 7850 kg/m³. SCH 10 small-bore values follow B36.19 (10S)."}

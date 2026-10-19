@@ -133,7 +133,7 @@ export default function PostRequirementPage() {
         >
           📦 Post Your Requirement
         </button>
-        <p className="text-slate-400 text-[11px] mt-3">
+        <p className="text-slate-400 text-[13px] mt-3">
           Are you a seller? <Link href="/sell" className="text-orange-500 hover:underline">Join here →</Link>
         </p>
       </div>

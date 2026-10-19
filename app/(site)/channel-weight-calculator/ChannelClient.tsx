@@ -44,7 +44,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
           options={series === "ISMC"
             ? Object.keys(CHANNEL_SIZES).map(k => ({ value: k, label: `${k} — ${CHANNEL_SIZES[k]} kg/m` }))
             : Object.entries(MC_CHANNEL_SIZES).map(([k, v]) => ({ value: k, label: `${k} (${v.dims}) — ${v.kgPerM} kg/m` }))} />
-        <p className="text-slate-400 text-[11px] mt-2">{CHANNEL_NOTE}</p>
+        <p className="text-slate-400 text-[13px] mt-2">{CHANNEL_NOTE}</p>
         
         <div className="grid grid-cols-2 gap-3 mt-3">
           <Input 

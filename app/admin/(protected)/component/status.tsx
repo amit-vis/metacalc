@@ -44,7 +44,7 @@ export function StatusCell({
         return (
           <div key={a.id} className="flex items-center gap-2">
             {a.user?.userName && (
-              <span className="text-[11px] text-slate-400 truncate max-w-[80px]">
+              <span className="text-[13px] text-slate-400 truncate max-w-[80px]">
                 {a.user.userName}
               </span>
             )}

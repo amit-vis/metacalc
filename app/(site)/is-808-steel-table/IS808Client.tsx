@@ -59,7 +59,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
 
       {/* ── Results Table ── */}
       <div className="rounded-xl bg-gray-900 border border-slate-800 overflow-x-auto">
-        <table className="w-full text-[11px]">
+        <table className="w-full text-[13px]">
           <thead>
             <tr className="bg-slate-900/80">
               {["Section", "Type", "Depth", "Flange W", "Web t", "Flange t", "Wt/m (kg)", "Area (cm²)", "Ixx (cm⁴)", "Iyy (cm⁴)", "Zxx (cm³)", "Zyy (cm³)", "rxx (cm)", "ryy (cm)", "r min (cm)", "Cz (cm)"].map(h => (
@@ -96,7 +96,7 @@ export default function IS808Client({ route }: { route: RouteData }) {
         {filtered.length === 0 && (
           <p className="text-center text-slate-400 py-8 text-[13px]">No sections found. Try a different search term.</p>
         )}
-        <p className="text-slate-400 text-[11px] px-3 py-2 border-t border-slate-800">
+        <p className="text-slate-400 text-[13px] px-3 py-2 border-t border-slate-800">
           Showing {filtered.length} of {ALL_SECTIONS.length} sections • Source: IS 808:1989 / SP 6(1) section tables (BIS); IS 808:2021 (fourth revision) is the current edition. Angle properties (I, Z, r, r min, Cz) are calculated from leg size and thickness (±3%). ⚠ = value corrected or still to be verified — hover for details. Always confirm design values from the printed standard.
         </p>
       </div>

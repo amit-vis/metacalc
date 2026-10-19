@@ -12,7 +12,7 @@ export function PaymentStatusPill({ status }: { status?: string }) {
     "bg-slate-500/10 text-slate-400 border-slate-500/20";
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${cls}`}
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[13px] font-medium ${cls}`}
     >
       {status}
     </span>

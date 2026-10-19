@@ -43,7 +43,7 @@ export const MATERIALS: Record<string, MaterialData> = {
     note: "ETP copper C11000 ≈ 8.89–8.94; pure Cu 8.96" },
   "Brass":                { density: 8500, color: "#eab308", rateKey: "brass",
     note: "Grade par depend: 8.4–8.73 (C36000 ≈ 8.50)" },
-  "Cast Iron":            { density: 7200, color: "#475569", rateKey: "ms_plate",
+  "Cast Iron":            { density: 7200, color: "#94a3b8", rateKey: "ms_plate",
     note: "Grey CI 6.95–7.35 range; rate approximate" },
   "Carbon Steel":         { density: 7850, color: "#6b7280", rateKey: "ms_plate",
     note: "Consistency ke liye 7850 (pehle 7840)" },

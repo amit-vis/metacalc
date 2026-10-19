@@ -94,7 +94,7 @@ export default function AdminNavbar({ active }: { active: "assign" | "payments" 
                   {user.userName}
                 </p>
                 {user?.phoneNumber && (
-                  <p className="text-[11px] text-slate-400 truncate">
+                  <p className="text-[13px] text-slate-400 truncate">
                     {user.phoneNumber}
                   </p>
                 )}

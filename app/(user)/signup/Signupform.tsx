@@ -253,7 +253,7 @@ export default function SignUpForm() {
       {/* +1 international number notice — grid ke bahar, full width */}
       <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
         <span className="text-amber-400 text-[13px] mt-0.5">ℹ️</span>
-        <div className="text-amber-200/90 text-[11px] leading-relaxed">
+        <div className="text-amber-200/90 text-[13px] leading-relaxed">
           <p>
             Your OTP arrives on WhatsApp, and may come from an{" "}
             <strong>international (+1) number</strong>. Don&apos;t worry — this is{" "}

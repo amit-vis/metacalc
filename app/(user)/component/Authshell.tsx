@@ -53,7 +53,7 @@ export function AuthShell({ title, subtitle, children, footer, width = 420 }: Sh
 /* ---------- Form primitives ---------- */
 
 export const inputBase =
-  "w-full rounded-lg border border-[#1e293b] bg-[#0b1220] text-[#f1f5f9] placeholder:text-[#475569] outline-none transition-colors " +
+  "w-full rounded-lg border border-[#1e293b] bg-[#0b1220] text-[#f1f5f9] placeholder:text-[#94a3b8] outline-none transition-colors " +
   "focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 " +
   "aria-[invalid=true]:border-red-500/70 " +
   "disabled:cursor-not-allowed disabled:border-[#1e293b] disabled:bg-[#0f1729] disabled:text-[#94a3b8]";

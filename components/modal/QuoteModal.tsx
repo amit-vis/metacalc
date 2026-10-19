@@ -353,12 +353,12 @@ export default function QuoteModal({
                             Our team will call you within 2 hours (we call between 10 AM and 7 PM, any day) to confirm your requirement and connect you with verified sellers.
                         </p>
                         <div className="mt-4 mx-auto max-w-[320px] rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-left">
-    <p className="text-amber-200/90 text-[11px] leading-relaxed">
+    <p className="text-amber-200/90 text-[13px] leading-relaxed">
         📩 A confirmation is being sent on WhatsApp from an{" "}
         <strong>international (+1) number</strong> — it&apos;s{" "}
         <strong>Metacalc&apos;s official testing number</strong>, not a scam.
     </p>
-    <p className="text-amber-200/90 text-[11px] leading-relaxed mt-1">
+    <p className="text-amber-200/90 text-[13px] leading-relaxed mt-1">
         📩 WhatsApp par confirmation ek <strong>international (+1) number</strong> se
         bheja ja raha hai — yeh <strong>Metacalc ka official testing number</strong>{" "}
         hai, koi scam nahi.
@@ -416,7 +416,7 @@ export default function QuoteModal({
                                     )}
                                 </div>
                                    {!phoneVerified && (
-        <p className="mt-1 flex items-center gap-1 text-emerald-400 text-[11px]">
+        <p className="mt-1 flex items-center gap-1 text-emerald-400 text-[13px]">
             <span>💬</span> Enter your WhatsApp number — OTP will be sent on WhatsApp only.
         </p>
     )}
@@ -448,13 +448,13 @@ export default function QuoteModal({
                                 
                                 {otpError && <Err>{otpError}</Err>}
                                 {otpSent && !phoneVerified && !otpError && (
-                                    <p className="text-slate-400 text-[11px] mt-1">OTP sent to {cleanPhoneNow}</p>
+                                    <p className="text-slate-400 text-[13px] mt-1">OTP sent to {cleanPhoneNow}</p>
                                 )}
                                 {/* +1 international number notice — OTP bhejne ke baad dikhega */}
 {otpSent && !phoneVerified && (
     <div className="mt-2 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
         <span className="text-amber-400 text-[13px] mt-0.5">ℹ️</span>
-        <div className="text-amber-200/90 text-[11px] leading-relaxed">
+        <div className="text-amber-200/90 text-[13px] leading-relaxed">
             <p>
                 Your OTP may arrive from an <strong>international (+1) number</strong> on
                 WhatsApp. Don&apos;t worry — this is <strong>Metacalc&apos;s official
@@ -485,7 +485,7 @@ export default function QuoteModal({
                                     <input value={pincode} inputMode="numeric"
                                         onChange={e => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                                         placeholder="6-digit area pincode" className={inputCls(touched && errs.pincode, false)} />
-                                    {pinLoading && <span className="absolute right-3 top-2.5 text-[11px] text-slate-400">loading…</span>}
+                                    {pinLoading && <span className="absolute right-3 top-2.5 text-[13px] text-slate-400">loading…</span>}
                                 </div>
                                 {pinError && <Err>{pinError}</Err>}
                                 {touched && errs.pincode && !pinError && <Err>Enter a valid pincode</Err>}
@@ -510,7 +510,7 @@ export default function QuoteModal({
                         >
                             {submitting ? "Submitting…" : !phoneVerified ? "Verify phone to submit" : "Submit Requirement →"}
                         </button>
-                        <p className="text-center text-slate-400 text-[11px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
+                        <p className="text-center text-slate-400 text-[13px] mt-2">🔒 Your details are shared only with the verified sellers we match you to.</p>
                     </div>
                 )}
             </div>
@@ -530,7 +530,7 @@ function Field({ label, locked, children }: { label: string; locked?: boolean; c
     );
 }
 function Err({ children }: { children: React.ReactNode }) {
-    return <p className="text-red-400 text-[11px] mt-1">{children}</p>;
+    return <p className="text-red-400 text-[13px] mt-1">{children}</p>;
 }
 function inputCls(error?: boolean, locked?: boolean) {
     const base = "w-full px-3 py-2 rounded-lg text-[13px] outline-none transition border";

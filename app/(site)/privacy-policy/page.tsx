@@ -196,7 +196,7 @@ export default function PrivacyPolicy() {
         <h2 className="text-lg font-bold text-slate-100 mt-6 mb-2">16. Contact Us</h2>
         <div className="bg-gray-900 border border-slate-700 rounded-lg p-4 mt-3 text-center max-w-sm mx-auto">
           <p className="text-slate-100 font-bold">METACALC</p>
-          <p className="text-slate-400 text-[11px] mb-2">Proprietorship · Udyam Reg. No: UDYAM-BR-28-0058765</p>
+          <p className="text-slate-400 text-[13px] mb-2">Proprietorship · Udyam Reg. No: UDYAM-BR-28-0058765</p>
           <p className="text-slate-400 text-[12px] mb-2">Gram Khurahuriya, Post Devkhaira,<br />Rohtas, Bihar – 821115, India</p>
           <a href="mailto:support@metacalc.in" className="text-orange-500 font-mono font-bold hover:underline">support@metacalc.in</a>
         </div>

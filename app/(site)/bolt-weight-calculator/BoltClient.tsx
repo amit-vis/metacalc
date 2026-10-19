@@ -63,7 +63,7 @@ export default function BoltClient({ route }: { route: RouteData }) {
         <div className="flex gap-5 mt-3">
           {[{l:"Include Nut",v:incNut,s:setIncNut},{l:"Include Washer",v:incWasher,s:setIncWasher}].map(c => (
             <label key={c.l} className="flex items-center gap-2 cursor-pointer select-none">
-              <div onClick={() => c.s(!c.v)} className="w-5 h-5 rounded flex items-center justify-center border border-slate-700" style={{ background:c.v?"#f97316":"transparent", borderColor:c.v?"#f97316":"#475569" }}>
+              <div onClick={() => c.s(!c.v)} className="w-5 h-5 rounded flex items-center justify-center border border-slate-700" style={{ background:c.v?"#f97316":"transparent", borderColor:c.v?"#f97316":"#94a3b8" }}>
                 {c.v && <span style={{ color:"#000", fontSize:11, fontWeight:900 }}>✓</span>}
               </div>
               <span style={{ color:"#94a3b8", fontSize:13 }}>{c.l}</span>

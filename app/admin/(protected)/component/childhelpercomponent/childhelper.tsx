@@ -5,7 +5,7 @@ export function Th({ children, className = "" }: { children: React.ReactNode; cl
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+      <p className="text-[13px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
         {title}
       </p>
       <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-1 divide-y divide-slate-800/60">
@@ -38,7 +38,7 @@ export function Badge({
       ? "bg-slate-500/10 text-slate-300"
       : "bg-amber-500/10 text-amber-400";
   return (
-    <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-semibold ${cls}`}>
+    <span className={`inline-flex rounded-md px-2 py-0.5 text-[13px] font-semibold ${cls}`}>
       {children}
     </span>
   );
