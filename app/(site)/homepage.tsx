@@ -1,5 +1,5 @@
-"use client";
-import { AD, SEOBlock } from "@/components/ui";
+
+import {  SEOBlock } from "@/components/ui";
 import { MATERIALS, MATERIAL_COUNT, ROUTES } from "@/lib/data";
 import Link from "next/link";
 
@@ -30,7 +30,7 @@ export default function MainHomePage (){
         ))}
       </div>
 
-      <AD position="Homepage Mid-Content" size="leaderboard" />
+      {/* <AD position="Homepage Mid-Content" size="leaderboard" /> */}
 
       <SEOBlock>
         <h2 style={{ color: "#e2e8f0", fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Why Use MetaCalc.in?</h2>
@@ -61,7 +61,7 @@ export default function MainHomePage (){
           use indicative market rates (excluding GST) and are for rough budgeting only.
         </p>
       </SEOBlock>
-      <AD position="Homepage Bottom" size="banner" />
+      {/* <AD position="Homepage Bottom" size="banner" /> */}
   
 
     </div>

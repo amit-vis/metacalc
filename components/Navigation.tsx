@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "../lib/data";
-import { AD } from "./ui";
+// import { AD } from "./ui";
 import { useEnquiry } from "./Enquirycontext"; // 👈 naya
 
 export function Header() {
@@ -86,7 +86,7 @@ export function Sidebar() {
   return (
     <div className="lg:w-72 flex-shrink-0">
       <div className="lg:sticky lg:top-20">
-        <AD position="Sidebar Top" size="sidebar" />
+        {/* <AD position="Sidebar Top" size="sidebar" /> */}
         <div className="mt-4 rounded-xl p-4" style={{ background: "#111827", border: "1px solid #1e293b" }}>
           <p style={{ color: "#f97316", fontWeight: 700, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>All Calculators</p>
           {ROUTES.filter(r => r.id !== "home").map(r => {
@@ -116,7 +116,7 @@ export function Sidebar() {
             ))}
           </div>
         </div>
-        <AD position="Sidebar Bottom" size="sidebar" />
+        {/* <AD position="Sidebar Bottom" size="sidebar" /> */}
       </div>
     </div>
   );

@@ -40,34 +40,34 @@ function loadAdUnit(container: HTMLDivElement, key: string, width: number, heigh
   }));
 }
 
-export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
-  const adRef = useRef<HTMLDivElement>(null);
-  const isHorizontal = size === "banner" || size === "leaderboard";
-  const placementId = isHorizontal
-    ? process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID
-    : process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID;
-  const width = isHorizontal ? 728 : 300;
-  const height = isHorizontal ? 90 : 250;
+// export const AD = ({ position, size = "banner" }: { position: string; size?: "banner" | "sidebar" | "leaderboard" | "incontent" }) => {
+//   const adRef = useRef<HTMLDivElement>(null);
+//   const isHorizontal = size === "banner" || size === "leaderboard";
+//   const placementId = isHorizontal
+//     ? process.env.NEXT_PUBLIC_ADSTERRA_HORIZONTAL_ID
+//     : process.env.NEXT_PUBLIC_ADSTERRA_SQUARE_ID;
+//   const width = isHorizontal ? 728 : 300;
+//   const height = isHorizontal ? 90 : 250;
 
-  useEffect(() => {
-    if (!placementId || !adRef.current) return;
-    loadAdUnit(adRef.current, placementId, width, height);
-  }, [placementId, width, height]);
+//   useEffect(() => {
+//     if (!placementId || !adRef.current) return;
+//     loadAdUnit(adRef.current, placementId, width, height);
+//   }, [placementId, width, height]);
 
-  // FIX: no ad key configured → don't reserve an empty 90/250px block
-  if (!placementId) return null;
+//   // FIX: no ad key configured → don't reserve an empty 90/250px block
+//   if (!placementId) return null;
 
-  return (
-    <div
-      className="w-full rounded-lg flex items-center justify-center my-4 overflow-hidden"
-      style={{ minHeight: height }}
-      data-ad-position={position}
-      aria-label="Advertisement"
-    >
-      <div ref={adRef} className="flex items-center justify-center w-full" />
-    </div>
-  );
-};
+//   return (
+//     <div
+//       className="w-full rounded-lg flex items-center justify-center my-4 overflow-hidden"
+//       style={{ minHeight: height }}
+//       data-ad-position={position}
+//       aria-label="Advertisement"
+//     >
+//       <div ref={adRef} className="flex items-center justify-center w-full" />
+//     </div>
+//   );
+// };
 
 export const Input = ({ label, unit, value, onChange, info, error, errorMessage }: { label: string; unit?: string; value: string; onChange: (v: string) => void; info?: string; error?: boolean; errorMessage?: string }) => {
   const id = `in-${label.replace(/\W+/g, "-").toLowerCase()}`;

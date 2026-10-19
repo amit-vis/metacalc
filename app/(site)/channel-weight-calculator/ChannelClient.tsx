@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { CHANNEL_SIZES, MC_CHANNEL_SIZES, CHANNEL_NOTE, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, AD, RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result,  RelatedCalcs, FAQ, SEOBlock } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function ChannelClient({ route }: { route: RouteData }) {
@@ -66,7 +66,7 @@ export default function ChannelClient({ route }: { route: RouteData }) {
         <BuyCta requirement="ISMC — Medium Channel "/>
       </div>
 
-      <AD position="Below Channel" size="incontent" />
+      {/* <AD position="Below Channel" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: How channel weight works ── */}
       <SEOBlock>

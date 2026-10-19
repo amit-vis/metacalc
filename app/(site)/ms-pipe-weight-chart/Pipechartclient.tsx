@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { RouteData, IS1239_PIPES, IS1239_NOTE } from "@/lib/data";
-import { Breadcrumb, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb,  SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 // ── Comprehensive pipe data: NB, OD, Schedules with wall thickness ──
@@ -186,7 +186,7 @@ export default function PipeChartClient({ route }: { route: RouteData }) {
         </p>
       </div>
  <BuyCta requirement="Other / Custom Requirement"/>
-      <AD position="Below Pipe Chart" size="incontent" />
+      {/* <AD position="Below Pipe Chart" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: About pipe weight chart ── */}
       <SEOBlock>

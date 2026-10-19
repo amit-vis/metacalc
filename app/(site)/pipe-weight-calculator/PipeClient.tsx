@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData, IS1239_PIPES, rhsAreaMm2, rhsKgPerM } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function PipeClient({ route }: { route: RouteData }) {
@@ -94,7 +94,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
            <BuyCta requirement="MS Round Pipe (IS 1239)"/>
       </div>
 
-      <AD position="Below Pipe Calculator" size="incontent" />
+      {/* <AD position="Below Pipe Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: How to Calculate (existing, improved) ── */}
       <SEOBlock>
@@ -251,7 +251,7 @@ export default function PipeClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below Pipe Content" size="incontent" />
+      {/* <AD position="Below Pipe Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 4 to 10) ── */}
       <FAQ items={[

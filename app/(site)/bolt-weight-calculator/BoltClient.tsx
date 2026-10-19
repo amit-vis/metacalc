@@ -3,7 +3,7 @@ import React, { useState, useMemo } from "react";
 import { BOLT_DATA, BOLT_DIMS, BOLT_REF_LENGTH_MM, THREAD_PITCH, MATERIALS, RouteData, boltWeight, nutWeight, washerWeight } from "@/lib/data";
 
 const FASTENER_MATERIALS = ["Carbon Steel", "Stainless Steel 304", "Stainless Steel 316", "Brass"];
-import { Breadcrumb, Select, Input, Result, AD, SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result,  SEOBlock, RelatedCalcs, FAQ } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function BoltClient({ route }: { route: RouteData }) {
@@ -79,7 +79,7 @@ export default function BoltClient({ route }: { route: RouteData }) {
         <BuyCta requirement="Hex Bolt & Nut"/>
       </div>
 
-      <AD position="Below Bolt Calculator" size="incontent" />
+      {/* <AD position="Below Bolt Calculator" size="incontent" /> */}
       
       {/* ── SEO BLOCK 1: How bolt weight is calculated ── */}
       <SEOBlock>

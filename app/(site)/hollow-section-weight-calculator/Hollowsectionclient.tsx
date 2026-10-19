@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { MATERIALS, RouteData, rhsAreaMm2, rhsKgPerM } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 type HollowShape = "rectangular" | "square" | "circular";
@@ -143,7 +143,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
         <BuyCta requirement="Square Hollow (SHS)"/>
       </div>
 
-      <AD position="Below Hollow Section Calculator" size="incontent" />
+      {/* <AD position="Below Hollow Section Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: Formulas ── */}
       <SEOBlock>
@@ -294,7 +294,7 @@ export default function HollowSectionClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below Hollow Section Content" size="incontent" />
+      {/* <AD position="Below Hollow Section Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 6 to 12) ── */}
       <FAQ

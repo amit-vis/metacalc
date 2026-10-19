@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import { TMT_SIZES, RouteData } from "@/lib/data";
-import { Breadcrumb, Select, Input, Result, Formula, AD, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
+import { Breadcrumb, Select, Input, Result, Formula, SEOBlock, FAQ, RelatedCalcs } from "@/components/ui";
 import { BuyCta } from "@/components/buyctx";
 
 export default function TMTBarClient({ route }: { route: RouteData }) {
@@ -69,7 +69,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
         <BuyCta requirement="TMT Bar / Rebar (Fe 500 / 550D)"/>
       </div>
 
-      <AD position="Below TMT Calculator" size="incontent" />
+      {/* <AD position="Below TMT Calculator" size="incontent" /> */}
 
       {/* ── SEO BLOCK 1: Weight Chart (existing, improved) ── */}
       <SEOBlock>
@@ -243,7 +243,7 @@ export default function TMTBarClient({ route }: { route: RouteData }) {
         </p>
       </SEOBlock>
 
-      <AD position="Below TMT Content" size="incontent" />
+      {/* <AD position="Below TMT Content" size="incontent" /> */}
 
       {/* ── FAQ (expanded from 5 to 12) ── */}
       <FAQ
