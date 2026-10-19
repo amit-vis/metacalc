@@ -1,7 +1,6 @@
 import { Header, Sidebar, Footer } from '@/components/Navigation';
 // import { AD } from '@/components/ui';
 import { PWAInstallBanner } from '@/components/component/PWAComponents';
-import FloatingQuoteButton from '@/components/modal/FloatingQuoteButton';
 import { EnquiryProvider } from '@/components/Enquirycontext';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
