@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Header, Sidebar, Footer } from '@/components/Navigation';
 // import { AD } from '@/components/ui';
-import { PWAInstallBanner, PWARegister } from '@/components/component/PWAComponents';
+import {  PWARegister } from '@/components/component/PWAComponents';
 import './globals.css';
 
 const SITE_URL = 'https://www.metacalc.in';
@@ -76,8 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 
         {/* Google Analytics */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
