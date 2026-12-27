@@ -288,10 +288,10 @@ export const FORMULAS = {
 // ── ROUTES (SEO text ab actual data se match karta hai) ───────────
 export const ROUTES: RouteData[] = [
   {
-    id: "home", path: "", label: "Home", icon: "🏠",
-    metaTitle: "Metal Weight Calculator Online — MS, SS Pipe, Plate, Bar, Angle | Free",
-    metaDesc: `Free metal weight calculator for MS pipe, SS plate, round bar, angle, channel, I-beam & bolt. ${MATERIAL_COUNT} materials, IS 808 / IS 1239 / IS 1786 reference weights. Instant results in kg.`,
-  },
+  id: "home", path: "", label: "Home", icon: "🏠",
+  metaTitle: "Metal Weight Calculator Online — MS Pipe, Plate, Bar, Angle | Metacalc",
+  metaDesc: `Free metal weight calculator — MS pipe, plate, round bar, angle, channel, beam & bolt weight in kg. ${MATERIAL_COUNT} materials with IS 808 / IS 1239 / IS 1786 reference. Instant results.`,
+},
   {
     id: "pipe", path: "pipe-weight-calculator", label: "Pipe / Tube", icon: "⊘",
     metaTitle: "Pipe Weight Calculator — MS, GI, SS Round & Box Pipe Weight per Meter/Foot in Kg",
@@ -376,13 +376,13 @@ export const ROUTES: RouteData[] = [
     h1: "Square Bar Weight Calculator",
     subtitle: `Solid square bar weight — Side² × Length × Density with ${MATERIAL_COUNT} material options`,
   },
-  {
-    id: "pipechart", path: "ms-pipe-weight-chart", label: "Pipe Chart", icon: "📏",
-    metaTitle: "MS Pipe Weight Chart — IS 1239 Light, Medium, Heavy & SCH 40/80 in Kg",
-    metaDesc: "MS pipe weight chart ½″ to 6″ as per IS 1239 (Light/Medium/Heavy — A/B/C class) plus ASME SCH 40 & SCH 80 up to 12″. Weight per meter, per foot & per 6 m length.",
-    h1: "MS Pipe Weight Chart — IS 1239 & ASME Schedules",
-    subtitle: "IS 1239 A/B/C class (15–150 NB) and ASME SCH 40/80 (½″–12″) with OD & wall thickness",
-  },
+ {
+  id: "pipechart", path: "ms-pipe-weight-chart", label: "Pipe Chart", icon: "📏",
+  metaTitle: "MS Pipe Weight Chart in Kg — IS 1239 Light/Medium/Heavy & SCH 40/80",
+  metaDesc: "MS pipe weight chart in kg per meter — IS 1239 Light, Medium, Heavy class (½″–6″) & ASME SCH 40/80. Round & ERW MS pipe weight per foot & per 6 m with OD & wall thickness.",
+  h1: "MS Pipe Weight Chart (Kg per Meter) — IS 1239 & ASME",
+  subtitle: "IS 1239 A/B/C class (15–150 NB) and ASME SCH 40/80 — MS & ERW round pipe weight with OD & wall thickness",
+},
  {
     id: "circleplate", path: "circle-plate-weight-calculator", label: "Round Plate", icon: "⬤",
     // Title mein exact top 2 keywords dale hain + "in Kg" hook
